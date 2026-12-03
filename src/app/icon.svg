@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vm-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1226" />
+      <stop offset="100%" stop-color="#040711" />
+    </linearGradient>
+    <linearGradient id="vm-stroke" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="vm-text" x1="12" y1="18" x2="52" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="55%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#A78BFA" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#vm-bg)" stroke="url(#vm-stroke)" stroke-width="2.5" />
+  <path d="M13 21L21.5 43L30 21" stroke="url(#vm-text)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M33 43V21L41.5 34.5L50 21V43" stroke="url(#vm-text)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="52" cy="14" r="3" fill="#10B981" />
+</svg>
