@@ -5,14 +5,23 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 export function PageLoader() {
   const [visible, setVisible] = useState(true);
+  const [pct, setPct] = useState(18);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const timer = window.setTimeout(
-      () => setVisible(false),
-      shouldReduceMotion ? 80 : 480
-    );
-    return () => window.clearTimeout(timer);
+    if (shouldReduceMotion) {
+      const quick = window.setTimeout(() => setVisible(false), 80);
+      return () => window.clearTimeout(quick);
+    }
+
+    const t1 = window.setTimeout(() => setPct(64), 160);
+    const t2 = window.setTimeout(() => setPct(100), 340);
+    const t3 = window.setTimeout(() => setVisible(false), 560);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
   }, [shouldReduceMotion]);
 
   return (
@@ -22,34 +31,34 @@ export function PageLoader() {
           initial={{ y: 0 }}
           exit={{
             y: "-100%",
-            transition: { duration: 0.48, ease: [0.76, 0, 0.24, 1] },
+            transition: { duration: 0.45, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[95] flex flex-col justify-between bg-[#16253a] p-6 sm:p-10"
+          className="fixed inset-0 z-[95] flex flex-col justify-between bg-[#081820] p-6 sm:p-10"
           aria-hidden="true"
         >
           <div className="flex items-center justify-between font-mono text-xs text-slate-300">
-            <span>VENKATESH M // PORTFOLIO</span>
-            <span className="text-teal-300">ATELIER BUILD</span>
+            <span>VENKATESH M // ENGINEERING PORTFOLIO</span>
+            <span className="text-teal-300">/{String(pct).padStart(3, "0")}</span>
           </div>
 
           <div className="mx-auto w-full max-w-sm space-y-3">
-            <div className="flex items-center justify-between font-mono text-xs text-[#f5f4ef]">
-              <span>loading workspace &amp; modules</span>
-              <span className="text-teal-300">READY</span>
+            <div className="flex items-baseline justify-between font-mono text-xs">
+              <span className="text-slate-300">initializing workspace</span>
+              <span className="text-2xl font-bold text-white">/{pct}</span>
             </div>
-            <div className="h-[2px] w-full overflow-hidden bg-slate-700/70">
+            <div className="h-[2px] w-full overflow-hidden bg-slate-800">
               <motion.div
-                initial={{ x: "-100%" }}
-                animate={{ x: "0%" }}
-                transition={{ duration: 0.42, ease: "easeOut" }}
-                className="h-full w-full bg-gradient-to-r from-teal-300 to-sky-400"
+                initial={{ width: "18%" }}
+                animate={{ width: `${pct}%` }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="h-full bg-gradient-to-r from-teal-300 via-sky-400 to-[#1a2ffb]"
               />
             </div>
           </div>
 
           <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
-            <span>FULL-STACK WEB DEVELOPER</span>
-            <span>~1.5 YEARS EXP</span>
+            <span>FULL-STACK DEVELOPER</span>
+            <span>FINTECH &amp; REAL-TIME SYSTEMS</span>
           </div>
         </motion.div>
       )}

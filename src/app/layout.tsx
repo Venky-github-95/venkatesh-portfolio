@@ -26,7 +26,7 @@ const jetbrainsMono = localFont({
 const siteUrl = "https://venky-github-95.github.io/venkatesh-portfolio";
 
 export const viewport: Viewport = {
-  themeColor: "#16253a",
+  themeColor: "#0f1b2d",
   colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
@@ -91,7 +91,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#16253a] text-slate-50 antialiased">
+      <body className="min-h-screen bg-[#0f1b2d] text-slate-50 antialiased">
         <a
           href="#hero"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-teal-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#101b2d] focus:outline-none"

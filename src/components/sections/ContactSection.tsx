@@ -91,9 +91,11 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-teal-400/20 bg-[#0d2934] py-24 sm:py-28"
+      className="relative border-t border-teal-400/20 bg-[#0b1a28] py-24 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="bg-dark-crosshair-grid pointer-events-none absolute inset-0 opacity-60" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="09"
           eyebrow="Contact"
@@ -108,12 +110,12 @@ export function ContactSection() {
             whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.4 }}
-            className="space-y-3.5 lg:col-span-5"
+            className="sibling-dim-group min-w-0 space-y-3.5 lg:col-span-5"
           >
-            <div className="rounded-xl border border-teal-300/25 bg-[#0a1f28] p-4 sm:p-5">
+            <div className="sibling-dim-item min-w-0 overflow-hidden rounded-2xl border border-teal-300/25 bg-[#081322] p-4 sm:p-5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-teal-300/35 bg-[#0d2934] text-teal-300">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-300/35 bg-[#0f1b2d] text-teal-300">
                     <Mail className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
@@ -145,9 +147,9 @@ export function ContactSection() {
 
             <a
               href={`tel:${DEVELOPER.phone.replace(/\s+/g, "")}`}
-              className="flex items-center gap-3.5 rounded-xl border border-teal-300/25 bg-[#0a1f28] p-4 transition-colors hover:border-teal-300 sm:p-5"
+              className="sibling-dim-item flex items-center gap-3.5 rounded-2xl border border-teal-300/25 bg-[#081322] p-4 transition-colors hover:border-teal-300 sm:p-5"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-teal-300/35 bg-[#0d2934] text-teal-300">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-300/35 bg-[#0f1b2d] text-teal-300">
                 <Phone className="h-4 w-4" />
               </span>
               <div>
@@ -164,9 +166,9 @@ export function ContactSection() {
               href={DEVELOPER.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3.5 rounded-xl border border-teal-300/25 bg-[#0a1f28] p-4 transition-colors hover:border-teal-300 sm:p-5"
+              className="sibling-dim-item flex items-center gap-3.5 rounded-2xl border border-teal-300/25 bg-[#081322] p-4 transition-colors hover:border-teal-300 sm:p-5"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-teal-300/35 bg-[#0d2934] text-teal-300">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-300/35 bg-[#0f1b2d] text-teal-300">
                 <LinkedInIcon className="h-4 w-4" />
               </span>
               <div>
@@ -183,9 +185,9 @@ export function ContactSection() {
               href={DEVELOPER.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3.5 rounded-xl border border-teal-300/25 bg-[#0a1f28] p-4 transition-colors hover:border-teal-300 sm:p-5"
+              className="sibling-dim-item flex items-center gap-3.5 rounded-2xl border border-teal-300/25 bg-[#081322] p-4 transition-colors hover:border-teal-300 sm:p-5"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-teal-300/35 bg-[#0d2934] text-teal-300">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-300/35 bg-[#0f1b2d] text-teal-300">
                 <GitHubIcon className="h-4 w-4" />
               </span>
               <div>
@@ -204,7 +206,7 @@ export function ContactSection() {
             whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.4, delay: 0.06 }}
-            className="rounded-2xl border border-teal-300/25 bg-[#0a1f28] p-6 sm:p-8 lg:col-span-7"
+            className="hud-panel min-w-0 rounded-3xl p-6 sm:p-8 lg:col-span-7"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
@@ -303,7 +305,7 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-300 px-6 py-3 text-sm font-semibold text-[#0a1f28] transition-colors hover:bg-teal-200"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal-300 px-6 py-3 text-sm font-semibold text-[#081322] transition-colors hover:bg-teal-200"
               >
                 <Send className="h-4 w-4" />
                 <span>Validate &amp; Compose Email</span>

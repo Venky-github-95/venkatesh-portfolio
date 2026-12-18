@@ -51,9 +51,11 @@ export function ResumeButton({
       <a
         href={resumeHref}
         download="Venkatesh_M_Web_Developer_Resume.pdf"
+        aria-label="Download Resume"
+        title="Download Resume"
         onClick={handleDownload}
         className={cn(
-          "group inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300",
+          "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300",
           variant === "primary" &&
             "bg-teal-300 px-5 py-3.5 text-sm font-semibold text-[#101b2d] hover:-translate-y-0.5 hover:bg-teal-200",
           variant === "outline" &&
@@ -66,13 +68,17 @@ export function ResumeButton({
         {status === "ready" ? (
           <>
             <CheckCircle2 className="h-4 w-4 text-teal-300" />
-            <span>Resume Downloaded</span>
+            <span>{variant === "compact" ? "Ready" : "Resume Downloaded"}</span>
           </>
         ) : (
           <>
             <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             <span>
-              {status === "checking" ? "Preparing PDF..." : "Download Resume"}
+              {status === "checking"
+                ? "PDF..."
+                : variant === "compact"
+                  ? "Resume"
+                  : "Download Resume"}
             </span>
           </>
         )}

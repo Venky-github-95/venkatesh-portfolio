@@ -21,7 +21,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative border-t border-slate-700/40 bg-[#1d2d44] py-24 sm:py-28"
+      className="relative border-t border-slate-700/40 bg-[#13243b] py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -29,19 +29,18 @@ export function SkillsSection() {
           eyebrow="Technical Skills"
           title="Connected Full-Stack"
           accent="Technology Ecosystem"
-          description="Select any technology node to inspect how it connects across Frontend, Backend, Database, and Real-Time layers—and where it was applied."
+          description="Click any technology node to trace its connections across Frontend, Backend, Database, and Real-Time layers—and see where it was applied."
         />
 
-        {/* 4-Layer Connected Topology Matrix */}
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {LAYERS.map((layer) => {
             const items = SKILLS.filter((s) => s.category === layer);
             return (
               <div
                 key={layer}
-                className="rounded-2xl border border-slate-400/20 bg-[#142236] p-4"
+                className="rounded-2xl border border-slate-400/20 bg-[#0d1a2c] p-4"
               >
-                <div className="mb-3 flex items-center justify-between border-b border-slate-500/25 pb-2.5">
+                <div className="mb-3 flex items-center justify-between border-b border-slate-600/35 pb-2.5">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-teal-300">
                     {layer}
                   </span>
@@ -69,7 +68,7 @@ export function SkillsSection() {
                             ? "border-teal-300 bg-teal-400/15 text-white"
                             : isConnected
                               ? "border-sky-300/45 bg-sky-400/10 text-slate-100"
-                              : "border-slate-600/35 bg-[#192940] text-slate-300 hover:border-slate-400/50 hover:text-white"
+                              : "border-slate-600/35 bg-[#152842] text-slate-300 hover:border-slate-400/50 hover:text-white"
                         )}
                       >
                         <TechLogo
@@ -98,16 +97,15 @@ export function SkillsSection() {
           })}
         </div>
 
-        {/* Active Node Detail Strip */}
         <motion.div
           key={activeSkill.id}
           initial={{ y: 8 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.2 }}
-          className="mt-5 flex flex-col justify-between gap-4 rounded-2xl border border-slate-400/25 bg-[#142236] p-5 sm:flex-row sm:items-center sm:p-6"
+          className="mt-5 flex flex-col justify-between gap-4 rounded-2xl border border-slate-400/25 bg-[#0d1a2c] p-5 sm:flex-row sm:items-center sm:p-6"
         >
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-teal-300/40 bg-[#101b2d]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-teal-300/40 bg-[#13243b]">
               <TechLogo logoKey={activeSkill.logoKey} className="h-7 w-7" />
             </div>
             <div>
@@ -115,7 +113,7 @@ export function SkillsSection() {
                 <h3 className="font-display text-lg font-bold text-white">
                   {activeSkill.name}
                 </h3>
-                <span className="rounded bg-teal-400/15 px-2 py-0.5 font-mono text-[10px] text-teal-200">
+                <span className="rounded-full bg-teal-400/15 px-2.5 py-0.5 font-mono text-[10px] text-teal-200">
                   {activeSkill.category}
                 </span>
               </div>
@@ -130,7 +128,7 @@ export function SkillsSection() {
             {activeSkill.usedIn.map((proj) => (
               <span
                 key={proj}
-                className="rounded-lg border border-slate-500/35 bg-[#101b2d] px-2.5 py-1 font-mono text-[11px] text-sky-200"
+                className="rounded-full border border-slate-500/35 bg-[#13243b] px-3 py-1 font-mono text-[11px] text-sky-200"
               >
                 {proj}
               </span>

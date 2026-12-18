@@ -57,7 +57,7 @@ export function InteractiveTerminal() {
   };
 
   return (
-    <div className="navy-card overflow-hidden rounded-xl">
+    <div className="hud-panel min-w-0 overflow-hidden rounded-2xl">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-500/25 bg-[#0a192f] px-3.5 py-2">
         <div className="flex items-center gap-2 font-mono text-[11px] text-slate-200">
           <Terminal className="h-3.5 w-3.5 text-sky-400" />

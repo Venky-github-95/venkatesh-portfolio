@@ -34,7 +34,7 @@ export function Navbar() {
         document.documentElement.scrollHeight - window.innerHeight;
       setScrollRatio(total > 0 ? Math.min(1, y / total) : 0);
 
-      if (y < 200) {
+      if (y < 180) {
         setActiveId("hero");
         return;
       }
@@ -81,7 +81,7 @@ export function Navbar() {
       <header className="fixed inset-x-0 top-0 z-50">
         <div className="h-[2px] w-full bg-slate-900/30">
           <div
-            className="h-full bg-gradient-to-r from-teal-400 to-sky-400 transition-[width] duration-75"
+            className="h-full bg-gradient-to-r from-teal-300 via-sky-400 to-[#1a2ffb] transition-[width] duration-75"
             style={{ width: `${Math.round(scrollRatio * 100)}%` }}
           />
         </div>
@@ -90,22 +90,23 @@ export function Navbar() {
           <nav
             aria-label="Primary Navigation"
             className={cn(
-              "flex items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300",
+              "flex items-center justify-between rounded-full px-4 py-2 transition-all duration-300",
               scrolled
-                ? "border border-slate-400/25 bg-[#101b2d]/92 backdrop-blur-xl shadow-2xl"
-                : "border border-slate-400/15 bg-[#16253a]/75 backdrop-blur-md"
+                ? "border border-slate-400/25 bg-[#0f1b2d]/92 backdrop-blur-xl shadow-2xl"
+                : "border border-slate-400/15 bg-[#0f1b2d]/75 backdrop-blur-md"
             )}
           >
             <a
               href="#hero"
-              className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+              className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-400/45 bg-[#101b2d] font-mono text-xs font-bold text-teal-300">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-300 font-mono text-xs font-bold text-[#0f1b2d]">
                 VM
               </span>
-              <span className="hidden sm:inline font-mono text-xs text-slate-300">
-                venkatesh <span className="text-slate-500">/</span>{" "}
-                <span className="text-teal-300">{activeId}</span>
+              <span className="hidden sm:inline font-mono text-xs text-slate-200">
+                venkatesh
+                <span className="hidden 2xl:inline text-slate-500"> / </span>
+                <span className="hidden 2xl:inline text-teal-300">{activeId}</span>
               </span>
             </a>
 
@@ -117,21 +118,21 @@ export function Navbar() {
                     key={item.id}
                     href={`#${item.id}`}
                     className={cn(
-                      "relative rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-colors",
+                      "relative shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 font-mono text-[11px] transition-colors",
                       active
-                        ? "text-[#101b2d] font-semibold"
+                        ? "text-[#0f1b2d] font-semibold"
                         : "text-slate-200 hover:text-white"
                     )}
                   >
                     {active && (
                       <motion.span
-                        layoutId="atelier-nav-pill"
+                        layoutId="live-pill-nav"
                         transition={{
                           type: "spring",
                           stiffness: 380,
                           damping: 32,
                         }}
-                        className="absolute inset-0 -z-10 rounded-lg bg-teal-300"
+                        className="absolute inset-0 -z-10 rounded-full bg-teal-300"
                       />
                     )}
                     {item.label}
@@ -140,16 +141,16 @@ export function Navbar() {
               })}
             </div>
 
-            <div className="hidden lg:flex items-center gap-2.5">
+            <div className="hidden lg:flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-500/35 bg-[#101b2d] px-2.5 py-1.5 font-mono text-[11px] text-slate-200 transition-colors hover:border-teal-300 hover:text-teal-300"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-500/35 bg-[#16253a] px-3 py-1.5 font-mono text-[11px] text-slate-200 transition-colors hover:border-teal-300 hover:text-teal-300"
                 aria-label="Open section navigator"
               >
                 <Command className="h-3 w-3 text-teal-300" />
                 <span>Jump</span>
-                <kbd className="rounded bg-slate-800 px-1 text-[10px] text-slate-400">
+                <kbd className="hidden 2xl:inline rounded bg-slate-800 px-1.5 text-[10px] text-slate-400">
                   Ctrl+K
                 </kbd>
               </button>
@@ -161,7 +162,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-500/35 bg-[#101b2d] text-slate-100 xl:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-500/35 bg-[#16253a] text-slate-100 xl:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" />
@@ -178,7 +179,7 @@ export function Navbar() {
                 animate={{ y: 0 }}
                 exit={{ y: -8 }}
                 transition={{ duration: 0.18 }}
-                className="atelier-dark-panel mt-2 rounded-2xl p-3 xl:hidden"
+                className="mt-2 rounded-2xl border border-slate-500/35 bg-[#081322] p-3 shadow-2xl xl:hidden"
               >
                 <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3">
                   {NAV_ITEMS.map((item) => (
@@ -187,9 +188,9 @@ export function Navbar() {
                         href={`#${item.id}`}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
-                          "block rounded-lg px-3 py-2 font-mono text-xs transition-colors",
+                          "block rounded-xl px-3 py-2 font-mono text-xs transition-colors",
                           activeId === item.id
-                            ? "bg-teal-300 font-semibold text-[#101b2d]"
+                            ? "bg-teal-300 font-semibold text-[#0f1b2d]"
                             : "text-slate-200 hover:bg-slate-800/60"
                         )}
                       >
@@ -203,7 +204,7 @@ export function Navbar() {
                   <a
                     href="#contact"
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-lg bg-teal-300 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#101b2d]"
+                    className="rounded-full bg-teal-300 px-4 py-1.5 font-mono text-xs font-semibold text-[#0f1b2d]"
                   >
                     Contact
                   </a>
@@ -221,7 +222,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setPaletteOpen(false)}
-            className="fixed inset-0 z-[90] flex items-start justify-center bg-[#0a1424]/80 px-4 pt-24 backdrop-blur-sm"
+            className="fixed inset-0 z-[90] flex items-start justify-center bg-[#060f1a]/80 px-4 pt-24 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
             aria-label="Quick section navigator"
@@ -231,12 +232,12 @@ export function Navbar() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.96, y: -10 }}
               onClick={(e) => e.stopPropagation()}
-              className="atelier-dark-panel w-full max-w-md overflow-hidden rounded-2xl"
+              className="hud-panel w-full max-w-md overflow-hidden rounded-2xl"
             >
               <div className="flex items-center justify-between border-b border-slate-700/60 px-4 py-3">
                 <div className="flex items-center gap-2 font-mono text-xs text-slate-200">
                   <Terminal className="h-3.5 w-3.5 text-teal-300" />
-                  <span>Section Navigator</span>
+                  <span>Workspace Navigator</span>
                 </div>
                 <button
                   type="button"

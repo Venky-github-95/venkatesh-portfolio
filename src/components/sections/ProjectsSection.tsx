@@ -1,272 +1,323 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, CheckCircle2, FolderGit2, MoveHorizontal } from "lucide-react";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 import {
-  DEVELOPER,
+  ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
+  FolderGit2,
+  Layers3,
+  Maximize2,
+} from "lucide-react";
+import {
   OTHER_PERSONAL_PROJECTS,
   PERSONAL_PROJECTS,
-  type PersonalProject,
+  PersonalProject,
 } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { GitHubIcon } from "@/components/ui/TechLogos";
 import { ProjectMockupRenderer } from "@/components/projects/ProjectMockupRenderer";
 import { ProjectModal } from "@/components/projects/ProjectModal";
-import { GitHubIcon } from "@/components/ui/TechLogos";
+import { cn } from "@/lib/utils";
+
+const FILTER_OPTIONS = [
+  { id: "all", label: "All Projects" },
+  { id: "image-healer", label: "Image Utility" },
+  { id: "chatbot-ai", label: "AI Chatbot" },
+  { id: "pentest-tools", label: "Cybersecurity" },
+  { id: "telemedicine", label: "Healthcare" },
+] as const;
+
+type FilterId = (typeof FILTER_OPTIONS)[number]["id"];
 
 export function ProjectsSection() {
-  const [selectedProject, setSelectedProject] =
-    useState<PersonalProject | null>(null);
+  const [selectedFilter, setSelectedFilter] = useState<FilterId>("all");
+  const [expandedId, setExpandedId] = useState<string | null>("image-healer");
+  const [selectedProject, setSelectedProject] = useState<PersonalProject | null>(null);
 
-  const pinWrapperRef = useRef<HTMLDivElement | null>(null);
-  const trackRef = useRef<HTMLDivElement | null>(null);
+  const visibleProjects =
+    selectedFilter === "all"
+      ? PERSONAL_PROJECTS
+      : PERSONAL_PROJECTS.filter((p) => p.id === selectedFilter);
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let mm: { revert: () => void; add: (q: string, fn: () => void) => void } | undefined;
-
-    (async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-      gsap.registerPlugin(ScrollTrigger);
-
-      const wrapper = pinWrapperRef.current;
-      const track = trackRef.current;
-      if (!wrapper || !track) return;
-
-      mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        const getScrollDistance = () =>
-          Math.max(0, track.scrollWidth - wrapper.clientWidth);
-
-        gsap.to(track, {
-          x: () => -getScrollDistance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: wrapper,
-            start: "top 12%",
-            end: () => `+=${getScrollDistance()}`,
-            pin: true,
-            scrub: 0.85,
-            invalidateOnRefresh: true,
-          },
-        });
-      });
-    })();
-
-    return () => mm?.revert();
-  }, []);
+  const toggleExpand = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <section
       id="projects"
-      className="relative border-t border-slate-300/60 bg-[#f5f4ef] py-24 text-[#101b2d] sm:py-28"
+      className="relative border-t border-slate-300/60 bg-[#f0f2fa] py-24 text-[#14151a] sm:py-28"
     >
-      <div className="bg-atelier-light-grid pointer-events-none absolute inset-0 opacity-85" />
+      <div className="bg-light-crosshair-grid pointer-events-none absolute inset-0 opacity-85" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             index="06"
-            eyebrow="Category B · Personal / Independent Projects"
-            title="Independent Software"
-            accent="Products & Builds"
-            description="Personal projects developed independently—completely separate from my Pixel Web Solutions company work, spanning image processing, generative AI, cybersecurity, and healthcare."
+            eyebrow="Category B — Personal & Independent Projects"
+            title="Independent"
+            accent="Software Builds"
+            description="Separately built personal software products verified across Naukri and GitHub — cleanly separated from Pixel Web Solutions employment work."
             tone="light"
           />
 
-          <span className="hidden lg:inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 font-mono text-xs font-medium text-[#101b2d]">
-            <MoveHorizontal className="h-4 w-4 text-[#0d9488]" />
-            Scroll to glide horizontally
-          </span>
+          <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#1a2ffb]/25 bg-white px-4 py-2 font-mono text-[11px] font-semibold text-[#1a2ffb] shadow-sm lg:self-auto">
+            <Layers3 className="h-3.5 w-3.5" />
+            <span>Native Vertical Scroll · Interactive Previews</span>
+          </div>
         </div>
-      </div>
 
-      {/* Horizontal Pinned Gallery on Desktop (lg+), clean vertical stack on Mobile/Tablet */}
-      <div
-        ref={pinWrapperRef}
-        className="relative z-10 mt-10 overflow-hidden px-4 sm:px-6 lg:px-8"
-      >
+        {/* recent.design / Awwwards-style category filter pills */}
         <div
-          ref={trackRef}
-          className="mx-auto flex max-w-7xl flex-col gap-8 lg:max-w-none lg:flex-row lg:items-stretch lg:gap-8 lg:pr-[12vw]"
+          role="tablist"
+          aria-label="Filter personal projects"
+          className="mt-10 flex flex-wrap items-center gap-2"
         >
-          {PERSONAL_PROJECTS.map((project) => (
-            <article
-              key={project.id}
-              className="atelier-light-panel w-full shrink-0 overflow-hidden rounded-2xl p-6 sm:p-8 lg:w-[82vw] lg:max-w-[960px]"
-            >
-              <div className="grid h-full items-center gap-8 lg:grid-cols-12">
-                <div className="space-y-4 lg:col-span-6">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                    <span className="rounded bg-[#16253a] px-2.5 py-0.5 font-semibold text-teal-300">
-                      {project.index}
-                    </span>
-                    <span className="font-semibold text-[#0d9488]">
-                      {project.role}
-                    </span>
-                  </div>
+          {FILTER_OPTIONS.map((opt) => {
+            const active = selectedFilter === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedFilter(opt.id)}
+                className={cn(
+                  "rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-all",
+                  active
+                    ? "border-[#14151a] bg-[#14151a] text-white shadow-sm"
+                    : "border-slate-300 bg-white text-slate-700 hover:border-[#1a2ffb] hover:text-[#1a2ffb]"
+                )}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
 
-                  <h3 className="font-display text-2xl font-bold text-[#101b2d] sm:text-3xl">
-                    {project.name}
-                  </h3>
+        {/* Native vertical showcase cards (zero GSAP pin, zero accidental navigation) */}
+        <div className="mt-8 space-y-8">
+          {visibleProjects.map((project, idx) => {
+            const isExpanded = expandedId === project.id;
+            const imageFirst = idx % 2 === 1;
 
-                  <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
-                    {project.purpose}
-                  </p>
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ y: 18 }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.4 }}
+                className="editorial-light-card relative overflow-hidden rounded-3xl p-6 sm:p-8"
+              >
+                {/* Architectural + markers */}
+                <span className="pointer-events-none absolute top-3 left-3 font-mono text-[10px] text-slate-300">
+                  +
+                </span>
+                <span className="pointer-events-none absolute top-3 right-3 font-mono text-[10px] text-slate-300">
+                  +
+                </span>
 
-                  <div className="rounded-xl border border-slate-200 bg-[#f5f4ef] p-4 text-xs leading-relaxed text-slate-700">
-                    <p>
-                      <strong className="font-mono text-[#101b2d]">
-                        Problem:{" "}
-                      </strong>
-                      {project.problem}
-                    </p>
-                    <p className="mt-1.5">
-                      <strong className="font-mono text-[#0d9488]">
-                        Solution:{" "}
-                      </strong>
-                      {project.solution}
-                    </p>
-                  </div>
+                <div className="grid items-start gap-8 lg:grid-cols-12">
+                  {/* Text Column */}
+                  <div
+                    className={cn(
+                      "space-y-4 lg:col-span-6",
+                      imageFirst && "lg:order-2"
+                    )}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 font-mono text-xs">
+                        <span className="rounded-full bg-[#14151a] px-2.5 py-0.5 font-semibold text-teal-300">
+                          {project.index}
+                        </span>
+                        <span className="font-semibold text-[#1a2ffb]">
+                          {project.repoName}
+                        </span>
+                      </div>
 
-                  <ul className="space-y-1.5">
-                    {project.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2 text-xs text-slate-700"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0d9488]" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-[#101b2d]"
-                      >
-                        {tech}
+                      <span className="rounded-full border border-slate-200 bg-[#f0f2fa] px-3 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+                        Independent Build
                       </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#16253a] px-4 py-2.5 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#101b2d]"
-                    >
-                      <BookOpen className="h-3.5 w-3.5 text-teal-300" />
-                      <span>Technical Breakdown</span>
-                    </button>
-
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-xs font-semibold text-[#101b2d] transition-colors hover:border-[#0d9488] hover:text-[#0d9488]"
-                    >
-                      <GitHubIcon className="h-3.5 w-3.5" />
-                      <span>GitHub Repo</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Contrast Dark Workspace Frame */}
-                <div className="lg:col-span-6">
-                  <div className="rounded-2xl bg-[#101b2d] p-3 shadow-xl">
-                    <div className="mb-2 flex items-center justify-between px-1 font-mono text-[10px] text-slate-300">
-                      <span className="text-teal-300">
-                        Interactive Concept Preview
-                      </span>
-                      <span>{project.repoName}</span>
                     </div>
+
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-[#14151a] sm:text-3xl">
+                      {project.name}
+                    </h3>
+
+                    <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                      {project.purpose}
+                    </p>
+
+                    <div className="rounded-2xl border border-slate-200 bg-[#f8f9fc] p-4">
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1a2ffb]">
+                        My Role &amp; Engineering Focus
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-700 sm:text-sm">
+                        {project.role}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-700"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Inline expandable Problem/Solution & Implementation */}
+                    {isExpanded && (
+                      <div className="space-y-3 rounded-2xl border border-[#1a2ffb]/20 bg-[#f0f2fa]/80 p-4 text-xs leading-relaxed text-slate-700">
+                        <div>
+                          <span className="font-mono text-[10px] font-bold uppercase text-[#14151a]">
+                            Problem:{" "}
+                          </span>
+                          {project.problem}
+                        </div>
+                        <div>
+                          <span className="font-mono text-[10px] font-bold uppercase text-[#0d9488]">
+                            Solution:{" "}
+                          </span>
+                          {project.solution}
+                        </div>
+                        <div>
+                          <span className="font-mono text-[10px] font-bold uppercase text-[#1a2ffb]">
+                            Implementation:{" "}
+                          </span>
+                          {project.implementation}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Action Controls — intentional button clicks only */}
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="inline-flex items-center gap-2 rounded-full bg-[#14151a] px-4 py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-[#1a2ffb]"
+                      >
+                        <Maximize2 className="h-3.5 w-3.5" />
+                        <span>Inspect Full Breakdown</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleExpand(project.id)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-2 font-mono text-xs font-semibold text-slate-700 transition-colors hover:border-[#14151a] hover:text-[#14151a]"
+                      >
+                        {isExpanded ? (
+                          <>
+                            <ChevronUp className="h-3.5 w-3.5" />
+                            <span>Hide Architecture</span>
+                          </>
+                        ) : (
+                          <>
+                            <ChevronDown className="h-3.5 w-3.5" />
+                            <span>Problem &amp; Specs</span>
+                          </>
+                        )}
+                      </button>
+
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-2 font-mono text-xs font-semibold text-slate-700 transition-colors hover:border-[#1a2ffb] hover:text-[#1a2ffb]"
+                        >
+                          <GitHubIcon className="h-3.5 w-3.5" />
+                          <span>Source Code</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Interactive UI Preview Column */}
+                  <div
+                    className={cn(
+                      "rounded-2xl border border-slate-200 bg-[#0f1b2d] p-3.5 shadow-lg lg:col-span-6",
+                      imageFirst && "lg:order-1"
+                    )}
+                  >
                     <ProjectMockupRenderer projectId={project.id} />
                   </div>
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      {/* Additional Personal Repositories Strip */}
-      <div className="relative z-10 mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-[#0d9488]">
-              Additional Personal Builds
-            </p>
-            <h3 className="mt-1 font-display text-2xl font-bold text-[#101b2d]">
-              More Independent Repositories
-            </h3>
-          </div>
-          <a
-            href={DEVELOPER.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 font-mono text-xs font-semibold text-[#101b2d] hover:border-[#0d9488] hover:text-[#0d9488]"
-          >
-            <GitHubIcon className="h-4 w-4" />
-            <span>All Repos on GitHub</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+              </motion.article>
+            );
+          })}
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {OTHER_PERSONAL_PROJECTS.map((item) => (
-            <div
-              key={item.id}
-              className="atelier-light-panel flex flex-col justify-between rounded-2xl p-5"
-            >
+        {/* Other Verified Personal Projects Index (Brittany Chiang sibling-dim + recent.design launch badges) */}
+        <div className="mt-16">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#14151a] text-teal-300">
+                <FolderGit2 className="h-4 w-4" />
+              </span>
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#16253a] text-teal-300">
-                    <FolderGit2 className="h-4 w-4" />
-                  </span>
-                  <span className="font-mono text-[10px] uppercase text-slate-500">
-                    {item.category}
-                  </span>
-                </div>
-                <h4 className="mt-4 font-display text-lg font-bold text-[#101b2d]">
-                  {item.name}
-                </h4>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  {item.summary}
+                <h3 className="font-display text-xl font-bold text-[#14151a]">
+                  Additional Verified Personal Builds
+                </h3>
+                <p className="font-mono text-xs text-slate-600">
+                  Security, SEO, and web UI repositories listed across Naukri &amp; GitHub
                 </p>
               </div>
+            </div>
+          </div>
 
-              <div className="mt-4 border-t border-slate-200 pt-3">
-                <div className="flex flex-wrap gap-1.5">
+          <div className="sibling-dim-group grid gap-4 md:grid-cols-3">
+            {OTHER_PERSONAL_PROJECTS.map((item) => (
+              <div
+                key={item.id}
+                className="sibling-dim-item editorial-light-card flex flex-col justify-between rounded-2xl p-5 hover:border-[#1a2ffb]/50"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-[#f0f2fa] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1a2ffb]">
+                      {item.category}
+                    </span>
+
+                    {item.githubUrl && (
+                      <a
+                        href={item.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${item.name} on GitHub`}
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-white text-[#14151a] transition-colors hover:border-[#14151a] hover:bg-[#14151a] hover:text-white"
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
+
+                  <h4 className="mt-4 font-display text-lg font-bold text-[#14151a]">
+                    {item.name}
+                  </h4>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3">
                   {item.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-[10px] text-slate-700"
+                      className="rounded-full bg-[#f0f2fa] px-2.5 py-0.5 font-mono text-[10px] font-medium text-slate-700"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-                {item.githubUrl && (
-                  <a
-                    href={item.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#0d9488] hover:underline"
-                  >
-                    <GitHubIcon className="h-3.5 w-3.5" />
-                    <span>View Source</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                )}
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 

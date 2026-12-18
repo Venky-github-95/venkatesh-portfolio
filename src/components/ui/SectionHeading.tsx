@@ -28,31 +28,35 @@ export function SectionHeading({
         <span
           className={
             isLight
-              ? "rounded bg-[#16253a] px-2.5 py-0.5 font-semibold text-teal-300"
-              : "rounded bg-teal-400/15 px-2.5 py-0.5 font-semibold text-teal-300"
+              ? "rounded-full bg-[#14151a] px-2.5 py-0.5 font-semibold text-teal-300"
+              : "rounded-full bg-teal-400/15 px-2.5 py-0.5 font-semibold text-teal-300"
           }
         >
           {index}
         </span>
-        <span className={isLight ? "font-semibold text-slate-600" : "text-teal-200"}>
+        <span className="text-slate-400">+</span>
+        <span
+          className={
+            isLight ? "font-semibold text-[#1a2ffb]" : "text-teal-200"
+          }
+        >
           {eyebrow}
         </span>
       </div>
 
-      {/* Overflow-masked transform reveal (opacity always 1) */}
       <div className="overflow-hidden">
         <motion.h2
-          initial={{ y: "28%" }}
+          initial={{ y: "24%" }}
           whileInView={{ y: "0%" }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className={`font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.7rem] lg:leading-[1.12] ${
-            isLight ? "text-[#101b2d]" : "text-white"
+          className={`font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.7rem] lg:leading-[1.1] ${
+            isLight ? "text-[#14151a]" : "text-white"
           }`}
         >
           {title}{" "}
           {accent && (
-            <span className={isLight ? "text-[#0d9488]" : "text-teal-300"}>
+            <span className={isLight ? "text-[#1a2ffb]" : "text-teal-300"}>
               {accent}
             </span>
           )}
