@@ -1,4 +1,5 @@
 import React from "react";
+import { AmbientWorldCanvas } from "@/components/canvas/AmbientWorldCanvas";
 import { PageLoader } from "@/components/layout/PageLoader";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { Navbar } from "@/components/layout/Navbar";
@@ -7,30 +8,25 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
-import { ContributionsSection } from "@/components/sections/ContributionsSection";
-import { FirefoxVipShowcase } from "@/components/sections/FirefoxVipShowcase";
+import { CryptoAndTmaShowcase } from "@/components/sections/CryptoAndTmaShowcase";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { EducationSection } from "@/components/sections/EducationSection";
-import { CertificationsSection } from "@/components/sections/CertificationsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function HomePage() {
   return (
     <>
+      <AmbientWorldCanvas />
       <PageLoader />
       <CustomCursor />
       <Navbar />
 
-      <main className="relative overflow-x-clip">
+      <main className="relative z-10 overflow-x-clip">
         <HeroSection />
         <AboutSection />
         <SkillsSection />
         <ExperienceSection />
-        <ContributionsSection />
-        <FirefoxVipShowcase />
+        <CryptoAndTmaShowcase />
         <ProjectsSection />
-        <EducationSection />
-        <CertificationsSection />
         <ContactSection />
       </main>
 

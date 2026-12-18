@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Copy, Info, Mail, Phone, Send } from "lucide-react";
+import { Check, Copy, Mail, Phone, Send } from "lucide-react";
 import { DEVELOPER } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/TechLogos";
@@ -91,40 +91,40 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-teal-400/20 bg-[#0b1a28] py-24 sm:py-28"
+      className="relative z-10 border-t border-[#a3b0a8]/15 bg-[#0c1210]/95 py-20 sm:py-24"
     >
-      <div className="bg-dark-crosshair-grid pointer-events-none absolute inset-0 opacity-60" />
+      <div className="bg-obsidian-grid pointer-events-none absolute inset-0 opacity-65" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="09"
-          eyebrow="Contact"
+          index="06"
+          eyebrow="Direct Contact"
           title="Let's Connect &"
-          accent="Build Together"
-          description="Open to Full-Stack Web Developer roles, FinTech & real-time engineering opportunities, and technical collaborations."
+          accent="Collaborate"
+          description="Open to Full-Stack Web Developer roles, real-time web applications, and FinTech / MERN engineering work."
         />
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
+        <div className="mt-10 grid gap-7 lg:grid-cols-12">
           <motion.div
-            initial={{ y: 16 }}
+            initial={{ y: 12 }}
             whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.4 }}
-            className="sibling-dim-group min-w-0 space-y-3.5 lg:col-span-5"
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.35 }}
+            className="sibling-dim-group min-w-0 space-y-3 lg:col-span-5"
           >
-            <div className="sibling-dim-item min-w-0 overflow-hidden rounded-2xl border border-teal-300/25 bg-[#081322] p-4 sm:p-5">
+            <div className="sibling-dim-item min-w-0 overflow-hidden rounded-2xl border border-[#a3b0a8]/20 bg-[#131c18] p-4 sm:p-5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-300/35 bg-[#0f1b2d] text-teal-300">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#3ee07f]/35 bg-[#0c1210] text-[#3ee07f]">
                     <Mail className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#8a9991]">
                       Email
                     </p>
                     <a
                       href={`mailto:${DEVELOPER.email}`}
-                      className="block truncate font-display text-sm font-semibold text-white hover:text-teal-300"
+                      className="block truncate font-display text-xs font-semibold text-[#f3f1ea] hover:text-[#3ee07f] sm:text-sm"
                     >
                       {DEVELOPER.email}
                     </a>
@@ -134,10 +134,10 @@ export function ContactSection() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-teal-300/30 bg-[#0d2934] text-slate-200 hover:border-teal-300 hover:text-teal-300"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#a3b0a8]/25 bg-[#0c1210] text-[#f3f1ea] hover:border-[#3ee07f] hover:text-[#3ee07f]"
                 >
                   {copiedEmail ? (
-                    <Check className="h-4 w-4 text-teal-300" />
+                    <Check className="h-4 w-4 text-[#3ee07f]" />
                   ) : (
                     <Copy className="h-4 w-4" />
                   )}
@@ -147,16 +147,16 @@ export function ContactSection() {
 
             <a
               href={`tel:${DEVELOPER.phone.replace(/\s+/g, "")}`}
-              className="sibling-dim-item flex items-center gap-3.5 rounded-2xl border border-teal-300/25 bg-[#081322] p-4 transition-colors hover:border-teal-300 sm:p-5"
+              className="sibling-dim-item flex items-center gap-3.5 rounded-2xl border border-[#a3b0a8]/20 bg-[#131c18] p-4 transition-colors hover:border-[#3ee07f] sm:p-5"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-300/35 bg-[#0f1b2d] text-teal-300">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#3ee07f]/35 bg-[#0c1210] text-[#3ee07f]">
                 <Phone className="h-4 w-4" />
               </span>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#8a9991]">
                   Phone
                 </p>
-                <p className="font-display text-sm font-semibold text-white">
+                <p className="font-display text-sm font-semibold text-[#f3f1ea]">
                   {DEVELOPER.phone}
                 </p>
               </div>
@@ -166,16 +166,16 @@ export function ContactSection() {
               href={DEVELOPER.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="sibling-dim-item flex items-center gap-3.5 rounded-2xl border border-teal-300/25 bg-[#081322] p-4 transition-colors hover:border-teal-300 sm:p-5"
+              className="sibling-dim-item flex items-center gap-3.5 rounded-2xl border border-[#a3b0a8]/20 bg-[#131c18] p-4 transition-colors hover:border-[#3ee07f] sm:p-5"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-300/35 bg-[#0f1b2d] text-teal-300">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#3ee07f]/35 bg-[#0c1210] text-[#3ee07f]">
                 <LinkedInIcon className="h-4 w-4" />
               </span>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#8a9991]">
                   LinkedIn
                 </p>
-                <p className="font-display text-sm font-semibold text-white">
+                <p className="truncate font-display text-sm font-semibold text-[#f3f1ea]">
                   linkedin.com/in/venkatesh-m-vk090503
                 </p>
               </div>
@@ -185,16 +185,16 @@ export function ContactSection() {
               href={DEVELOPER.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="sibling-dim-item flex items-center gap-3.5 rounded-2xl border border-teal-300/25 bg-[#081322] p-4 transition-colors hover:border-teal-300 sm:p-5"
+              className="sibling-dim-item flex items-center gap-3.5 rounded-2xl border border-[#a3b0a8]/20 bg-[#131c18] p-4 transition-colors hover:border-[#3ee07f] sm:p-5"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-300/35 bg-[#0f1b2d] text-teal-300">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#3ee07f]/35 bg-[#0c1210] text-[#3ee07f]">
                 <GitHubIcon className="h-4 w-4" />
               </span>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#8a9991]">
                   GitHub
                 </p>
-                <p className="font-display text-sm font-semibold text-white">
+                <p className="truncate font-display text-sm font-semibold text-[#f3f1ea]">
                   github.com/Venky-github-95
                 </p>
               </div>
@@ -202,23 +202,24 @@ export function ContactSection() {
           </motion.div>
 
           <motion.div
-            initial={{ y: 16 }}
+            initial={{ y: 12 }}
             whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.4, delay: 0.06 }}
-            className="hud-panel min-w-0 rounded-3xl p-6 sm:p-8 lg:col-span-7"
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.35, delay: 0.05 }}
+            className="obsidian-card min-w-0 rounded-3xl p-6 sm:p-7 lg:col-span-7"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block font-mono text-xs text-slate-200"
+                    className="block font-mono text-xs text-[#d4ddd8]"
                   >
                     Your Name
                   </label>
                   <input
                     id="contact-name"
+                    name="name"
                     type="text"
                     value={form.name}
                     onChange={(e) => {
@@ -226,22 +227,23 @@ export function ContactSection() {
                       setValidatedReady(false);
                     }}
                     placeholder="Recruiter / Hiring Manager"
-                    className="mt-1.5 w-full rounded-xl border border-teal-300/25 bg-[#0d2934] px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-teal-300 focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#a3b0a8]/25 bg-[#0c1210] px-4 py-2.5 text-sm text-[#f3f1ea] placeholder:text-[#66776f] focus:border-[#3ee07f] focus:outline-none"
                   />
                   {errors.name && (
-                    <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
+                    <p className="mt-1 text-xs text-[#e89b3c]">{errors.name}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block font-mono text-xs text-slate-200"
+                    className="block font-mono text-xs text-[#d4ddd8]"
                   >
                     Email Address
                   </label>
                   <input
                     id="contact-email"
+                    name="email"
                     type="email"
                     value={form.email}
                     onChange={(e) => {
@@ -249,10 +251,10 @@ export function ContactSection() {
                       setValidatedReady(false);
                     }}
                     placeholder="name@company.com"
-                    className="mt-1.5 w-full rounded-xl border border-teal-300/25 bg-[#0d2934] px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-teal-300 focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#a3b0a8]/25 bg-[#0c1210] px-4 py-2.5 text-sm text-[#f3f1ea] placeholder:text-[#66776f] focus:border-[#3ee07f] focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
+                    <p className="mt-1 text-xs text-[#e89b3c]">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -260,35 +262,37 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block font-mono text-xs text-slate-200"
+                  className="block font-mono text-xs text-[#d4ddd8]"
                 >
                   Subject
                 </label>
                 <input
                   id="contact-subject"
+                  name="subject"
                   type="text"
                   value={form.subject}
                   onChange={(e) => {
                     setForm({ ...form, subject: e.target.value });
                     setValidatedReady(false);
                   }}
-                  placeholder="Full-Stack Role / FinTech Project"
-                  className="mt-1.5 w-full rounded-xl border border-teal-300/25 bg-[#0d2934] px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-teal-300 focus:outline-none"
+                  placeholder="Full-Stack Opportunity / Project Collaboration"
+                  className="mt-1.5 w-full rounded-xl border border-[#a3b0a8]/25 bg-[#0c1210] px-4 py-2.5 text-sm text-[#f3f1ea] placeholder:text-[#66776f] focus:border-[#3ee07f] focus:outline-none"
                 />
                 {errors.subject && (
-                  <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>
+                  <p className="mt-1 text-xs text-[#e89b3c]">{errors.subject}</p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block font-mono text-xs text-slate-200"
+                  className="block font-mono text-xs text-[#d4ddd8]"
                 >
                   Message
                 </label>
                 <textarea
                   id="contact-message"
+                  name="message"
                   rows={4}
                   value={form.message}
                   onChange={(e) => {
@@ -296,61 +300,54 @@ export function ContactSection() {
                     setValidatedReady(false);
                   }}
                   placeholder="Share role details or project scope..."
-                  className="mt-1.5 w-full resize-none rounded-xl border border-teal-300/25 bg-[#0d2934] px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-teal-300 focus:outline-none"
+                  className="mt-1.5 w-full resize-none rounded-xl border border-[#a3b0a8]/25 bg-[#0c1210] px-4 py-2.5 text-sm text-[#f3f1ea] placeholder:text-[#66776f] focus:border-[#3ee07f] focus:outline-none"
                 />
                 {errors.message && (
-                  <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
+                  <p className="mt-1 text-xs text-[#e89b3c]">{errors.message}</p>
                 )}
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal-300 px-6 py-3 text-sm font-semibold text-[#081322] transition-colors hover:bg-teal-200"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3ee07f] px-6 py-3 text-sm font-semibold text-[#0c1210] transition-colors hover:bg-[#5ce895]"
               >
                 <Send className="h-4 w-4" />
-                <span>Validate &amp; Compose Email</span>
+                <span>Compose Email Draft</span>
               </button>
 
               {validatedReady && (
                 <div
                   role="status"
-                  className="rounded-xl border border-teal-300/40 bg-teal-400/10 p-4 text-xs text-slate-100"
+                  className="rounded-2xl border border-[#3ee07f]/40 bg-[#3ee07f]/10 p-4 text-xs text-[#f3f1ea]"
                 >
-                  <div className="flex items-start gap-2.5">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
-                    <div className="space-y-2.5">
-                      <p className="leading-relaxed">
-                        Message validated. Since this static GitHub Pages site
-                        has no server mailer, open your email client or copy
-                        the formatted draft:
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        <a
-                          href={mailtoHref}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-teal-300 px-3.5 py-2 font-semibold text-[#0a1f28]"
-                        >
-                          <Mail className="h-3.5 w-3.5" />
-                          Open Email App
-                        </a>
-                        <button
-                          type="button"
-                          onClick={handleCopyDraft}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-teal-300/35 bg-[#0d2934] px-3.5 py-2 font-semibold text-white"
-                        >
-                          {copiedDraft ? (
-                            <>
-                              <Check className="h-3.5 w-3.5 text-teal-300" />
-                              Copied
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3.5 w-3.5" />
-                              Copy Draft
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    </div>
+                  <p className="leading-relaxed">
+                    Ready to send via your default email client or clipboard:
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    <a
+                      href={mailtoHref}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#3ee07f] px-4 py-2 font-semibold text-[#0c1210]"
+                    >
+                      <Mail className="h-3.5 w-3.5" />
+                      Open Email Client
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyDraft}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#a3b0a8]/30 bg-[#0c1210] px-4 py-2 font-semibold text-[#f3f1ea]"
+                    >
+                      {copiedDraft ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#3ee07f]" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          Copy Message
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
               )}

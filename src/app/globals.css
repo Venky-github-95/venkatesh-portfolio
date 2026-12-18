@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --slate-hero: #0f1b2d;
-  --lavender-paper: #f0f2fa;
-  --pure-card: #ffffff;
-  --cobalt-electric: #1a2ffb;
-  --cobalt-soft: #3b82f6;
-  --petrol-deep: #081820;
-  --teal-hud: #2dd4bf;
-  --cyan-hud: #38bdf8;
-  --ink-obsidian: #14151a;
+  --obsidian-base: #0c1210;
+  --obsidian-surface: #131c18;
+  --obsidian-elevated: #1a2621;
+  --stone-cream: #f3f1ea;
+  --linen-warm: #eae6da;
+  --emerald-luminous: #3ee07f;
+  --emerald-deep: #15803d;
+  --amber-signal: #e89b3c;
+  --amber-ink: #b45309;
+  --ink-forest: #101714;
 }
 
 @theme inline {
-  --color-background: var(--slate-hero);
-  --color-foreground: #f8fafc;
+  --color-background: var(--obsidian-base);
+  --color-foreground: #f3f1ea;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
@@ -22,19 +23,19 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #0f1b2d;
+  background-color: #0c1210;
 }
 
 body {
-  background-color: #0f1b2d;
-  color: #f8fafc;
+  background-color: #0c1210;
+  color: #f3f1ea;
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.3);
-  color: #ffffff;
+  background: rgba(62, 224, 127, 0.28);
+  color: #f3f1ea;
 }
 
 ::-webkit-scrollbar {
@@ -42,52 +43,51 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b1422;
+  background: #090e0c;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2b4263;
+  background: #273931;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: #3ee07f;
 }
 
-/* Lusion-inspired architectural grid & crosshair system */
-.bg-dark-crosshair-grid {
-  background-size: 64px 64px;
+.bg-obsidian-grid {
+  background-size: 56px 56px;
   background-image:
-    linear-gradient(to right, rgba(226, 232, 240, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 232, 240, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(62, 224, 127, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(62, 224, 127, 0.05) 1px, transparent 1px);
 }
 
-.bg-light-crosshair-grid {
-  background-size: 64px 64px;
+.bg-stone-grid {
+  background-size: 56px 56px;
   background-image:
-    linear-gradient(to right, rgba(20, 21, 26, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 21, 26, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(16, 23, 20, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 23, 20, 0.055) 1px, transparent 1px);
 }
 
-.hud-panel {
-  background: rgba(15, 27, 45, 0.88);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  box-shadow: 0 22px 48px -24px rgba(4, 10, 20, 0.72);
+.obsidian-card {
+  background: rgba(19, 28, 24, 0.92);
+  border: 1px solid rgba(163, 176, 168, 0.2);
+  box-shadow: 0 20px 44px -22px rgba(4, 8, 7, 0.72);
 }
 
-.editorial-light-card {
+.stone-card {
   background: #ffffff;
-  border: 1px solid rgba(20, 21, 26, 0.1);
-  box-shadow: 0 18px 42px -24px rgba(20, 21, 26, 0.14);
+  border: 1px solid rgba(16, 23, 20, 0.12);
+  box-shadow: 0 18px 38px -24px rgba(16, 23, 20, 0.14);
 }
 
-/* Brittany Chiang sibling-dimming hover group */
+/* Sibling focus dimming interaction */
 .sibling-dim-group:hover > .sibling-dim-item:not(:hover) {
-  opacity: 0.52;
+  opacity: 0.56;
 }
 
 .sibling-dim-item {
-  transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

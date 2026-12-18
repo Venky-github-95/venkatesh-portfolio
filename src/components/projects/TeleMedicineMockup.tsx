@@ -9,27 +9,25 @@ export function TeleMedicineMockup() {
   const [tab, setTab] = useState<PortalTab>("appointments");
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-white/10 bg-[#05060b] text-slate-200">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0a0d17] px-3.5 py-2.5">
+    <div className="w-full overflow-hidden rounded-2xl border border-[#3ee07f]/25 bg-[#0c1210] text-[#f3f1ea]">
+      <div className="flex items-center justify-between border-b border-[#a3b0a8]/15 bg-[#131c18] px-3.5 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-indigo-400/35 bg-indigo-400/10">
-            <Stethoscope className="h-3.5 w-3.5 text-indigo-300" />
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg border border-[#3ee07f]/40 bg-[#3ee07f]/15">
+            <Stethoscope className="h-3.5 w-3.5 text-[#3ee07f]" />
           </span>
-          <span className="font-display text-xs font-semibold text-white">
+          <span className="font-display text-xs font-semibold">
             TeleMedicine MERN Portal
           </span>
         </div>
-        <span className="rounded border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+        <span className="rounded-full border border-[#e89b3c]/35 bg-[#e89b3c]/15 px-2.5 py-0.5 font-mono text-[10px] text-[#e89b3c]">
           Patient · Doctor · Admin
         </span>
       </div>
 
-      {/* Role/Module Switcher */}
-      <div className="grid grid-cols-3 gap-1 border-b border-white/[0.07] bg-[#080b14] p-1.5">
+      <div className="grid grid-cols-3 gap-1 border-b border-[#a3b0a8]/15 bg-[#090e0c] p-1.5">
         {[
-          { id: "appointments" as const, label: "Appointments", icon: CalendarClock },
-          { id: "prescriptions" as const, label: "Prescriptions", icon: ClipboardList },
+          { id: "appointments" as const, label: "Bookings", icon: CalendarClock },
+          { id: "prescriptions" as const, label: "Digital Rx", icon: ClipboardList },
           { id: "chat" as const, label: "Doctor Chat", icon: MessageSquare },
         ].map((item) => {
           const Icon = item.icon;
@@ -39,20 +37,19 @@ export function TeleMedicineMockup() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`flex items-center justify-center gap-1 rounded-md py-1.5 font-mono text-[10px] transition-colors ${
+              className={`flex items-center justify-center gap-1 rounded-lg py-1.5 font-mono text-[10px] transition-colors ${
                 active
-                  ? "bg-indigo-400/15 text-indigo-200 border border-indigo-400/35"
-                  : "text-slate-400 hover:text-white border border-transparent"
+                  ? "border border-[#3ee07f]/40 bg-[#3ee07f]/20 text-[#3ee07f]"
+                  : "border border-transparent text-[#8a9991] hover:text-white"
               }`}
             >
               <Icon className="h-3 w-3 shrink-0" />
-              <span className="truncate">{item.label}</span>
+              <span>{item.label}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Tab Body */}
       <div className="p-3.5">
         {tab === "appointments" && (
           <div className="space-y-2">
@@ -62,17 +59,17 @@ export function TeleMedicineMockup() {
             ].map((row) => (
               <div
                 key={row.doc}
-                className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-[#0b0f1b] px-3 py-2.5"
+                className="flex items-center justify-between rounded-xl border border-[#a3b0a8]/15 bg-[#131c18] px-3 py-2.5"
               >
                 <div>
-                  <p className="text-xs font-semibold text-white">{row.doc}</p>
-                  <p className="font-mono text-[10px] text-slate-400">{row.time}</p>
+                  <p className="text-xs font-semibold">{row.doc}</p>
+                  <p className="font-mono text-[10px] text-[#8a9991]">{row.time}</p>
                 </div>
                 <span
-                  className={`rounded px-2 py-0.5 font-mono text-[9px] ${
+                  className={`rounded-full px-2 py-0.5 font-mono text-[9px] ${
                     row.ok
-                      ? "bg-emerald-400/15 text-emerald-300"
-                      : "bg-cyan-400/15 text-cyan-300"
+                      ? "bg-[#3ee07f]/20 text-[#3ee07f]"
+                      : "bg-[#e89b3c]/20 text-[#e89b3c]"
                   }`}
                 >
                   {row.ok ? "Active" : "Queued"}
@@ -83,30 +80,30 @@ export function TeleMedicineMockup() {
         )}
 
         {tab === "prescriptions" && (
-          <div className="rounded-lg border border-white/[0.08] bg-[#0b0f1b] p-3 text-xs">
-            <div className="flex items-center justify-between font-mono text-[10px] text-indigo-300">
+          <div className="rounded-xl border border-[#a3b0a8]/15 bg-[#131c18] p-3 text-xs">
+            <div className="flex items-center justify-between font-mono text-[10px] text-[#3ee07f]">
               <span>Digital Rx Record</span>
               <span>/api/prescriptions</span>
             </div>
-            <p className="mt-2 font-semibold text-white">
-              Consultation Summary &amp; Dosage Plan
-            </p>
-            <p className="mt-1 text-[11px] text-slate-400">
-              Synced from DoctorPrescriptionForm to UserPrescriptions &amp; MedicalRecordsPage via MongoDB.
+            <p className="mt-2 font-semibold">Consultation Summary &amp; Dosage Plan</p>
+            <p className="mt-1 text-[11px] text-[#a3b0a8]">
+              Synced between DoctorPrescriptionForm, UserPrescriptions &amp; MedicalRecordsPage in MongoDB.
             </p>
           </div>
         )}
 
         {tab === "chat" && (
-          <div className="space-y-2 text-xs">
-            <div className="rounded-lg border border-white/[0.07] bg-[#0b0f1b] px-3 py-2 text-slate-300">
-              <span className="font-mono text-[10px] text-cyan-300">Patient:</span>{" "}
-              Uploaded lab report in Medical Records.
+          <div className="space-y-2 rounded-xl border border-[#a3b0a8]/15 bg-[#131c18] p-3 text-[11px]">
+            <div className="flex justify-between font-mono text-[10px] text-[#e89b3c]">
+              <span>Doctor ↔ Patient Thread</span>
+              <span>Messaging.js</span>
             </div>
-            <div className="rounded-lg border border-indigo-400/25 bg-indigo-400/10 px-3 py-2 text-slate-100">
-              <span className="font-mono text-[10px] text-indigo-300">Doctor:</span>{" "}
-              Reviewed vitals—updated prescription is ready.
-            </div>
+            <p className="text-[#c6d1cb]">
+              &ldquo;Uploaded lab report—ready for follow-up review.&rdquo;
+            </p>
+            <p className="text-[#3ee07f]">
+              Doctor: &ldquo;Updated digital prescription in /api/prescriptions.&rdquo;
+            </p>
           </div>
         )}
       </div>

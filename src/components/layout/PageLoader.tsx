@@ -10,13 +10,13 @@ export function PageLoader() {
 
   useEffect(() => {
     if (shouldReduceMotion) {
-      const quick = window.setTimeout(() => setVisible(false), 80);
+      const quick = window.setTimeout(() => setVisible(false), 60);
       return () => window.clearTimeout(quick);
     }
 
-    const t1 = window.setTimeout(() => setPct(64), 160);
-    const t2 = window.setTimeout(() => setPct(100), 340);
-    const t3 = window.setTimeout(() => setVisible(false), 560);
+    const t1 = window.setTimeout(() => setPct(64), 140);
+    const t2 = window.setTimeout(() => setPct(100), 300);
+    const t3 = window.setTimeout(() => setVisible(false), 490);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
@@ -31,34 +31,34 @@ export function PageLoader() {
           initial={{ y: 0 }}
           exit={{
             y: "-100%",
-            transition: { duration: 0.45, ease: [0.76, 0, 0.24, 1] },
+            transition: { duration: 0.42, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[95] flex flex-col justify-between bg-[#081820] p-6 sm:p-10"
+          className="fixed inset-0 z-[95] flex flex-col justify-between bg-[#0c1210] p-6 sm:p-10"
           aria-hidden="true"
         >
-          <div className="flex items-center justify-between font-mono text-xs text-slate-300">
-            <span>VENKATESH M // ENGINEERING PORTFOLIO</span>
-            <span className="text-teal-300">/{String(pct).padStart(3, "0")}</span>
+          <div className="flex items-center justify-between font-mono text-xs text-[#a3b0a8]">
+            <span>VENKATESH M // PORTFOLIO</span>
+            <span className="text-[#3ee07f]">/{String(pct).padStart(3, "0")}</span>
           </div>
 
           <div className="mx-auto w-full max-w-sm space-y-3">
             <div className="flex items-baseline justify-between font-mono text-xs">
-              <span className="text-slate-300">initializing workspace</span>
-              <span className="text-2xl font-bold text-white">/{pct}</span>
+              <span className="text-[#a3b0a8]">mounting interactive environment</span>
+              <span className="text-xl font-bold text-[#f3f1ea]">/{pct}</span>
             </div>
-            <div className="h-[2px] w-full overflow-hidden bg-slate-800">
+            <div className="h-[2px] w-full overflow-hidden bg-[#1a2621]">
               <motion.div
                 initial={{ width: "18%" }}
                 animate={{ width: `${pct}%` }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="h-full bg-gradient-to-r from-teal-300 via-sky-400 to-[#1a2ffb]"
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                className="h-full bg-gradient-to-r from-[#3ee07f] to-[#e89b3c]"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
+          <div className="flex items-center justify-between font-mono text-[11px] text-[#8a9991]">
             <span>FULL-STACK DEVELOPER</span>
-            <span>FINTECH &amp; REAL-TIME SYSTEMS</span>
+            <span>FINTECH · REAL-TIME · WEB</span>
           </div>
         </motion.div>
       )}

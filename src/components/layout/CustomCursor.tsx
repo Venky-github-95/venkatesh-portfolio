@@ -68,18 +68,18 @@ export function CustomCursor() {
       <motion.div
         style={{ x: ringX, y: ringY }}
         animate={{
-          width: isHovering ? 38 : 26,
-          height: isHovering ? 38 : 26,
+          width: isHovering ? 36 : 24,
+          height: isHovering ? 36 : 24,
           borderColor: isHovering
-            ? "rgba(56, 189, 248, 0.9)"
-            : "rgba(45, 212, 191, 0.45)",
+            ? "rgba(232, 155, 60, 0.9)"
+            : "rgba(62, 224, 127, 0.45)",
         }}
         transition={{ duration: 0.14 }}
         className="-translate-x-1/2 -translate-y-1/2 rounded-full border"
       />
       <motion.div
         style={{ x: cursorX, y: cursorY }}
-        className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400"
+        className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3ee07f]"
       />
     </div>
   );

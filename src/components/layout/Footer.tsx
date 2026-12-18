@@ -18,24 +18,24 @@ export function Footer() {
 
   return (
     <>
-      <footer className="border-t border-slate-700/50 bg-[#07131e] py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <footer className="relative z-10 border-t border-[#a3b0a8]/15 bg-[#090e0c] py-9">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 sm:flex-row sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-teal-400/40 bg-[#0f1b2d] font-mono text-xs font-bold text-teal-300">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3ee07f]/40 bg-[#131c18] font-mono text-xs font-bold text-[#3ee07f]">
               VM
             </span>
             <div>
-              <p className="font-display text-sm font-semibold text-white">
+              <p className="font-display text-sm font-semibold text-[#f3f1ea]">
                 {DEVELOPER.name}
               </p>
-              <p className="font-mono text-[11px] text-slate-300">
+              <p className="font-mono text-[11px] text-[#a3b0a8]">
                 Full-Stack Web Developer · ~1.5 Years Experience
               </p>
             </div>
           </div>
 
-          <p className="font-mono text-[11px] text-slate-400">
-            Next.js · TypeScript · Tailwind CSS · Framer Motion
+          <p className="font-mono text-[11px] text-[#8a9991]">
+            Next.js · TypeScript · Three.js · Framer Motion · Tailwind CSS
           </p>
 
           <div className="flex items-center gap-2.5">
@@ -44,7 +44,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-600/50 bg-[#101b2d] text-slate-300 transition-colors hover:border-teal-300 hover:text-teal-300"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#a3b0a8]/25 bg-[#131c18] text-[#d4ddd8] transition-colors hover:border-[#3ee07f] hover:text-[#3ee07f]"
             >
               <GitHubIcon className="h-4 w-4" />
             </a>
@@ -53,14 +53,14 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-600/50 bg-[#101b2d] text-slate-300 transition-colors hover:border-teal-300 hover:text-teal-300"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#a3b0a8]/25 bg-[#131c18] text-[#d4ddd8] transition-colors hover:border-[#3ee07f] hover:text-[#3ee07f]"
             >
               <LinkedInIcon className="h-4 w-4" />
             </a>
             <a
               href={`mailto:${DEVELOPER.email}`}
               aria-label="Email Venkatesh M"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-600/50 bg-[#101b2d] text-slate-300 transition-colors hover:border-sky-300 hover:text-sky-300"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#a3b0a8]/25 bg-[#131c18] text-[#d4ddd8] transition-colors hover:border-[#e89b3c] hover:text-[#e89b3c]"
             >
               <Mail className="h-4 w-4" />
             </a>
@@ -77,7 +77,7 @@ export function Footer() {
             exit={{ scale: 0.85, y: 10 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"
-            className="fixed bottom-6 right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-teal-300/50 bg-[#0f1b2d] text-teal-300 shadow-lg transition-colors hover:bg-teal-300 hover:text-[#0f1b2d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+            className="fixed bottom-6 right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[#3ee07f]/45 bg-[#131c18] text-[#3ee07f] shadow-lg transition-colors hover:bg-[#3ee07f] hover:text-[#0c1210]"
           >
             <ArrowUp className="h-4 w-4" />
           </motion.button>

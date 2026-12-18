@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download, CheckCircle2, AlertCircle } from "lucide-react";
+import { Download, CheckCircle2 } from "lucide-react";
 import { DEVELOPER } from "@/data/portfolio";
 import { cn, withBasePath } from "@/lib/utils";
 
@@ -55,19 +55,19 @@ export function ResumeButton({
         title="Download Resume"
         onClick={handleDownload}
         className={cn(
-          "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300",
+          "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3ee07f]",
           variant === "primary" &&
-            "bg-teal-300 px-5 py-3.5 text-sm font-semibold text-[#101b2d] hover:-translate-y-0.5 hover:bg-teal-200",
+            "bg-[#3ee07f] px-5 py-3 text-sm font-semibold text-[#0c1210] hover:-translate-y-0.5 hover:bg-[#5ce895]",
           variant === "outline" &&
-            "border border-slate-400/40 bg-[#101b2d] px-5 py-3.5 text-sm text-white hover:border-teal-300 hover:text-teal-300",
+            "border border-[#a3b0a8]/35 bg-[#131c18] px-5 py-3 text-sm text-[#f3f1ea] hover:border-[#3ee07f] hover:text-[#3ee07f]",
           variant === "compact" &&
-            "border border-slate-500/40 bg-[#101b2d] px-3 py-1.5 font-mono text-[11px] text-slate-100 hover:border-teal-300 hover:text-teal-300",
+            "border border-[#a3b0a8]/30 bg-[#131c18] px-3.5 py-1.5 font-mono text-[11px] text-[#f3f1ea] hover:border-[#3ee07f] hover:text-[#3ee07f]",
           className
         )}
       >
         {status === "ready" ? (
           <>
-            <CheckCircle2 className="h-4 w-4 text-teal-300" />
+            <CheckCircle2 className="h-4 w-4 text-[#3ee07f]" />
             <span>{variant === "compact" ? "Ready" : "Resume Downloaded"}</span>
           </>
         ) : (
@@ -83,15 +83,10 @@ export function ResumeButton({
           </>
         )}
       </a>
-
       {status === "missing" && (
-        <div
-          role="status"
-          className="mt-2 flex max-w-xs items-start gap-2 rounded-lg border border-amber-400/40 bg-[#101b2d] px-3 py-2 text-xs text-amber-200 shadow-xl"
-        >
-          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-          <span>Unable to reach Resume PDF right now.</span>
-        </div>
+        <span className="mt-1 font-mono text-[10px] text-[#e89b3c]">
+          Resume unavailable right now
+        </span>
       )}
     </div>
   );

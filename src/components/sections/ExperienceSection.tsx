@@ -1,110 +1,217 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Briefcase, Calendar, History, Layers } from "lucide-react";
-import { DEVELOPER, PRIOR_INTERNSHIPS } from "@/data/portfolio";
+import {
+  Briefcase,
+  Calendar,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  History,
+} from "lucide-react";
+import {
+  DEVELOPER,
+  PRIOR_INTERNSHIPS,
+  PROFESSIONAL_CONTRIBUTIONS,
+} from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { cn } from "@/lib/utils";
 
 export function ExperienceSection() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [showInternships, setShowInternships] = useState(false);
+
+  const current = PROFESSIONAL_CONTRIBUTIONS[activeIdx];
+
   return (
     <section
       id="experience"
-      className="relative border-t border-slate-200 bg-[#f8fafc] py-24 text-[#14151a] sm:py-28"
+      className="relative z-10 border-t border-stone-300 bg-[#eae6da] py-20 text-[#101714] sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="03"
           eyebrow="Category A · Previous Employment"
-          title="Professional Experience —"
+          title="Career Journey at"
           accent="Pixel Web Solutions"
-          description="Previously worked at Pixel Web Solutions (~1 year and 5 months) building cryptocurrency exchange modules, copy trading engines, WebSockets, Telegram Mini Apps, and Laravel backends."
+          description="Select each work folder to inspect verified full-stack engineering contributions across cryptocurrency trading interfaces, automated systems, WebSockets, Telegram Mini Apps, and Laravel backends."
           tone="light"
         />
 
-        <motion.div
-          initial={{ y: 16 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.45 }}
-          className="editorial-light-card mt-10 rounded-3xl p-6 sm:p-8"
-        >
-          <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-6 lg:flex-row lg:items-center">
+        {/* Verified Tenure Header */}
+        <div className="stone-card mt-8 rounded-3xl p-5 sm:p-6">
+          <div className="flex flex-col justify-between gap-4 border-b border-stone-200 pb-5 lg:flex-row lg:items-center">
             <div>
-              <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#14151a] px-3.5 py-1 font-semibold text-teal-300">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#101714] px-3 py-1 font-semibold text-[#3ee07f]">
                   <Briefcase className="h-3.5 w-3.5" />
                   {DEVELOPER.company}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-100 px-3 py-1 font-semibold text-[#14151a]">
-                  <Calendar className="h-3.5 w-3.5 text-[#1a2ffb]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#f3f1ea] px-3 py-1 font-semibold text-[#101714]">
+                  <Calendar className="h-3.5 w-3.5 text-[#15803d]" />
                   {DEVELOPER.employmentPeriod}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 font-semibold text-amber-800">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 font-semibold text-[#b45309]">
                   <History className="h-3.5 w-3.5" />
                   Previous Employment · No Longer Employed There
                 </span>
               </div>
 
-              <h3 className="mt-4 font-display text-2xl font-bold text-[#14151a] sm:text-3xl">
+              <h3 className="mt-3 font-display text-xl font-bold text-[#101714] sm:text-2xl">
                 {DEVELOPER.role}
               </h3>
 
-              <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs text-slate-600">
+              <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-[#47544d]">
                 <span>
-                  Joining Date: <strong className="text-[#14151a]">{DEVELOPER.joiningDate}</strong>
+                  Joining Date: <strong className="text-[#101714]">{DEVELOPER.joiningDate}</strong>
                 </span>
                 <span>
-                  Last Working Day: <strong className="text-[#14151a]">{DEVELOPER.lastWorkingDay}</strong>
+                  Last Working Day: <strong className="text-[#101714]">{DEVELOPER.lastWorkingDay}</strong>
                 </span>
                 <span>
-                  Total Experience: <strong className="text-[#1a2ffb]">~1 Year 5 Months</strong>
+                  Duration: <strong className="text-[#15803d]">~1 Year 5 Months</strong>
                 </span>
               </div>
             </div>
 
-            <div className="max-w-md rounded-2xl border border-slate-200 bg-[#f0f2fa] p-4">
-              <p className="flex items-center gap-2 font-mono text-xs font-semibold text-[#1a2ffb]">
-                <Layers className="h-4 w-4" />
-                5 Individual Work Items Below
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
-                Each platform module delivered during my tenure at Pixel Web
-                Solutions is detailed below, strictly separate from my
-                personal projects.
-              </p>
-            </div>
+            <button
+              type="button"
+              onClick={() => setShowInternships((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 self-start rounded-full border border-stone-300 bg-[#f3f1ea] px-4 py-2 font-mono text-xs font-semibold text-[#101714] transition-colors hover:border-[#15803d] hover:text-[#15803d] lg:self-auto"
+            >
+              <span>Prior Internships (2021–2025)</span>
+              {showInternships ? (
+                <ChevronUp className="h-3.5 w-3.5" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5" />
+              )}
+            </button>
           </div>
 
-          <div className="mt-6">
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-wider text-slate-500">
-              Prior Web Development Internships (2021 – 2025)
-            </p>
-            <div className="sibling-dim-group grid gap-4 md:grid-cols-3">
+          {showInternships && (
+            <div className="mt-4 grid gap-3 border-b border-stone-200 pb-5 md:grid-cols-3">
               {PRIOR_INTERNSHIPS.map((intern) => (
                 <div
                   key={`${intern.company}-${intern.period}`}
-                  className="sibling-dim-item rounded-2xl border border-slate-200 bg-slate-50 p-4 hover:border-[#1a2ffb]/45 hover:bg-white"
+                  className="rounded-2xl border border-stone-200 bg-[#f3f1ea] p-3.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-sm font-bold text-[#14151a]">
+                    <span className="font-display text-sm font-bold text-[#101714]">
                       {intern.company}
                     </span>
-                    <span className="font-mono text-xs font-semibold text-[#1a2ffb]">
+                    <span className="font-mono text-xs font-semibold text-[#15803d]">
                       {intern.period}
                     </span>
                   </div>
-                  <p className="mt-0.5 font-mono text-[11px] text-slate-600">
-                    {intern.role}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-700">
-                    {intern.summary}
-                  </p>
+                  <p className="font-mono text-[11px] text-[#47544d]">{intern.role}</p>
+                  <p className="mt-1.5 text-xs text-[#47544d]">{intern.summary}</p>
                 </div>
               ))}
             </div>
+          )}
+
+          {/* Interactive 5 Engineering Folders */}
+          <div className="mt-6 grid gap-6 lg:grid-cols-12">
+            <div className="min-w-0 space-y-2 lg:col-span-5">
+              {PROFESSIONAL_CONTRIBUTIONS.map((item, idx) => {
+                const active = idx === activeIdx;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    className={cn(
+                      "w-full rounded-2xl border p-4 text-left transition-all",
+                      active
+                        ? "border-[#101714] bg-[#101714] text-[#f3f1ea] shadow-md"
+                        : "border-stone-200 bg-[#f3f1ea] text-[#101714] hover:border-[#15803d]"
+                    )}
+                  >
+                    <div className="flex items-center justify-between font-mono text-[11px]">
+                      <span className={active ? "text-[#3ee07f]" : "text-[#15803d]"}>
+                        STAGE {item.index}
+                      </span>
+                      <span className={active ? "text-[#e89b3c]" : "text-[#47544d]"}>
+                        {item.technologies.slice(0, 2).join(" · ")}
+                      </span>
+                    </div>
+                    <h4 className="mt-1 font-display text-base font-bold">
+                      {item.name}
+                    </h4>
+                  </button>
+                );
+              })}
+            </div>
+
+            <motion.div
+              key={current.id}
+              initial={{ y: 6 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.2 }}
+              className="min-w-0 rounded-2xl border border-stone-200 bg-[#f3f1ea] p-5 sm:p-6 lg:col-span-7"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-300 pb-3">
+                <span className="font-mono text-xs font-semibold text-[#15803d]">
+                  STAGE {current.index} · {current.context}
+                </span>
+              </div>
+
+              <h4 className="mt-3 font-display text-xl font-bold text-[#101714]">
+                {current.name}
+              </h4>
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-stone-200 bg-white p-3.5">
+                  <p className="font-mono text-[10px] font-semibold uppercase text-[#b45309]">
+                    Scope &amp; System Built
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#47544d] sm:text-sm">
+                    {current.developed}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-stone-200 bg-white p-3.5">
+                  <p className="font-mono text-[10px] font-semibold uppercase text-[#15803d]">
+                    My Contribution
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#47544d] sm:text-sm">
+                    {current.individualContribution}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                {current.features.map((feat) => (
+                  <div
+                    key={feat}
+                    className="flex items-start gap-2 rounded-xl border border-stone-200 bg-white p-2.5 text-xs text-[#101714]"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#15803d]" />
+                    <span>{feat}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 rounded-xl border border-stone-200 bg-white p-3 text-xs text-[#47544d]">
+                <span className="font-mono text-[10px] font-bold uppercase text-[#101714]">
+                  Technical Notes:{" "}
+                </span>
+                {current.technicalImplementation}
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {current.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full bg-[#101714] px-3 py-1 font-mono text-[11px] font-medium text-[#3ee07f]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
