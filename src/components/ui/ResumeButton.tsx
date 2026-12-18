@@ -53,24 +53,24 @@ export function ResumeButton({
         download="Venkatesh_M_Web_Developer_Resume.pdf"
         onClick={handleDownload}
         className={cn(
-          "group inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
+          "group inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8f560]",
           variant === "primary" &&
-            "bg-gradient-to-r from-cyan-400 to-indigo-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/15 hover:-translate-y-0.5",
+            "bg-[#c8f560] px-6 py-3.5 text-sm font-semibold text-[#0c0d10] hover:-translate-y-0.5",
           variant === "outline" &&
-            "border border-white/12 bg-white/[0.03] px-6 py-3.5 text-sm text-slate-100 backdrop-blur-md hover:border-cyan-400/50 hover:bg-white/[0.06] hover:-translate-y-0.5",
+            "border border-white/15 bg-[#13151b] px-5 py-3.5 text-sm text-[#f3efe6] hover:border-[#c8f560]/60 hover:text-[#c8f560]",
           variant === "compact" &&
-            "border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-slate-200 hover:border-cyan-400/50 hover:text-white",
+            "border border-white/12 bg-[#13151b] px-3 py-1.5 font-mono text-[11px] text-zinc-200 hover:border-[#c8f560]/60 hover:text-[#c8f560]",
           className
         )}
       >
         {status === "ready" ? (
           <>
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <CheckCircle2 className="h-4 w-4 text-[#c8f560]" />
             <span>Resume Downloaded</span>
           </>
         ) : (
           <>
-            <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             <span>
               {status === "checking" ? "Preparing PDF..." : "Download Resume"}
             </span>
@@ -81,15 +81,15 @@ export function ResumeButton({
       {status === "missing" && (
         <div
           role="status"
-          className="mt-2 flex max-w-xs items-start gap-2 rounded-lg border border-amber-500/30 bg-slate-950/95 px-3 py-2 text-xs text-amber-200 shadow-xl"
+          className="mt-2 flex max-w-xs items-start gap-2 rounded-lg border border-amber-500/35 bg-[#13151b] px-3 py-2 text-xs text-amber-200 shadow-xl"
         >
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
           <span>
-            Resume file pending upload at{" "}
-            <code className="font-mono text-amber-300">
+            Place your PDF at{" "}
+            <code className="font-mono text-[#c8f560]">
               public/Venkatesh_M_Web_Developer_Resume.pdf
-            </code>
-            . Reach out via Email or LinkedIn below!
+            </code>{" "}
+            to enable direct download.
           </span>
         </div>
       )}

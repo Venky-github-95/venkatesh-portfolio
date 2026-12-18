@@ -26,7 +26,7 @@ const jetbrainsMono = localFont({
 const siteUrl = "https://venky-github-95.github.io/venkatesh-portfolio";
 
 export const viewport: Viewport = {
-  themeColor: "#06070b",
+  themeColor: "#0c0d10",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -34,16 +34,16 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Venkatesh M | Full-Stack Web Developer — FinTech & Real-Time Systems",
+  title: "Venkatesh M — Full-Stack Web Developer | FinTech & Real-Time Systems",
   description:
-    "Portfolio of Venkatesh M, Full-Stack Web Developer experienced in FinTech and Cryptocurrency exchange platforms (Firefox.VIP), automated trading systems, real-time WebSocket dashboards, React, Next.js, Laravel, Node.js, and MERN applications.",
+    "Portfolio of Venkatesh M, Full-Stack Web Developer at Pixel Web Solutions (June 2025 – Nov 2026) specializing in FinTech & Cryptocurrency platforms (firefox.vip), real-time trading dashboards, MERN stack, and Laravel engineering.",
   keywords: [
     "Venkatesh M",
     "Full-Stack Web Developer",
+    "firefox.vip",
+    "Pixel Web Solutions",
     "FinTech Developer",
     "Cryptocurrency Exchange",
-    "Firefox.VIP",
-    "Pixel Web Solutions",
     "Next.js",
     "React.js",
     "Laravel",
@@ -56,10 +56,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Venkatesh M | Full-Stack Web Developer",
+    title: "Venkatesh M — Full-Stack Web Developer",
     description:
-      "Full-Stack Web Developer specializing in FinTech & Cryptocurrency platforms, real-time trading dashboards, REST APIs, and scalable web applications.",
-    siteName: "Venkatesh M — Developer Portfolio",
+      "FinTech & Cryptocurrency platform development (firefox.vip), real-time WebSocket dashboards, and full-stack MERN & Laravel web applications.",
+    siteName: "Venkatesh M Portfolio",
     images: [
       {
         url: `${siteUrl}/images/venky-profile.png`,
@@ -71,9 +71,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Venkatesh M | Full-Stack Web Developer",
+    title: "Venkatesh M — Full-Stack Web Developer",
     description:
-      "FinTech & Cryptocurrency platforms, automated trading dashboards, real-time WebSocket UIs, and full-stack web applications.",
+      "Full-Stack Web Developer specializing in FinTech, Cryptocurrency exchanges (firefox.vip), and scalable web systems.",
     images: [`${siteUrl}/images/venky-profile.png`],
   },
   robots: {
@@ -92,10 +92,10 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#06070b] text-slate-100 antialiased">
+      <body className="min-h-screen bg-[#0c0d10] text-[#f3efe6] antialiased">
         <a
           href="#home"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950 focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#c8f560] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0c0d10] focus:outline-none"
         >
           Skip to content
         </a>

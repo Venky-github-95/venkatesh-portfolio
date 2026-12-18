@@ -1,66 +1,76 @@
-export type SkillCategory =
-  | "Frontend Engineering"
-  | "Backend & Frameworks"
-  | "Databases"
-  | "Protocols & Tooling";
+export type SkillLayer =
+  | "Frontend"
+  | "Protocols & Tooling"
+  | "Backend"
+  | "Databases";
 
-export interface SkillItem {
+export interface SkillNode {
+  id: string;
   name: string;
   logoKey: string;
-  category: SkillCategory;
-  role: string;
+  layer: SkillLayer;
+  summary: string;
+  connectsTo: string[];
+  usedIn: string[];
 }
 
-export interface FeaturedProjectItem {
+export interface FeaturedProjectDetail {
   id: "image-healer" | "chatbot-ai" | "pentest-tools" | "telemedicine";
+  index: string;
   title: string;
   repoName: string;
-  tagline: string;
   category: string;
-  description: string;
-  problemSolved: string;
-  contribution: string;
+  overview: string;
+  problem: string;
+  solution: string;
+  contributions: string[];
   features: string[];
-  technologies: string[];
+  frontendStack: string[];
+  backendStack: string[];
+  apisAndStorage: string[];
+  technicalImplementation: string;
   githubUrl: string;
-  demoNote: string;
+  conceptStatus: string;
 }
 
-export interface OtherProjectItem {
+export interface ArchiveProjectRow {
   id: string;
+  year: string;
   title: string;
-  category: string;
-  description: string;
-  highlights: string[];
-  technologies: string[];
+  category: "FinTech" | "Full-Stack" | "Security" | "AI" | "Frontend";
+  summary: string;
+  stack: string[];
   githubUrl?: string;
+  referenceUrl?: string;
+  featuredTarget?: string;
 }
 
-export interface ExperienceItem {
+export interface ExperienceRecord {
   company: string;
   role: string;
   period: string;
   domain: string;
   isPrimary?: boolean;
-  summary: string;
+  overview: string;
   contributions: string[];
+  platforms: string[];
   technologies: string[];
 }
 
-export interface EducationItem {
+export interface EducationRecord {
   degree: string;
   institution: string;
   location: string;
   period: string;
   score: string;
-  note?: string;
+  highlight?: string;
 }
 
-export interface CertificationItem {
+export interface CertificationRecord {
   title: string;
   issuer: string;
   year?: string;
-  category: "AI & Engineering" | "Core Technical" | "Internships & Workshops";
+  group: "AI & Engineering" | "Core Technical" | "Internships & Workshops";
 }
 
 export const DEVELOPER = {
@@ -68,60 +78,233 @@ export const DEVELOPER = {
   initials: "VM",
   role: "Full-Stack Web Developer",
   company: "Pixel Web Solutions",
-  employmentPeriod: "June 16, 2025 – November 30, 2026",
+  employmentPeriod: "16 June 2025 – 30 November 2026",
   email: "venkateshmurugesan9503@gmail.com",
   phone: "+91 9360112564",
   github: "https://github.com/Venky-github-95",
-  linkedin: "https://www.linkedin.com/in/venkateshmdev/",
+  linkedin: "https://linkedin.com/in/venkatesh-m-vk090503",
+  naukri: "https://www.naukri.com/mnjuser/profile",
   resumePath: "/Venkatesh_M_Web_Developer_Resume.pdf",
   profileImage: "/images/venky-profile.png",
-  heroIntro:
-    "Full-Stack Web Developer experienced in FinTech and Cryptocurrency platforms, real-time trading dashboards, automated trading systems, REST APIs, and responsive full-stack web applications.",
-  aboutParagraphs: [
-    "I am a Full-Stack Web Developer with professional experience building production FinTech and Cryptocurrency platforms at Pixel Web Solutions alongside full-stack MERN and PHP/Laravel applications.",
-    "My work spans responsive frontend interfaces, backend API architecture, WebSocket-driven live market streams, automated trading dashboards, and Telegram Mini Apps—combining clean engineering with reliable real-time user experiences.",
+  location: "Madurai, Tamil Nadu, India",
+  heroSummary:
+    "Full-Stack Web Developer with hands-on production experience in FinTech & Cryptocurrency platforms (firefox.vip), automated trading interfaces, real-time WebSocket systems, and scalable MERN & Laravel web applications.",
+  aboutStatement:
+    "I build web software where real-time data accuracy, resilient backend APIs, and responsive user interfaces converge.",
+  aboutBody: [
+    "At Pixel Web Solutions (June 2025 – November 2026), I worked on FinTech and Cryptocurrency exchange systems including firefox.vip, Spot & Futures trading views, order books, automated trading workflows, admin dashboards, and Telegram Mini Apps.",
+    "Across MERN, Next.js, and PHP/Laravel ecosystems, I focus on clean component architecture, structured REST & WebSocket integrations, relational and NoSQL data modeling, and continuous technical growth.",
   ],
 };
 
-export const SKILLS: SkillItem[] = [
-  // Frontend Engineering
-  { name: "JavaScript", logoKey: "javascript", category: "Frontend Engineering", role: "Async logic & ES6+ state" },
-  { name: "React.js", logoKey: "react", category: "Frontend Engineering", role: "Modular UI & hooks" },
-  { name: "Next.js", logoKey: "nextjs", category: "Frontend Engineering", role: "App Router & static export" },
-  { name: "HTML", logoKey: "html5", category: "Frontend Engineering", role: "Semantic web structure" },
-  { name: "CSS", logoKey: "css3", category: "Frontend Engineering", role: "Responsive grid & motion" },
-  { name: "Bootstrap", logoKey: "bootstrap", category: "Frontend Engineering", role: "Component grid layouts" },
-  // Backend & Frameworks
-  { name: "Node.js", logoKey: "nodejs", category: "Backend & Frameworks", role: "Event-driven runtime" },
-  { name: "Express.js", logoKey: "express", category: "Backend & Frameworks", role: "REST services & middleware" },
-  { name: "PHP", logoKey: "php", category: "Backend & Frameworks", role: "Server-side web logic" },
-  { name: "Laravel", logoKey: "laravel", category: "Backend & Frameworks", role: "FinTech APIs & MVC backends" },
-  { name: "Python", logoKey: "python", category: "Backend & Frameworks", role: "Backend scripting & vision" },
-  // Databases
-  { name: "MongoDB", logoKey: "mongodb", category: "Databases", role: "Document schemas & search" },
-  { name: "MySQL", logoKey: "mysql", category: "Databases", role: "Relational transactions" },
+export const SKILL_NODES: SkillNode[] = [
+  // Frontend
+  {
+    id: "html",
+    name: "HTML",
+    logoKey: "html5",
+    layer: "Frontend",
+    summary: "Accessible semantic document structure",
+    connectsTo: ["css", "js", "bootstrap"],
+    usedIn: ["Image Healer", "Yoga Studio Web App"],
+  },
+  {
+    id: "css",
+    name: "CSS",
+    logoKey: "css3",
+    layer: "Frontend",
+    summary: "Responsive grid, Flexbox & motion styling",
+    connectsTo: ["html", "bootstrap", "react"],
+    usedIn: ["Image Healer", "Telemedicine Platform", "Car SEO Website"],
+  },
+  {
+    id: "bootstrap",
+    name: "Bootstrap",
+    logoKey: "bootstrap",
+    layer: "Frontend",
+    summary: "Rapid responsive layout & utility grids",
+    connectsTo: ["html", "css", "js"],
+    usedIn: ["Car SEO Website", "Astro Web Solution Internship"],
+  },
+  {
+    id: "js",
+    name: "JavaScript",
+    logoKey: "javascript",
+    layer: "Frontend",
+    summary: "ES6+ async execution & browser state",
+    connectsTo: ["react", "nextjs", "nodejs", "rest", "ws"],
+    usedIn: ["firefox.vip", "ChatBot AI", "Telemedicine Platform", "Image Healer"],
+  },
+  {
+    id: "react",
+    name: "React.js",
+    logoKey: "react",
+    layer: "Frontend",
+    summary: "Component architecture, hooks & stateful UIs",
+    connectsTo: ["js", "nextjs", "rest", "ws", "express"],
+    usedIn: ["firefox.vip", "Penetration Testing Tools", "Telemedicine Platform", "ChatBot AI"],
+  },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    logoKey: "nextjs",
+    layer: "Frontend",
+    summary: "App Router, SSR & static export builds",
+    connectsTo: ["react", "js", "rest", "ws"],
+    usedIn: ["FinTech Dashboards", "Portfolio Architecture"],
+  },
   // Protocols & Tooling
-  { name: "REST APIs", logoKey: "rest", category: "Protocols & Tooling", role: "Structured endpoints & auth" },
-  { name: "WebSockets", logoKey: "websockets", category: "Protocols & Tooling", role: "Live order books & tickers" },
-  { name: "Git", logoKey: "git", category: "Protocols & Tooling", role: "Version control & branching" },
+  {
+    id: "rest",
+    name: "REST APIs",
+    logoKey: "rest",
+    layer: "Protocols & Tooling",
+    summary: "Structured JSON endpoints, auth & validation",
+    connectsTo: ["react", "nextjs", "nodejs", "express", "laravel", "php"],
+    usedIn: ["firefox.vip", "Telemedicine Platform", "Penetration Testing Tools", "ChatBot AI"],
+  },
+  {
+    id: "ws",
+    name: "WebSockets",
+    logoKey: "websockets",
+    layer: "Protocols & Tooling",
+    summary: "Bi-directional live market & status streams",
+    connectsTo: ["react", "nextjs", "nodejs", "laravel"],
+    usedIn: ["firefox.vip", "Crypto Order Books", "Penetration Testing Tools"],
+  },
+  {
+    id: "git",
+    name: "Git",
+    logoKey: "git",
+    layer: "Protocols & Tooling",
+    summary: "Version control, branching & release workflows",
+    connectsTo: ["react", "nodejs", "laravel", "php"],
+    usedIn: ["All GitHub Repositories", "Pixel Web Solutions"],
+  },
+  // Backend
+  {
+    id: "nodejs",
+    name: "Node.js",
+    logoKey: "nodejs",
+    layer: "Backend",
+    summary: "Event-driven server runtime & API services",
+    connectsTo: ["express", "rest", "ws", "mongodb"],
+    usedIn: ["Penetration Testing Tools", "Telemedicine Platform", "ChatBot AI", "Car SEO Website"],
+  },
+  {
+    id: "express",
+    name: "Express.js",
+    logoKey: "express",
+    layer: "Backend",
+    summary: "REST middleware, routing & AI/security proxies",
+    connectsTo: ["nodejs", "rest", "mongodb"],
+    usedIn: ["ChatBot AI", "Penetration Testing Tools", "Telemedicine Platform", "Car SEO Website"],
+  },
+  {
+    id: "php",
+    name: "PHP",
+    logoKey: "php",
+    layer: "Backend",
+    summary: "Server-side controllers & image processing workflows",
+    connectsTo: ["laravel", "mysql", "rest"],
+    usedIn: ["firefox.vip", "Image Healer", "Maxelerator Foundation"],
+  },
+  {
+    id: "laravel",
+    name: "Laravel",
+    logoKey: "laravel",
+    layer: "Backend",
+    summary: "MVC architecture, queues & FinTech APIs",
+    connectsTo: ["php", "mysql", "rest", "ws"],
+    usedIn: ["Pixel Web Solutions FinTech Systems", "firefox.vip"],
+  },
+  {
+    id: "python",
+    name: "Python",
+    logoKey: "python",
+    layer: "Backend",
+    summary: "Backend scripting & verification services",
+    connectsTo: ["rest", "mongodb"],
+    usedIn: ["Unified MFA System (GuardianX)"],
+  },
+  // Databases
+  {
+    id: "mongodb",
+    name: "MongoDB",
+    logoKey: "mongodb",
+    layer: "Databases",
+    summary: "NoSQL collections, Atlas $search & schemas",
+    connectsTo: ["nodejs", "express", "python"],
+    usedIn: ["Penetration Testing Tools", "Telemedicine Platform", "Car SEO Website", "Unified MFA System"],
+  },
+  {
+    id: "mysql",
+    name: "MySQL",
+    logoKey: "mysql",
+    layer: "Databases",
+    summary: "Relational schemas, ledgers & auth persistence",
+    connectsTo: ["php", "laravel"],
+    usedIn: ["firefox.vip", "Image Healer", "FinTech Transaction Ledgers"],
+  },
 ];
 
-export const WORK_EXPERIENCE: ExperienceItem[] = [
+export const FIREFOX_VIP_DATA = {
+  name: "firefox.vip",
+  referenceUrl: "https://firefox.vip",
+  company: "Pixel Web Solutions",
+  roleLabel: "FinTech & Cryptocurrency Platform Contribution",
+  headline: "Unified Crypto Payment Gateway & Spot Exchange Ecosystem",
+  summary:
+    "Worked across multiple modules of the firefox.vip platform—supporting personal and business cryptocurrency accounts with unified balance tracking, deposits, withdrawals, internal transfers, spot trading views, LHU ecosystem utility integration, and compliance workflows.",
+  verifiedModules: [
+    {
+      id: "personal-business",
+      title: "Personal & Business Accounts",
+      detail:
+        "Dual account experience enabling individuals to transfer/convert assets and merchants to generate crypto payment links and accept digital payments.",
+    },
+    {
+      id: "unified-wallet",
+      title: "Unified Dashboard & Transfers",
+      detail:
+        "Centralized interface consolidating wallet balances, deposits, withdrawals, internal peer-to-peer transfers, and transaction history.",
+    },
+    {
+      id: "spot-lhu",
+      title: "Spot Trading & LHU Ecosystem",
+      detail:
+        "Spot trading workflows, live cryptocurrency price updates, dedicated trade wallets, and platform utility token (LHU) integration.",
+    },
+    {
+      id: "kyc-telegram",
+      title: "KYC/AML/KYT & Telegram Access",
+      detail:
+        "Compliance verification flows (KYC, AML, KYT), referral modules, API access, and Telegram sign-in / real-time activity notifications.",
+    },
+  ],
+};
+
+export const WORK_EXPERIENCE: ExperienceRecord[] = [
   {
     company: "Pixel Web Solutions",
     role: "Web Developer / Full-Stack Web Developer",
-    period: "June 16, 2025 – November 30, 2026",
-    domain: "FinTech & Cryptocurrency Software Development",
+    period: "16 June 2025 – 30 November 2026",
+    domain: "FinTech & Cryptocurrency Development",
     isPrimary: true,
-    summary:
-      "Built and maintained FinTech and cryptocurrency exchange applications, contributing across real-time trading interfaces, Firefox.VIP platform modules, automated trading systems, admin dashboards, and Telegram Mini Apps.",
+    overview:
+      "Developed, integrated, and maintained production FinTech and cryptocurrency software systems—bridging real-time trading frontends, payment gateway modules, automated trading tools, and backend APIs.",
+    platforms: [
+      "firefox.vip Crypto Exchange & Payment Gateway",
+      "Spot & Futures Trading Terminals",
+      "Automated & Copy Trading Dashboards",
+      "Telegram Mini Apps & Admin Consoles",
+    ],
     contributions: [
-      "Contributed to Firefox.VIP (referenced as Firefox.vap), a full-featured cryptocurrency exchange platform supporting personal and business accounts.",
-      "Developed Spot and Futures trading interfaces with live cryptocurrency price updates and real-time order books.",
-      "Built unified dashboard workflows covering balances, deposits, withdrawals, internal transfers, and transaction history.",
-      "Worked on automated trading systems, Copy Trading workflows, and portfolio management interfaces.",
-      "Integrated WebSocket streams for low-latency market feeds alongside REST API integrations and exchange backend endpoints.",
-      "Developed Telegram Mini Apps and operational admin dashboards for monitoring users, trades, and KYC/AML/KYT workflows.",
+      "Built and maintained core frontend & backend modules for the firefox.vip cryptocurrency platform across personal and business account flows.",
+      "Implemented Spot and Futures trading interfaces featuring real-time order books, live cryptocurrency price feeds, and order execution controls.",
+      "Integrated WebSocket streams and REST APIs to synchronize live market prices, portfolio balances, and transaction history without page reloads.",
+      "Contributed to automated trading systems, Copy Trading views, and portfolio management dashboards.",
+      "Developed operational admin dashboards for user/trade oversight and compliance flows (KYC/AML/KYT), alongside Telegram Mini App interfaces.",
     ],
     technologies: [
       "React.js",
@@ -139,23 +322,25 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     role: "Web Development Intern",
     period: "2025",
     domain: "SEO Automation & API Integration",
-    summary:
-      "Assisted with technical SEO automation workflows, third-party API integration, and Facebook lead management pipelines.",
+    overview:
+      "Assisted with technical SEO automation, REST API integration, and Facebook lead management pipelines.",
+    platforms: ["Lead Management & SEO Tooling"],
     contributions: [
-      "Built automated lead-capture integrations and backend API connectors.",
-      "Supported SEO optimization workflows and structured web reporting.",
+      "Connected third-party lead webhooks and REST endpoints into structured management workflows.",
+      "Supported SEO automation scripts and technical metadata improvements.",
     ],
-    technologies: ["JavaScript", "REST APIs", "PHP", "MySQL"],
+    technologies: ["JavaScript", "PHP", "REST APIs", "MySQL"],
   },
   {
     company: "Maxelerator Foundation",
     role: "Backend Development Intern",
     period: "2023",
     domain: "PHP & CodeIgniter Backend",
-    summary:
-      "Gained hands-on backend engineering experience building server-rendered modules and database integrations with CodeIgniter.",
+    overview:
+      "Developed server-side application modules and relational database queries using CodeIgniter (PHP).",
+    platforms: ["CodeIgniter Web Modules"],
     contributions: [
-      "Implemented MVC controllers, form validation, and MySQL queries in CodeIgniter (PHP).",
+      "Implemented MVC controllers, validation rules, and MySQL CRUD workflows in CodeIgniter.",
     ],
     technologies: ["PHP", "CodeIgniter", "MySQL", "HTML", "CSS"],
   },
@@ -163,203 +348,246 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     company: "Astro Web Solution",
     role: "Frontend Web Development Intern",
     period: "2021",
-    domain: "Frontend Web Technologies",
-    summary:
-      "Completed foundational web development training focused on responsive layouts and interactive frontend components.",
+    domain: "Responsive Web Development",
+    overview:
+      "Built foundational multi-device web pages and interactive UI components.",
+    platforms: ["Responsive Web Interfaces"],
     contributions: [
-      "Built responsive multi-device web pages using semantic HTML, CSS, and JavaScript.",
+      "Translated layout designs into responsive HTML, CSS, and JavaScript pages.",
     ],
     technologies: ["HTML", "CSS", "JavaScript", "Bootstrap"],
   },
 ];
 
-export const FIREFOX_VIP_HIGHLIGHT = {
-  title: "Firefox.VIP",
-  aliasNote: "Referenced as Firefox.vap",
-  subtitle: "Full-Featured Cryptocurrency Exchange Platform — Pixel Web Solutions",
-  description:
-    "Worked across multiple core modules of the Firefox.VIP cryptocurrency exchange platform—delivering unified account dashboards, real-time trading views, asset transfer flows, and administrative controls for personal and business users.",
-  capabilities: [
-    "Unified balance overview, deposits, withdrawals & internal transfers",
-    "Spot trading workflows for personal & business exchange accounts",
-    "KYC, AML & KYT onboarding and compliance verification flows",
-    "Dedicated trade wallets, API key access & referral program modules",
-  ],
-};
-
-export const FINTECH_SPECIALIZATIONS = [
-  {
-    key: "exchange",
-    label: "Cryptocurrency Exchange Platforms",
-    detail: "End-to-end exchange account panels, wallet balances, deposit/withdrawal & internal transfer flows.",
-  },
-  {
-    key: "spot-futures",
-    label: "Spot & Futures Trading Interfaces",
-    detail: "Order entry tickets, market/limit execution UIs, pair switchers, and trading pair telemetry.",
-  },
-  {
-    key: "orderbook",
-    label: "Real-Time Order Books & Live Prices",
-    detail: "WebSocket-driven bid/ask depth ladders and live cryptocurrency ticker synchronization.",
-  },
-  {
-    key: "automation",
-    label: "Automated Trading & Copy Trading",
-    detail: "Interfaces for strategy automation, copy-trading allocation, and execution monitoring.",
-  },
-  {
-    key: "portfolio",
-    label: "Portfolio Management & Transaction History",
-    detail: "Real-time asset breakdowns, ledger filtering, and detailed transaction audit trails.",
-  },
-  {
-    key: "admin-tma",
-    label: "Admin Dashboards & Telegram Mini Apps",
-    detail: "Operational control dashboards alongside lightweight Telegram Mini App trading experiences.",
-  },
-];
-
-export const FEATURED_PROJECTS: FeaturedProjectItem[] = [
+export const FEATURED_PROJECTS: FeaturedProjectDetail[] = [
   {
     id: "image-healer",
+    index: "01",
     title: "Image Healer",
     repoName: "Image-Healer-Img-Editing-Tools-",
-    tagline: "Multi-Module Web Image Processing & PDF Utility Suite",
-    category: "Full-Stack Utility · PHP & MySQL",
-    description:
-      "A web-based image processing software suite combining five core editing and conversion utilities—cropping, resizing, compression, visual filtering, and image-to-PDF conversion—inside an authenticated browser workflow.",
-    problemSolved:
-      "Eliminates switching between fragmented desktop apps or multiple single-purpose websites for everyday image resizing, compression, filters, and PDF bundling.",
-    contribution:
-      "Designed and implemented the five modular processing tools (Img_cropper, HW_changer, Img_editor, Img_to_pdf) alongside PHP/MySQL authentication (`login_form` & `img_healer_db.sql`).",
-    features: [
-      "Image Cropper (`Img_cropper`) with aspect-ratio framing and subject focus",
-      "Height/Width Changer & Compressor (`HW_changer`) supporting lossy/lossless optimization",
-      "Image Filters (`Img_editor`) for brightness, contrast, saturation, blur & sharpening",
-      "Image-to-PDF Converter (`Img_to_pdf`) merging single or multiple images into PDFs",
+    category: "PHP & MySQL Web Utility",
+    overview:
+      "A browser-based image processing suite uniting five practical manipulation and export utilities behind user authentication.",
+    problem:
+      "Everyday workflows like cropping, dimension resizing, file-size compression, visual filtering, and PDF bundling often force users across disconnected websites.",
+    solution:
+      "Consolidated all five utilities into one cohesive PHP/MySQL web application (`Img_cropper`, `HW_changer`, `Img_editor`, `Img_to_pdf`, and `login_form`) with instant visual controls.",
+    contributions: [
+      "Built all five core image utility modules (`Img_cropper`, `HW_changer`, `Img_editor`, `Img_to_pdf`) inside `Image_Healer/`.",
+      "Implemented user authentication backed by PHP and MySQL (`img_healer_db.sql`).",
+      "Created interactive client-side preview controls for aspect ratios, compression quality, visual filters, and multi-image PDF export.",
     ],
-    technologies: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
-    githubUrl: "https://github.com/Venky-github-95/Image-Healer-Img-Editing-Tools-",
-    demoNote: "Local PHP / XAMPP Server App",
+    features: [
+      "Aspect-ratio & custom framing Image Cropper",
+      "Height/Width Resizer with lossy & lossless compression options",
+      "Brightness, contrast, saturation & blur Image Filters",
+      "Single and multi-image to PDF conversion pipeline",
+    ],
+    frontendStack: ["HTML", "CSS", "JavaScript"],
+    backendStack: ["PHP"],
+    apisAndStorage: ["MySQL (img_healer_db.sql)"],
+    technicalImplementation:
+      "Organized into isolated module directories under `Image_Healer/` with shared session authentication and XAMPP-ready MySQL schema.",
+    githubUrl:
+      "https://github.com/Venky-github-95/Image-Healer-Img-Editing-Tools-",
+    conceptStatus: "Interactive Concept Preview (Verified Repo Modules)",
   },
   {
     id: "chatbot-ai",
+    index: "02",
     title: "ChatBot Using React",
     repoName: "ChatBot-Using-React",
-    tagline: "AI Conversational Assistant with React & Express Gemini Proxy",
-    category: "Full-Stack AI · React & Express",
-    description:
-      "An interactive AI chatbot application pairing a React conversational UI with an Express.js backend service powered by Google's Generative AI SDK (`gemini-1.5-flash`).",
-    problemSolved:
-      "Provides a clean browser chat experience while keeping third-party AI API keys isolated on a dedicated Node/Express server instead of exposing credentials on the client.",
-    contribution:
-      "Built the React `Chatbot` chat interface with loading states and history tracking, and engineered the Express `POST /chat` endpoint integrating `@google/generative-ai`.",
-    features: [
-      "Real-time message thread with user/bot role formatting and typing indicator",
-      "Express.js `/chat` REST endpoint using `@google/generative-ai` (`gemini-1.5-flash`)",
-      "Secure environment-variable configuration (`GOOGLE_API_KEY`) via `dotenv` & CORS",
-      "Axios client-server request handling with resilient error fallback messages",
+    category: "AI Conversational App · React & Express",
+    overview:
+      "A full-stack conversational AI web app connecting a React chat interface to an Express.js server powered by Google Gemini (`gemini-1.5-flash`).",
+    problem:
+      "Calling generative AI APIs directly from browser JavaScript exposes private API keys and complicates request orchestration.",
+    solution:
+      "Decoupled the frontend React `Chatbot` component from a dedicated Express.js `POST /chat` proxy service that secures `GOOGLE_API_KEY` via environment variables.",
+    contributions: [
+      "Developed the React `Chatbot.js` interface managing chat history arrays, loading states, and Axios HTTP communication.",
+      "Built the Express.js backend (`index.js`) integrating `@google/generative-ai` (`gemini-1.5-flash`) with CORS and `.env` configuration.",
     ],
-    technologies: ["React.js", "Express.js", "Node.js", "JavaScript", "REST APIs"],
+    features: [
+      "Real-time user/bot message thread with loading indicator",
+      "Express.js `POST /chat` API route wrapping `@google/generative-ai`",
+      "Server-side API key isolation using `dotenv`",
+      "Graceful error handling when backend or API calls fail",
+    ],
+    frontendStack: ["React.js", "JavaScript", "CSS"],
+    backendStack: ["Node.js", "Express.js"],
+    apisAndStorage: ["Google Generative AI SDK (gemini-1.5-flash)", "REST API (/chat)"],
+    technicalImplementation:
+      "React posts user messages via Axios to `http://localhost:5001/chat`; Express invokes `model.generateContent(message)` and returns `{ reply }` JSON.",
     githubUrl: "https://github.com/Venky-github-95/ChatBot-Using-React",
-    demoNote: "Requires Gemini API Key",
+    conceptStatus: "Interactive Concept Preview (Verified Repo Code)",
   },
   {
     id: "pentest-tools",
+    index: "03",
     title: "Penetration Testing Tools Comparison",
     repoName: "Penetration-Testing-Tools-Using-MERN-STACK",
-    tagline: "Security Scanner Evaluation & Vulnerability Dashboard",
-    category: "Cybersecurity · TypeScript & MERN",
-    description:
-      "A full-stack MERN + TypeScript web application built to execute, evaluate, and compare leading vulnerability scanners—OWASP ZAP, VirusTotal, and URLScan.io—from one unified dashboard.",
-    problemSolved:
-      "Helps developers and security testers compare accuracy, scan speed, and severity detection across multiple security engines without manually inspecting separate scanner consoles.",
-    contribution:
-      "Architected the TypeScript/React/Vite frontend (`Owasp.tsx`, `Virustotal.tsx`, `Urlscan.tsx`, `ToolComparison.tsx`, `SecurityReports.tsx`) and Express/MongoDB backend with JWT auth.",
-    features: [
-      "Dedicated scanner integrations for OWASP ZAP, VirusTotal, and URLScan.io APIs",
-      "Interactive `ToolComparison` dashboard with severity breakdowns (Low/Medium/High)",
-      "JWT + bcrypt authenticated scan history stored in MongoDB",
-      "Exportable vulnerability scan reports in PDF and CSV formats",
+    category: "Cybersecurity Platform · TypeScript & MERN",
+    overview:
+      "A full-stack MERN + TypeScript application that runs and benchmarks OWASP ZAP, VirusTotal, and URLScan.io from a single security dashboard.",
+    problem:
+      "Security analysts and developers have to juggle separate dashboards to evaluate how different vulnerability scanners perform on accuracy, speed, and severity coverage.",
+    solution:
+      "Unified OWASP ZAP, VirusTotal, and URLScan.io API integrations into an authenticated TypeScript/React comparison platform with chart analytics and PDF/CSV reporting.",
+    contributions: [
+      "Built the React + TypeScript + Tailwind frontend (`Owasp.tsx`, `Virustotal.tsx`, `Urlscan.tsx`, `ToolComparison.tsx`, `SecurityReports.tsx`, `VulnerabilityScan.tsx`).",
+      "Implemented Express backend route modules (`authroutes.js`, `owaspRoutes.js`, `virustotalRoutes.js`, `urlscanRoutes.js`, `vulnerabilityRoutes.js`) with JWT + bcrypt auth.",
     ],
-    technologies: ["TypeScript", "React.js", "Node.js", "Express.js", "MongoDB", "REST APIs"],
-    githubUrl: "https://github.com/Venky-github-95/Penetration-Testing-Tools-Using-MERN-STACK",
-    demoNote: "Requires Scanner API Keys",
+    features: [
+      "Live integration with OWASP ZAP, VirusTotal, and URLScan.io APIs",
+      "Side-by-side `ToolComparison` severity breakdown (Low / Medium / High)",
+      "JWT & bcrypt authenticated scan history persisted in MongoDB",
+      "Downloadable vulnerability audit reports in PDF & CSV formats",
+    ],
+    frontendStack: ["React.js", "TypeScript", "Vite", "Tailwind CSS"],
+    backendStack: ["Node.js", "Express.js"],
+    apisAndStorage: [
+      "MongoDB",
+      "OWASP ZAP API",
+      "VirusTotal API",
+      "URLScan.io API",
+      "JWT & bcrypt",
+    ],
+    technicalImplementation:
+      "Modular Express route controllers in `penetration_backend/routes/` proxy scan jobs to each scanner API, store normalized results in MongoDB, and feed comparison charts.",
+    githubUrl:
+      "https://github.com/Venky-github-95/Penetration-Testing-Tools-Using-MERN-STACK",
+    conceptStatus: "Interactive Concept Preview (Verified Repo Code)",
   },
   {
     id: "telemedicine",
+    index: "04",
     title: "Telemedicine Platform",
     repoName: "TeleMedicine-Using-MERN",
-    tagline: "Digital Healthcare Portal for Patients, Doctors & Admins",
-    category: "Healthcare · MERN Stack",
-    description:
-      "A full-stack digital healthcare platform connecting patients, doctors, and administrators with appointment scheduling, digital prescriptions, medical records, and integrated doctor–patient messaging.",
-    problemSolved:
-      "Centralizes remote consultations, medical record tracking, and prescription delivery into role-specific dashboards for clinics and patients.",
-    contribution:
-      "Built multi-role React dashboards (`AdminDashboard`, `UserDashboard`, `DoctorPrescriptionForm`, `MedicalRecordsPage`, `DoctorMessagePage`) backed by Express/MongoDB REST routes.",
-    features: [
-      "Role-based flows for Patients, Doctors, and Admins across 7 Express API route modules",
-      "Appointment booking and management (`appointments.js`, `ViewAppointment.js`)",
-      "Digital medical records & doctor prescription creation (`medicalRecords.js`, `prescriptions.js`)",
-      "Built-in patient–doctor messaging module (`message.js`, `Messaging.js`)",
+    category: "Digital Healthcare · MERN Stack",
+    overview:
+      "A role-based digital healthcare application connecting Patients, Doctors, and Admins for remote consultations, digital prescriptions, medical records, and messaging.",
+    problem:
+      "Remote care workflows often scatter appointment booking, prescription issuing, medical histories, and patient–doctor communication across disconnected tools.",
+    solution:
+      "Architected a unified MERN portal with dedicated dashboards (`AdminDashboard`, `UserDashboard`, `DoctorPrescriptionForm`, `MedicalRecordsPage`, `DoctorMessagePage`) backed by 7 Express route modules.",
+    contributions: [
+      "Built multi-role React pages for Patients, Doctors, and Admins including appointment booking, prescription forms, and medical record views.",
+      "Created Express.js API routes (`auth.js`, `appointments.js`, `doctors.js`, `patients.js`, `medicalRecords.js`, `prescriptions.js`, `message.js`) connected to MongoDB.",
     ],
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+    features: [
+      "Separate Patient, Doctor & Admin portal experiences",
+      "Appointment scheduling and status views (`ViewAppointment.js`)",
+      "Digital doctor prescription creation & patient medical record access",
+      "Integrated patient–doctor chat messaging system (`Messaging.js`)",
+    ],
+    frontendStack: ["React.js", "JavaScript", "CSS"],
+    backendStack: ["Node.js", "Express.js"],
+    apisAndStorage: ["MongoDB (Hospital DB)", "7 Modular REST Route Suites"],
+    technicalImplementation:
+      "Express backend in `backend/routes/` exposes role-protected REST endpoints with seed data (`generateDoctors.js`) and connects to React pages under `hospital-frontend/src/pages/`.",
     githubUrl: "https://github.com/Venky-github-95/TeleMedicine-Using-MERN",
-    demoNote: "Full-Stack MERN Portal",
+    conceptStatus: "Interactive Concept Preview (Verified Repo Code)",
   },
 ];
 
-export const OTHER_PROJECTS: OtherProjectItem[] = [
+export const PROJECT_ARCHIVE: ArchiveProjectRow[] = [
   {
-    id: "guardianx-mfa",
-    title: "Unified MFA System (GuardianX)",
-    category: "Security & Authentication",
-    description:
-      "Multi-factor authentication web system designed for high-security applications and sensitive financial workflows, combining React, Node.js, MongoDB, and Python verification modules.",
-    highlights: [
-      "Multi-step authentication workflows for sensitive transaction platforms",
-      "Full-stack React & Node.js orchestration with Python verification support",
-    ],
-    technologies: ["React.js", "Node.js", "MongoDB", "Python"],
+    id: "firefox-vip",
+    year: "2025–26",
+    title: "firefox.vip — Crypto Exchange & Payment Gateway",
+    category: "FinTech",
+    summary:
+      "Unified crypto payment gateway, personal & business accounts, spot trading, LHU token utility, KYC/AML/KYT, and Telegram integration at Pixel Web Solutions.",
+    stack: ["React.js", "Next.js", "Laravel", "PHP", "WebSockets", "MySQL"],
+    referenceUrl: "https://firefox.vip",
+    featuredTarget: "#firefox-vip",
   },
   {
-    id: "car-seo-website",
+    id: "image-healer",
+    year: "2024",
+    title: "Image Healer",
+    category: "Full-Stack",
+    summary:
+      "Five-module PHP & MySQL web image suite (Crop, Resize, Compress, Filters, Image-to-PDF) with user authentication.",
+    stack: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
+    githubUrl:
+      "https://github.com/Venky-github-95/Image-Healer-Img-Editing-Tools-",
+    featuredTarget: "#projects",
+  },
+  {
+    id: "pentest-tools",
+    year: "2025",
+    title: "Penetration Testing Tools Comparison",
+    category: "Security",
+    summary:
+      "TypeScript + MERN dashboard benchmarking OWASP ZAP, VirusTotal & URLScan.io with JWT auth and PDF/CSV reports.",
+    stack: ["TypeScript", "React.js", "Node.js", "Express.js", "MongoDB"],
+    githubUrl:
+      "https://github.com/Venky-github-95/Penetration-Testing-Tools-Using-MERN-STACK",
+    featuredTarget: "#projects",
+  },
+  {
+    id: "telemedicine",
+    year: "2024",
+    title: "Telemedicine Platform",
+    category: "Full-Stack",
+    summary:
+      "MERN healthcare portal with Patient/Doctor/Admin roles, appointments, prescriptions, medical records, and messaging.",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    githubUrl: "https://github.com/Venky-github-95/TeleMedicine-Using-MERN",
+    featuredTarget: "#projects",
+  },
+  {
+    id: "chatbot-ai",
+    year: "2024",
+    title: "ChatBot Using React",
+    category: "AI",
+    summary:
+      "React conversational interface backed by an Express.js REST proxy calling Google Gemini (`gemini-1.5-flash`).",
+    stack: ["React.js", "Express.js", "Node.js", "Gemini AI"],
+    githubUrl: "https://github.com/Venky-github-95/ChatBot-Using-React",
+    featuredTarget: "#projects",
+  },
+  {
+    id: "guardianx-mfa",
+    year: "2024",
+    title: "Unified MFA System (GuardianX)",
+    category: "Security",
+    summary:
+      "Multi-factor authentication web system built for financial/sensitive transaction platforms using React, Node.js, MongoDB & Python.",
+    stack: ["React.js", "Node.js", "MongoDB", "Python"],
+  },
+  {
+    id: "car-seo",
+    year: "2024",
     title: "Car SEO Website",
-    category: "Search & Full-Stack MERN",
-    description:
-      "Search-optimized automotive listing platform implementing MongoDB Atlas `$search` aggregation, `compromise` NLP query processing, attribute filters, and Multer image uploads.",
-    highlights: [
-      "Text-indexed & Atlas `$search` filtering across brand, fuel type, seats, and price",
-      "Express + Mongoose backend paired with NLP query parsing (`compromise`)",
-    ],
-    technologies: ["React.js", "Express.js", "MongoDB", "Bootstrap"],
+    category: "Full-Stack",
+    summary:
+      "Search-indexed vehicle platform using MongoDB Atlas $search aggregation, `compromise` NLP parsing, attribute filters & Multer uploads.",
+    stack: ["React.js", "Express.js", "MongoDB", "Bootstrap"],
     githubUrl: "https://github.com/Venky-github-95/Car-SEO-Website",
   },
   {
-    id: "yoga-website",
+    id: "yoga-studio",
+    year: "2024",
     title: "Yoga Studio Web App",
-    category: "Frontend Architecture",
-    description:
-      "Responsive React studio showcase featuring class difficulty filters, instructor profiles, testimonials, and interactive schedule layouts.",
-    highlights: [
-      "Modular React page architecture (`Layout`, `Navigation`, filterable class grid)",
-      "Interactive class booking flow and schedule views",
-    ],
-    technologies: ["React.js", "JavaScript", "CSS", "HTML"],
+    category: "Frontend",
+    summary:
+      "Interactive React frontend with difficulty filters, class schedule layouts, instructor profiles & simulated booking.",
+    stack: ["React.js", "JavaScript", "CSS", "HTML"],
     githubUrl: "https://github.com/Venky-github-95/Yoga-Website-Using-Template",
   },
 ];
 
-export const EDUCATION: EducationItem[] = [
+export const EDUCATION: EducationRecord[] = [
   {
     degree: "M.Sc Computer Science",
     institution: "Thiagarajar College",
     location: "Madurai",
     period: "2023 – 2025",
     score: "83% Aggregate",
-    note: "Executive Committee Member – PG Computer Science (2023–2024)",
+    highlight: "Executive Committee Member — Dept. of PG Computer Science",
   },
   {
     degree: "B.Sc Information Technology",
@@ -367,7 +595,7 @@ export const EDUCATION: EducationItem[] = [
     location: "Madurai",
     period: "2020 – 2023",
     score: "85.3% Aggregate",
-    note: "Recognized as Rank Holder in Undergraduate Studies",
+    highlight: "Rank Holder in Undergraduate Studies",
   },
   {
     degree: "Higher Secondary School",
@@ -378,55 +606,55 @@ export const EDUCATION: EducationItem[] = [
   },
 ];
 
-export const CERTIFICATIONS: CertificationItem[] = [
+export const CERTIFICATIONS: CertificationRecord[] = [
   {
     title: "Claude Academy: AI Fluency – Framework and Foundations",
     issuer: "Claude Academy (Anthropic)",
-    category: "AI & Engineering",
+    group: "AI & Engineering",
   },
   {
     title: "Claude Academy: Introduction to Claude Cowork",
     issuer: "Claude Academy (Anthropic)",
-    category: "AI & Engineering",
+    group: "AI & Engineering",
   },
   {
     title: "Claude Academy: Claude 101",
     issuer: "Claude Academy (Anthropic)",
-    category: "AI & Engineering",
+    group: "AI & Engineering",
   },
   {
     title: "CSS – IIT Spoken Tutorial",
     issuer: "IIT Bombay Spoken Tutorial",
-    category: "Core Technical",
+    group: "Core Technical",
   },
   {
     title: "Git – IIT Spoken Tutorial",
     issuer: "IIT Bombay Spoken Tutorial",
-    category: "Core Technical",
+    group: "Core Technical",
   },
   {
     title: "MongoDB Certification",
     issuer: "Thiagarajar College, Madurai",
     year: "2024",
-    category: "Core Technical",
+    group: "Core Technical",
   },
   {
     title: "Web Development Internship — Greenwill Techs",
     issuer: "Greenwill Techs, Madurai",
     year: "2025",
-    category: "Internships & Workshops",
+    group: "Internships & Workshops",
   },
   {
     title: "Web Development Internship — Maxelerator Foundation",
     issuer: "Maxelerator Foundation, Madurai",
     year: "2023",
-    category: "Internships & Workshops",
+    group: "Internships & Workshops",
   },
   {
     title: "Metaverse Workshop Training",
     issuer: "Thiagarajar College, Madurai",
     year: "2024",
-    category: "Internships & Workshops",
+    group: "Internships & Workshops",
   },
 ];
 

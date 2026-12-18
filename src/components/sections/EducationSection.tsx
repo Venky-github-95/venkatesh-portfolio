@@ -10,86 +10,77 @@ export function EducationSection() {
   return (
     <section
       id="education"
-      className="relative border-t border-white/[0.06] py-20 sm:py-24"
+      className="relative border-t border-white/[0.08] bg-[#0c0d10] py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="07"
           eyebrow="Education"
           title="Academic"
-          highlight="Foundation"
-          description="Postgraduate and undergraduate computer science & information technology education in Madurai, Tamil Nadu."
+          accent="Background & Honors"
+          description="Computer Science and Information Technology degrees completed in Madurai, Tamil Nadu."
         />
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
-          {/* Academic Timeline */}
-          <div className="space-y-4 lg:col-span-7">
-            {EDUCATION.map((edu, idx) => (
-              <motion.div
-                key={edu.degree}
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="workspace-card workspace-card-interactive flex flex-col justify-between gap-3 rounded-2xl p-5 sm:flex-row sm:items-center"
-              >
-                <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
-                    <GraduationCap className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-lg font-bold text-white">
-                      {edu.degree}
-                    </h3>
-                    <p className="text-sm text-slate-300">
-                      {edu.institution}, {edu.location}
-                    </p>
-                    {edu.note && (
-                      <p className="mt-1 font-mono text-[11px] text-emerald-300">
-                        {edu.note}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="shrink-0 sm:text-right">
-                  <span className="inline-block rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-cyan-300">
-                    {edu.score}
-                  </span>
-                  <p className="mt-1.5 font-mono text-[11px] text-slate-400">
-                    {edu.period}
+        {/* Swiss-Grid Academic Rows */}
+        <div className="editorial-panel mt-12 divide-y divide-white/[0.08] overflow-hidden rounded-2xl">
+          {EDUCATION.map((edu, idx) => (
+            <motion.div
+              key={edu.degree}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.35, delay: idx * 0.05 }}
+              className="grid items-center gap-4 p-5 sm:grid-cols-12 sm:p-6"
+            >
+              <div className="flex items-center gap-3 sm:col-span-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#c8f560]/30 bg-[#0c0d10] text-[#c8f560]">
+                  <GraduationCap className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-[#f3efe6]">
+                    {edu.degree}
+                  </h3>
+                  <p className="text-sm text-zinc-400">
+                    {edu.institution}, {edu.location}
                   </p>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </div>
 
-          {/* Academic & Technical Achievements */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.45 }}
-            className="workspace-card rounded-2xl p-6 lg:col-span-5"
-          >
-            <div className="flex items-center gap-2.5 border-b border-white/[0.07] pb-4">
-              <Trophy className="h-5 w-5 text-amber-400" />
-              <h3 className="font-display text-lg font-bold text-white">
-                Honors &amp; Achievements
-              </h3>
+              <div className="sm:col-span-4">
+                {edu.highlight ? (
+                  <span className="inline-block rounded-lg border border-amber-400/25 bg-amber-400/10 px-3 py-1 font-mono text-[11px] text-amber-200">
+                    {edu.highlight}
+                  </span>
+                ) : (
+                  <span className="font-mono text-xs text-zinc-500">
+                    Higher Secondary Studies
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between gap-3 sm:col-span-3 sm:justify-end">
+                <span className="rounded border border-white/10 bg-[#0c0d10] px-2.5 py-1 font-mono text-xs text-[#c8f560]">
+                  {edu.score}
+                </span>
+                <span className="font-mono text-xs text-zinc-400">
+                  {edu.period}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Honors & Achievements Strip */}
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {ACHIEVEMENTS.map((item) => (
+            <div
+              key={item}
+              className="editorial-panel flex items-start gap-3 rounded-xl p-4"
+            >
+              <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+              <p className="text-xs leading-relaxed text-zinc-300">{item}</p>
             </div>
-
-            <ul className="mt-4 space-y-3">
-              {ACHIEVEMENTS.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-xl border border-white/[0.06] bg-[#06070b] px-4 py-3 text-xs leading-relaxed text-slate-300 sm:text-sm"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+          ))}
         </div>
       </div>
     </section>

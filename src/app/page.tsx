@@ -6,10 +6,10 @@ import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
+import { FirefoxVipShowcase } from "@/components/sections/FirefoxVipShowcase";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
-import { FinTechSection } from "@/components/sections/FinTechSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { OtherProjectsSection } from "@/components/sections/OtherProjectsSection";
+import { ProjectArchiveSection } from "@/components/sections/ProjectArchiveSection";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { CertificationsSection } from "@/components/sections/CertificationsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -25,10 +25,10 @@ export default function HomePage() {
         <HeroSection />
         <AboutSection />
         <SkillsSection />
+        <FirefoxVipShowcase />
         <ExperienceSection />
-        <FinTechSection />
         <ProjectsSection />
-        <OtherProjectsSection />
+        <ProjectArchiveSection />
         <EducationSection />
         <CertificationsSection />
         <ContactSection />
