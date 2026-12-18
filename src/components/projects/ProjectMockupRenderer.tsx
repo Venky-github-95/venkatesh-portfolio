@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import type { FeaturedProjectDetail } from "@/data/portfolio";
+import type { PersonalProject } from "@/data/portfolio";
 import { ImageHealerMockup } from "@/components/projects/ImageHealerMockup";
 import { ChatBotMockup } from "@/components/projects/ChatBotMockup";
 import { PenTestMockup } from "@/components/projects/PenTestMockup";
@@ -10,7 +10,7 @@ import { TeleMedicineMockup } from "@/components/projects/TeleMedicineMockup";
 export function ProjectMockupRenderer({
   projectId,
 }: {
-  projectId: FeaturedProjectDetail["id"];
+  projectId: PersonalProject["id"];
 }) {
   switch (projectId) {
     case "image-healer":

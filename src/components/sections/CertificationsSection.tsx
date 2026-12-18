@@ -1,93 +1,79 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import { Award, BadgeCheck } from "lucide-react";
-import { CERTIFICATIONS, type CertificationRecord } from "@/data/portfolio";
+import { Award, Trophy } from "lucide-react";
+import { CERTIFICATIONS_AND_ACHIEVEMENTS } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { cn } from "@/lib/utils";
-
-const GROUPS: Array<"All" | CertificationRecord["group"]> = [
-  "All",
-  "AI & Engineering",
-  "Core Technical",
-  "Internships & Workshops",
-];
 
 export function CertificationsSection() {
-  const [group, setGroup] = useState<"All" | CertificationRecord["group"]>("All");
-
-  const items =
-    group === "All"
-      ? CERTIFICATIONS
-      : CERTIFICATIONS.filter((c) => c.group === group);
-
   return (
     <section
       id="certifications"
-      className="relative border-t border-white/[0.08] bg-[#101217] py-24 sm:py-28"
+      className="relative border-t border-slate-700/40 bg-[#0c1829] py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading
-            index="08"
-            eyebrow="Certifications"
-            title="Verified Learning &"
-            accent="Credentials"
-            description="Training across modern AI-assisted workflows, core web & version control tools, database foundations, and industry internships."
-          />
+        <SectionHeading
+          index="08"
+          eyebrow="Certifications & Achievements"
+          title="Honors, Mentorship &"
+          accent="Verified Credentials"
+          description="Recognitions from my resume including Q4 2025 OKR Winner, Technical Mentor at GDG Madurai BUILD WITH AI 2025, and Claude Academy & IIT certifications."
+        />
 
-          <div className="flex flex-wrap gap-1 rounded-xl border border-white/10 bg-[#0c0d10] p-1">
-            {GROUPS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setGroup(item)}
-                className={cn(
-                  "rounded-lg px-3 py-1.5 font-mono text-[11px] transition-colors",
-                  group === item
-                    ? "bg-[#c8f560] font-semibold text-[#0c0d10]"
-                    : "text-zinc-400 hover:text-white"
-                )}
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {CERTIFICATIONS_AND_ACHIEVEMENTS.map((item, idx) => {
+            const isAchievement = item.kind === "Achievement";
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ y: 14 }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                className="navy-card flex flex-col justify-between rounded-2xl p-6 transition-colors hover:border-sky-400/45"
               >
-                {item}
-              </button>
-            ))}
-          </div>
-        </div>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+                        isAchievement
+                          ? "border-amber-400/40 bg-amber-400/15 text-amber-300"
+                          : "border-sky-400/35 bg-sky-400/15 text-sky-300"
+                      }`}
+                    >
+                      {isAchievement ? (
+                        <Trophy className="h-5 w-5" />
+                      ) : (
+                        <Award className="h-5 w-5" />
+                      )}
+                    </span>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((cert, idx) => (
-            <motion.div
-              key={cert.title}
-              layout
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.3, delay: idx * 0.04 }}
-              className="editorial-panel editorial-panel-hover flex flex-col justify-between rounded-xl p-5"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#c8f560]/30 bg-[#0c0d10] text-[#c8f560]">
-                    <Award className="h-4 w-4" />
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-400">
-                    <BadgeCheck className="h-3.5 w-3.5 text-[#c8f560]" />
-                    {cert.year ?? cert.group}
-                  </span>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
+                        isAchievement
+                          ? "border-amber-400/35 bg-amber-400/10 text-amber-200"
+                          : "border-teal-400/35 bg-teal-400/10 text-teal-200"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 font-display text-lg font-bold leading-snug text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                    {item.detail}
+                  </p>
                 </div>
 
-                <h3 className="mt-4 font-display text-base font-semibold leading-snug text-[#f3efe6]">
-                  {cert.title}
-                </h3>
-              </div>
-
-              <div className="mt-4 border-t border-white/[0.07] pt-3">
-                <p className="font-mono text-xs text-[#c8f560]">{cert.issuer}</p>
-              </div>
-            </motion.div>
-          ))}
+                <div className="mt-4 border-t border-slate-600/35 pt-3">
+                  <p className="font-mono text-xs text-sky-300">{item.issuer}</p>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

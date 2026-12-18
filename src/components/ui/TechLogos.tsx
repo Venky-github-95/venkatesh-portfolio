@@ -286,6 +286,20 @@ export function TechLogo({ logoKey, className = "w-6 h-6" }: TechLogoProps) {
           <path d="M19.8 12.2l-2.3 5.5-5.3 2.1 2.1-5.3 5.5-2.3z" fill="#34D399" stroke="#ECFDF5" strokeWidth="1.2" />
         </svg>
       );
+    case "linux":
+      return (
+        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
+          <rect x="4" y="5" width="24" height="22" rx="5" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.6" />
+          <path d="M9 12l4 4-4 4M15 20h7" stroke="#2DD4BF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "ai":
+      return (
+        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
+          <path d="M16 4l2.8 7.2L26 14l-7.2 2.8L16 24l-2.8-7.2L6 14l7.2-2.8L16 4z" fill="rgba(56,189,248,0.2)" stroke="#38BDF8" strokeWidth="1.8" strokeLinejoin="round" />
+          <circle cx="24" cy="24" r="2" fill="#2DD4BF" />
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">

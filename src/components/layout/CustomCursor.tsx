@@ -28,7 +28,6 @@ export function CustomCursor() {
     () => false
   );
   const [isHovering, setIsHovering] = useState(false);
-  const [isPressed, setIsPressed] = useState(false);
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
@@ -42,28 +41,19 @@ export function CustomCursor() {
     const onMouseMove = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
-
       const target = e.target as HTMLElement | null;
-      const interactive = target?.closest("a, button, input, textarea, [role='button']");
-      setIsHovering(Boolean(interactive));
+      setIsHovering(Boolean(target?.closest("a, button, input, textarea")));
     };
 
-    const onMouseDown = () => setIsPressed(true);
-    const onMouseUp = () => setIsPressed(false);
     const onMouseLeave = () => {
       cursorX.set(-100);
       cursorY.set(-100);
     };
 
     window.addEventListener("mousemove", onMouseMove, { passive: true });
-    window.addEventListener("mousedown", onMouseDown);
-    window.addEventListener("mouseup", onMouseUp);
     document.addEventListener("mouseleave", onMouseLeave);
-
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mousedown", onMouseDown);
-      window.removeEventListener("mouseup", onMouseUp);
       document.removeEventListener("mouseleave", onMouseLeave);
     };
   }, [enabled, cursorX, cursorY]);
@@ -78,26 +68,18 @@ export function CustomCursor() {
       <motion.div
         style={{ x: ringX, y: ringY }}
         animate={{
-          width: isHovering ? 40 : 28,
-          height: isHovering ? 40 : 28,
-          scale: isPressed ? 0.85 : 1,
+          width: isHovering ? 38 : 26,
+          height: isHovering ? 38 : 26,
           borderColor: isHovering
-            ? "rgba(200, 245, 96, 0.85)"
-            : "rgba(243, 239, 230, 0.3)",
-          backgroundColor: isHovering
-            ? "rgba(200, 245, 96, 0.08)"
-            : "transparent",
+            ? "rgba(56, 189, 248, 0.9)"
+            : "rgba(45, 212, 191, 0.45)",
         }}
         transition={{ duration: 0.14 }}
         className="-translate-x-1/2 -translate-y-1/2 rounded-full border"
       />
       <motion.div
         style={{ x: cursorX, y: cursorY }}
-        animate={{
-          scale: isPressed ? 1.4 : isHovering ? 0.5 : 1,
-        }}
-        transition={{ duration: 0.1 }}
-        className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c8f560]"
+        className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400"
       />
     </div>
   );

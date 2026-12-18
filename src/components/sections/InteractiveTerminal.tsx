@@ -10,24 +10,24 @@ interface TerminalLine {
 
 const PRESET_OUTPUTS: Record<string, string[]> = {
   whoami: [
-    "Venkatesh M — Full-Stack Web Developer",
-    "Pixel Web Solutions (16 Jun 2025 – 30 Nov 2026) · FinTech & Crypto",
+    "Venkatesh M — Full Stack Web Developer (1.5+ Years)",
+    "Pixel Web Solutions (Jun 2025 – Nov 2026) · FinTech & Crypto",
   ],
   "firefox.vip": [
-    "Platform: firefox.vip (Personal & Business Crypto Gateway + Spot Exchange)",
-    "Modules: Balances, Deposits/Withdrawals, Transfers, LHU Token, KYC/AML/KYT, Telegram",
+    "Platform: firefox.vip — Crypto Exchange & Payment Gateway",
+    "Features: Spot & Order Books, Personal/Business Accounts, LHU Token, KYC/AML/KYT",
+  ],
+  "copy-trade": [
+    "Copy Trading Engine: Lead Trader -> Follower real-time replication",
+    "Includes dynamic margin calculations & profit-sharing settlement",
   ],
   stack: [
-    "Frontend : React.js, Next.js, JavaScript, HTML, CSS, Bootstrap",
-    "Backend  : Node.js, Express.js, PHP, Laravel, Python",
-    "Data/API : MongoDB, MySQL, REST APIs, WebSockets, Git",
-  ],
-  projects: [
-    "[01] Image Healer · [02] ChatBot React · [03] Pentest MERN · [04] Telemedicine",
-    "Tip: Click 'help' or scroll down to inspect full case studies.",
+    "Frontend : Next.js, React.js, JavaScript, HTML, CSS, Bootstrap",
+    "Backend  : PHP, Laravel, Node.js, Express.js, Python",
+    "Data/RT  : MySQL (Atomic Tx), MongoDB, WebSockets, Pub/Sub, REST APIs",
   ],
   help: [
-    "Available commands: whoami | firefox.vip | stack | projects | clear",
+    "Commands: whoami | firefox.vip | copy-trade | stack | clear",
   ],
 };
 
@@ -50,28 +50,28 @@ export function InteractiveTerminal() {
     }
 
     const out = PRESET_OUTPUTS[cmd] ?? [
-      `Command '${cmd}' not recognized. Try: whoami, firefox.vip, stack, projects, clear`,
+      `Unknown command '${cmd}'. Try: whoami, firefox.vip, copy-trade, stack, clear`,
     ];
     setHistory((prev) => [...prev.slice(-2), { cmd, out }]);
     setInput("");
   };
 
   return (
-    <div className="editorial-panel overflow-hidden rounded-xl">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#171920] px-3.5 py-2">
-        <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-300">
-          <Terminal className="h-3.5 w-3.5 text-[#c8f560]" />
-          <span>venkatesh@workspace:~</span>
+    <div className="navy-card overflow-hidden rounded-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-500/25 bg-[#0a192f] px-3.5 py-2">
+        <div className="flex items-center gap-2 font-mono text-[11px] text-slate-200">
+          <Terminal className="h-3.5 w-3.5 text-sky-400" />
+          <span>venkatesh@pixelweb:~</span>
         </div>
 
         <div className="flex flex-wrap gap-1">
-          {(["whoami", "firefox.vip", "stack", "projects"] as const).map(
+          {(["whoami", "firefox.vip", "copy-trade", "stack"] as const).map(
             (preset) => (
               <button
                 key={preset}
                 type="button"
                 onClick={() => runCommand(preset)}
-                className="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-zinc-300 transition-colors hover:border-[#c8f560]/60 hover:text-[#c8f560]"
+                className="rounded border border-slate-500/35 bg-[#112240] px-2 py-0.5 font-mono text-[10px] text-slate-200 transition-colors hover:border-sky-400 hover:text-sky-300"
               >
                 {preset}
               </button>
@@ -80,15 +80,15 @@ export function InteractiveTerminal() {
         </div>
       </div>
 
-      <div className="space-y-2.5 p-3.5 font-mono text-[11px] leading-relaxed">
+      <div className="space-y-2 p-3.5 font-mono text-[11px] leading-relaxed">
         {history.map((entry, idx) => (
           <div key={`${entry.cmd}-${idx}`} className="space-y-1">
-            <div className="flex items-center gap-2 text-[#c8f560]">
+            <div className="flex items-center gap-2 text-teal-300">
               <span>$</span>
-              <span className="text-[#f3efe6]">{entry.cmd}</span>
+              <span className="text-white">{entry.cmd}</span>
             </div>
             {entry.out.map((line) => (
-              <p key={line} className="pl-4 text-zinc-400">
+              <p key={line} className="pl-4 text-slate-300">
                 {line}
               </p>
             ))}
@@ -100,16 +100,16 @@ export function InteractiveTerminal() {
             e.preventDefault();
             runCommand(input);
           }}
-          className="flex items-center gap-2 border-t border-white/[0.06] pt-2"
+          className="flex items-center gap-2 border-t border-slate-500/20 pt-2"
         >
-          <span className="text-[#c8f560]">$</span>
+          <span className="text-sky-400">$</span>
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="type command (help, firefox.vip, stack)..."
+            placeholder="type command (help, firefox.vip, copy-trade, stack)..."
             aria-label="Interactive developer terminal input"
-            className="w-full bg-transparent text-[#f3efe6] placeholder:text-zinc-600 focus:outline-none"
+            className="w-full bg-transparent text-white placeholder:text-slate-500 focus:outline-none"
           />
         </form>
       </div>

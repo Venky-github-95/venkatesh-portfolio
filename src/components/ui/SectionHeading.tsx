@@ -9,6 +9,7 @@ interface SectionHeadingProps {
   title: string;
   accent?: string;
   description?: string;
+  tone?: "dark" | "light";
 }
 
 export function SectionHeading({
@@ -17,28 +18,52 @@ export function SectionHeading({
   title,
   accent,
   description,
+  tone = "dark",
 }: SectionHeadingProps) {
+  const isLight = tone === "light";
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 18 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="max-w-3xl"
     >
       <div className="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
-        <span className="text-[#c8f560]">[{index}]</span>
-        <span className="h-px w-8 bg-white/15" />
-        <span className="text-zinc-400">{eyebrow}</span>
+        <span
+          className={
+            isLight
+              ? "rounded bg-[#0a192f] px-2 py-0.5 font-semibold text-sky-300"
+              : "rounded bg-sky-400/15 px-2 py-0.5 font-semibold text-sky-300"
+          }
+        >
+          {index}
+        </span>
+        <span className={isLight ? "text-slate-600" : "text-teal-300"}>
+          {eyebrow}
+        </span>
       </div>
 
-      <h2 className="font-display text-3xl font-bold tracking-[-0.02em] text-[#f3efe6] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+      <h2
+        className={`font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12] ${
+          isLight ? "text-[#0a192f]" : "text-white"
+        }`}
+      >
         {title}{" "}
-        {accent && <span className="text-[#c8f560]">{accent}</span>}
+        {accent && (
+          <span className={isLight ? "text-[#0369a1]" : "text-sky-400"}>
+            {accent}
+          </span>
+        )}
       </h2>
 
       {description && (
-        <p className="mt-3.5 text-base leading-relaxed text-zinc-400 sm:text-[17px]">
+        <p
+          className={`mt-3.5 text-base leading-relaxed sm:text-[17px] ${
+            isLight ? "text-slate-600" : "text-slate-300"
+          }`}
+        >
           {description}
         </p>
       )}

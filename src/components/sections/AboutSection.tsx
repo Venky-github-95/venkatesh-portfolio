@@ -1,86 +1,77 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
+import { motion } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
 import { DEVELOPER } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const SPEC_ITEMS = [
-  { label: "Role", value: DEVELOPER.role },
-  { label: "FinTech Domain", value: "Crypto Exchanges & Trading Systems" },
-  { label: "Flagship Platform", value: "firefox.vip (Pixel Web Solutions)" },
-  { label: "Core Focus", value: "Full-Stack APIs & Real-Time UIs" },
+const SNAPSHOT_METRICS = [
+  { label: "Professional Experience", value: "1.5+ Years" },
+  { label: "Employment", value: "Pixel Web Solutions" },
+  { label: "Domain Focus", value: "FinTech & Crypto" },
+  { label: "Recognition", value: "OKR Winner · Q4 2025" },
 ];
 
 export function AboutSection() {
-  const containerRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    let ctx: { revert: () => void } | undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    (async () => {
-      const gsapModule = await import("gsap");
-      const scrollModule = await import("gsap/ScrollTrigger");
-      const gsap = gsapModule.default;
-      gsap.registerPlugin(scrollModule.ScrollTrigger);
-
-      if (!containerRef.current) return;
-      ctx = gsap.context(() => {
-        gsap.from(".about-reveal", {
-          y: 22,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top 78%",
-            once: true,
-          },
-        });
-      }, containerRef);
-    })();
-
-    return () => ctx?.revert();
-  }, []);
-
   return (
     <section
-      ref={containerRef}
       id="about"
-      className="relative border-t border-white/[0.08] py-24 sm:py-28"
+      className="relative border-t border-slate-200 bg-[#eef2f6] py-24 text-[#0a192f] sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="bg-light-grid pointer-events-none absolute inset-0 opacity-80" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="01"
           eyebrow="About Me"
-          title="Engineering Real-World"
-          accent="Full-Stack Systems"
+          title="Building Reliable Systems for"
+          accent="Real-Time Web & FinTech"
+          tone="light"
         />
 
-        {/* Editorial Statement + Narrative Split (No Repetitive Boxes) */}
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="about-reveal lg:col-span-6">
-            <blockquote className="font-display text-2xl font-semibold leading-snug tracking-tight text-[#f3efe6] sm:text-3xl">
-              &ldquo;{DEVELOPER.aboutStatement}&rdquo;
-            </blockquote>
-          </div>
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
+          <motion.div
+            initial={{ y: 18 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-6"
+          >
+            <p className="font-display text-2xl font-bold leading-snug text-[#0a192f] sm:text-3xl">
+              {DEVELOPER.professionalSummary}
+            </p>
+          </motion.div>
 
-          <div className="about-reveal space-y-5 text-base leading-relaxed text-zinc-300 lg:col-span-6">
-            {DEVELOPER.aboutBody.map((text) => (
-              <p key={text}>{text}</p>
+          <motion.div
+            initial={{ y: 18 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="space-y-3.5 lg:col-span-6"
+          >
+            {DEVELOPER.aboutHighlights.map((item) => (
+              <div
+                key={item}
+                className="light-card flex items-start gap-3 rounded-xl p-4"
+              >
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0284c7]" />
+                <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                  {item}
+                </p>
+              </div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
-        {/* Architectural Spec Strip */}
-        <div className="about-reveal mt-14 grid grid-cols-1 divide-y divide-white/[0.08] border-y border-white/[0.08] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
-          {SPEC_ITEMS.map((item) => (
+        {/* Clean Horizontal Architectural Strip */}
+        <div className="mt-14 grid grid-cols-1 divide-y divide-slate-300 border-y border-slate-300 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+          {SNAPSHOT_METRICS.map((item) => (
             <div key={item.label} className="px-0 py-5 sm:px-6 first:sm:pl-0">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                 {item.label}
               </p>
-              <p className="mt-1.5 font-display text-sm font-semibold text-[#f3efe6] sm:text-base">
+              <p className="mt-1.5 font-display text-lg font-bold text-[#0a192f]">
                 {item.value}
               </p>
             </div>

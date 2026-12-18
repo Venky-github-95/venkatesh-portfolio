@@ -91,39 +91,39 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-white/[0.08] bg-[#0c0d10] py-24 sm:py-28"
+      className="relative border-t border-slate-700/40 bg-[#091423] py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="09"
           eyebrow="Contact"
-          title="Ready to Build"
-          accent="Together?"
-          description="Open to Full-Stack Web Developer roles, FinTech & real-time engineering projects, and technical collaborations."
+          title="Let's Connect &"
+          accent="Build Together"
+          description="Open to Full-Stack Web Developer roles, FinTech & real-time engineering opportunities, and technical collaborations."
         />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
           {/* Direct Channels */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.4 }}
             className="space-y-3.5 lg:col-span-5"
           >
-            <div className="editorial-panel rounded-xl p-4 sm:p-5">
+            <div className="navy-card rounded-xl p-4 sm:p-5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#c8f560]/35 bg-[#0c0d10] text-[#c8f560]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-400/35 bg-[#0a192f] text-sky-300">
                     <Mail className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                       Email
                     </p>
                     <a
                       href={`mailto:${DEVELOPER.email}`}
-                      className="block truncate font-display text-sm font-semibold text-[#f3efe6] hover:text-[#c8f560]"
+                      className="block truncate font-display text-sm font-semibold text-white hover:text-sky-300"
                     >
                       {DEVELOPER.email}
                     </a>
@@ -133,10 +133,10 @@ export function ContactSection() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#0c0d10] text-zinc-300 hover:border-[#c8f560]/60 hover:text-[#c8f560]"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-500/40 bg-[#0a192f] text-slate-200 hover:border-sky-400 hover:text-sky-300"
                 >
                   {copiedEmail ? (
-                    <Check className="h-4 w-4 text-[#c8f560]" />
+                    <Check className="h-4 w-4 text-teal-300" />
                   ) : (
                     <Copy className="h-4 w-4" />
                   )}
@@ -146,16 +146,16 @@ export function ContactSection() {
 
             <a
               href={`tel:${DEVELOPER.phone.replace(/\s+/g, "")}`}
-              className="editorial-panel editorial-panel-hover flex items-center gap-3.5 rounded-xl p-4 sm:p-5"
+              className="navy-card flex items-center gap-3.5 rounded-xl p-4 transition-colors hover:border-sky-400/50 sm:p-5"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#c8f560]/35 bg-[#0c0d10] text-[#c8f560]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-teal-400/35 bg-[#0a192f] text-teal-300">
                 <Phone className="h-4 w-4" />
               </span>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                   Phone
                 </p>
-                <p className="font-display text-sm font-semibold text-[#f3efe6]">
+                <p className="font-display text-sm font-semibold text-white">
                   {DEVELOPER.phone}
                 </p>
               </div>
@@ -165,16 +165,16 @@ export function ContactSection() {
               href={DEVELOPER.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-panel editorial-panel-hover flex items-center gap-3.5 rounded-xl p-4 sm:p-5"
+              className="navy-card flex items-center gap-3.5 rounded-xl p-4 transition-colors hover:border-sky-400/50 sm:p-5"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#c8f560]/35 bg-[#0c0d10] text-[#c8f560]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-400/35 bg-[#0a192f] text-sky-300">
                 <LinkedInIcon className="h-4 w-4" />
               </span>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                   LinkedIn
                 </p>
-                <p className="font-display text-sm font-semibold text-[#f3efe6]">
+                <p className="font-display text-sm font-semibold text-white">
                   linkedin.com/in/venkatesh-m-vk090503
                 </p>
               </div>
@@ -184,36 +184,36 @@ export function ContactSection() {
               href={DEVELOPER.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-panel editorial-panel-hover flex items-center gap-3.5 rounded-xl p-4 sm:p-5"
+              className="navy-card flex items-center gap-3.5 rounded-xl p-4 transition-colors hover:border-sky-400/50 sm:p-5"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#c8f560]/35 bg-[#0c0d10] text-[#c8f560]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-400/35 bg-[#0a192f] text-sky-300">
                 <GitHubIcon className="h-4 w-4" />
               </span>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                   GitHub
                 </p>
-                <p className="font-display text-sm font-semibold text-[#f3efe6]">
+                <p className="font-display text-sm font-semibold text-white">
                   github.com/Venky-github-95
                 </p>
               </div>
             </a>
           </motion.div>
 
-          {/* Interactive Inquiry Composer */}
+          {/* Inquiry Composer */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.4, delay: 0.06 }}
-            className="editorial-panel rounded-2xl p-6 sm:p-8 lg:col-span-7"
+            className="navy-card rounded-2xl p-6 sm:p-8 lg:col-span-7"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block font-mono text-xs text-zinc-300"
+                    className="block font-mono text-xs text-slate-200"
                   >
                     Your Name
                   </label>
@@ -226,7 +226,7 @@ export function ContactSection() {
                       setValidatedReady(false);
                     }}
                     placeholder="Recruiter / Hiring Manager"
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0c0d10] px-4 py-2.5 text-sm text-[#f3efe6] placeholder:text-zinc-600 focus:border-[#c8f560] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-slate-500/35 bg-[#0a192f] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                   />
                   {errors.name && (
                     <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
@@ -236,7 +236,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block font-mono text-xs text-zinc-300"
+                    className="block font-mono text-xs text-slate-200"
                   >
                     Email Address
                   </label>
@@ -249,7 +249,7 @@ export function ContactSection() {
                       setValidatedReady(false);
                     }}
                     placeholder="name@company.com"
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0c0d10] px-4 py-2.5 text-sm text-[#f3efe6] placeholder:text-zinc-600 focus:border-[#c8f560] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-slate-500/35 bg-[#0a192f] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                   />
                   {errors.email && (
                     <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
@@ -260,7 +260,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block font-mono text-xs text-zinc-300"
+                  className="block font-mono text-xs text-slate-200"
                 >
                   Subject
                 </label>
@@ -272,8 +272,8 @@ export function ContactSection() {
                     setForm({ ...form, subject: e.target.value });
                     setValidatedReady(false);
                   }}
-                  placeholder="Full-Stack Role / FinTech Project Inquiry"
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0c0d10] px-4 py-2.5 text-sm text-[#f3efe6] placeholder:text-zinc-600 focus:border-[#c8f560] focus:outline-none"
+                  placeholder="Full-Stack Role / FinTech Project"
+                  className="mt-1.5 w-full rounded-xl border border-slate-500/35 bg-[#0a192f] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                 />
                 {errors.subject && (
                   <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>
@@ -283,7 +283,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block font-mono text-xs text-zinc-300"
+                  className="block font-mono text-xs text-slate-200"
                 >
                   Message
                 </label>
@@ -295,8 +295,8 @@ export function ContactSection() {
                     setForm({ ...form, message: e.target.value });
                     setValidatedReady(false);
                   }}
-                  placeholder="Tell me about the team, project, or opportunity..."
-                  className="mt-1.5 w-full resize-none rounded-xl border border-white/10 bg-[#0c0d10] px-4 py-2.5 text-sm text-[#f3efe6] placeholder:text-zinc-600 focus:border-[#c8f560] focus:outline-none"
+                  placeholder="Share role details or project scope..."
+                  className="mt-1.5 w-full resize-none rounded-xl border border-slate-500/35 bg-[#0a192f] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                 />
                 {errors.message && (
                   <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
@@ -305,29 +305,29 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#c8f560] px-6 py-3 text-sm font-semibold text-[#0c0d10] transition-transform hover:-translate-y-0.5"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-400 px-6 py-3 text-sm font-semibold text-[#0a192f] transition-colors hover:bg-sky-300"
               >
                 <Send className="h-4 w-4" />
-                <span>Validate &amp; Prepare Message</span>
+                <span>Validate &amp; Compose Email</span>
               </button>
 
               {validatedReady && (
                 <div
                   role="status"
-                  className="rounded-xl border border-[#c8f560]/35 bg-[#c8f560]/10 p-4 text-xs text-zinc-200"
+                  className="rounded-xl border border-sky-400/40 bg-sky-400/10 p-4 text-xs text-slate-100"
                 >
                   <div className="flex items-start gap-2.5">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#c8f560]" />
+                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                     <div className="space-y-2.5">
                       <p className="leading-relaxed">
-                        Message validated. Since this static portfolio has no
-                        backend mail server, open it directly in your email app
-                        or copy the formatted draft:
+                        Message validated. Since this static GitHub Pages site
+                        has no server mailer, open your email client or copy
+                        the formatted draft:
                       </p>
                       <div className="flex flex-wrap gap-2">
                         <a
                           href={mailtoHref}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#c8f560] px-3.5 py-2 font-semibold text-[#0c0d10]"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-sky-400 px-3.5 py-2 font-semibold text-[#0a192f]"
                         >
                           <Mail className="h-3.5 w-3.5" />
                           Open Email App
@@ -335,11 +335,11 @@ export function ContactSection() {
                         <button
                           type="button"
                           onClick={handleCopyDraft}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#0c0d10] px-3.5 py-2 font-semibold text-zinc-200"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-500/40 bg-[#0a192f] px-3.5 py-2 font-semibold text-white"
                         >
                           {copiedDraft ? (
                             <>
-                              <Check className="h-3.5 w-3.5 text-[#c8f560]" />
+                              <Check className="h-3.5 w-3.5 text-teal-300" />
                               Copied
                             </>
                           ) : (

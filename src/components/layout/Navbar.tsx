@@ -7,20 +7,21 @@ import { ResumeButton } from "@/components/ui/ResumeButton";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { id: "home", label: "Home" },
+  { id: "hero", label: "Home" },
   { id: "about", label: "About" },
-  { id: "skills", label: "Expertise" },
-  { id: "firefox-vip", label: "firefox.vip" },
+  { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Featured" },
-  { id: "archive", label: "Archive" },
+  { id: "contributions", label: "Work Items" },
+  { id: "firefox-vip", label: "firefox.vip" },
+  { id: "projects", label: "Personal" },
   { id: "education", label: "Education" },
+  { id: "certifications", label: "Awards" },
   { id: "contact", label: "Contact" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState("home");
+  const [activeId, setActiveId] = useState("hero");
   const [scrollRatio, setScrollRatio] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -33,8 +34,8 @@ export function Navbar() {
         document.documentElement.scrollHeight - window.innerHeight;
       setScrollRatio(total > 0 ? Math.min(1, y / total) : 0);
 
-      if (y < 220) {
-        setActiveId("home");
+      if (y < 200) {
+        setActiveId("hero");
         return;
       }
 
@@ -78,10 +79,9 @@ export function Navbar() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50">
-        {/* Hairline Scroll Progress */}
-        <div className="h-[2px] w-full bg-white/[0.04]">
+        <div className="h-[2px] w-full bg-slate-900/40">
           <div
-            className="h-full bg-[#c8f560] transition-[width] duration-75"
+            className="h-full bg-gradient-to-r from-sky-400 to-teal-300 transition-[width] duration-75"
             style={{ width: `${Math.round(scrollRatio * 100)}%` }}
           />
         </div>
@@ -90,26 +90,26 @@ export function Navbar() {
           <nav
             aria-label="Primary Navigation"
             className={cn(
-              "flex items-center justify-between rounded-xl px-4 py-2.5 transition-all duration-300",
+              "flex items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300",
               scrolled
-                ? "border border-white/10 bg-[#0c0d10]/90 backdrop-blur-xl shadow-2xl"
-                : "border border-transparent bg-transparent"
+                ? "border border-slate-400/20 bg-[#0a192f]/90 backdrop-blur-xl shadow-2xl"
+                : "border border-slate-400/10 bg-[#0a192f]/65 backdrop-blur-md"
             )}
           >
             <a
-              href="#home"
-              className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8f560]"
+              href="#hero"
+              className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#c8f560]/40 bg-[#13151b] font-mono text-xs font-bold text-[#c8f560]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/40 bg-[#112240] font-mono text-xs font-bold text-sky-300">
                 VM
               </span>
-              <span className="hidden sm:inline font-mono text-xs text-zinc-400">
-                venkatesh.m <span className="text-zinc-600">/</span>{" "}
-                <span className="text-[#f3efe6]">{activeId}</span>
+              <span className="hidden sm:inline font-mono text-xs text-slate-300">
+                venkatesh <span className="text-slate-500">/</span>{" "}
+                <span className="text-teal-300">{activeId}</span>
               </span>
             </a>
 
-            <div className="hidden xl:flex items-center gap-1">
+            <div className="hidden xl:flex items-center gap-0.5">
               {NAV_ITEMS.map((item) => {
                 const active = activeId === item.id;
                 return (
@@ -119,19 +119,19 @@ export function Navbar() {
                     className={cn(
                       "relative rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-colors",
                       active
-                        ? "text-[#0c0d10]"
-                        : "text-zinc-400 hover:text-[#f3efe6]"
+                        ? "text-[#0a192f] font-semibold"
+                        : "text-slate-300 hover:text-white"
                     )}
                   >
                     {active && (
                       <motion.span
-                        layoutId="nav-active-chip"
+                        layoutId="navy-nav-pill"
                         transition={{
                           type: "spring",
                           stiffness: 380,
                           damping: 32,
                         }}
-                        className="absolute inset-0 -z-10 rounded-lg bg-[#c8f560]"
+                        className="absolute inset-0 -z-10 rounded-lg bg-sky-400"
                       />
                     )}
                     {item.label}
@@ -144,12 +144,12 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#13151b] px-2.5 py-1.5 font-mono text-[11px] text-zinc-300 transition-colors hover:border-[#c8f560]/50 hover:text-[#c8f560]"
-                aria-label="Open command navigation"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-500/30 bg-[#112240] px-2.5 py-1.5 font-mono text-[11px] text-slate-200 transition-colors hover:border-sky-400/60 hover:text-sky-300"
+                aria-label="Open section navigator"
               >
-                <Command className="h-3 w-3 text-[#c8f560]" />
-                <span>Index</span>
-                <kbd className="rounded bg-white/10 px-1 text-[10px] text-zinc-400">
+                <Command className="h-3 w-3 text-sky-400" />
+                <span>Jump</span>
+                <kbd className="rounded bg-slate-800 px-1 text-[10px] text-slate-400">
                   Ctrl+K
                 </kbd>
               </button>
@@ -161,7 +161,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#13151b] text-[#f3efe6] xl:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-500/30 bg-[#112240] text-slate-100 xl:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" />
@@ -178,7 +178,7 @@ export function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.18 }}
-                className="editorial-panel mt-2 rounded-xl p-3 xl:hidden"
+                className="navy-card mt-2 rounded-2xl p-3 xl:hidden"
               >
                 <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3">
                   {NAV_ITEMS.map((item) => (
@@ -189,8 +189,8 @@ export function Navbar() {
                         className={cn(
                           "block rounded-lg px-3 py-2 font-mono text-xs transition-colors",
                           activeId === item.id
-                            ? "bg-[#c8f560] font-semibold text-[#0c0d10]"
-                            : "text-zinc-300 hover:bg-white/[0.04]"
+                            ? "bg-sky-400 font-semibold text-[#0a192f]"
+                            : "text-slate-200 hover:bg-slate-800/60"
                         )}
                       >
                         {item.label}
@@ -198,12 +198,12 @@ export function Navbar() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-3 flex items-center justify-between border-t border-white/[0.08] pt-3">
+                <div className="mt-3 flex items-center justify-between border-t border-slate-700/60 pt-3">
                   <ResumeButton variant="compact" />
                   <a
                     href="#contact"
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-lg bg-[#c8f560] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#0c0d10]"
+                    className="rounded-lg bg-sky-400 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#0a192f]"
                   >
                     Contact
                   </a>
@@ -214,7 +214,6 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Command Index Modal */}
       <AnimatePresence>
         {paletteOpen && (
           <motion.div
@@ -222,28 +221,28 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setPaletteOpen(false)}
-            className="fixed inset-0 z-[90] flex items-start justify-center bg-black/75 px-4 pt-24 backdrop-blur-sm"
+            className="fixed inset-0 z-[90] flex items-start justify-center bg-[#06101f]/80 px-4 pt-24 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
-            aria-label="Quick section jump"
+            aria-label="Quick section navigator"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: -10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -10 }}
               onClick={(e) => e.stopPropagation()}
-              className="editorial-panel w-full max-w-md overflow-hidden rounded-2xl"
+              className="navy-card w-full max-w-md overflow-hidden rounded-2xl"
             >
-              <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3">
-                <div className="flex items-center gap-2 font-mono text-xs text-zinc-300">
-                  <Terminal className="h-3.5 w-3.5 text-[#c8f560]" />
-                  <span>Navigation Index</span>
+              <div className="flex items-center justify-between border-b border-slate-700/60 px-4 py-3">
+                <div className="flex items-center gap-2 font-mono text-xs text-slate-200">
+                  <Terminal className="h-3.5 w-3.5 text-sky-400" />
+                  <span>Section Navigator</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPaletteOpen(false)}
-                  aria-label="Close index"
-                  className="text-zinc-400 hover:text-white"
+                  aria-label="Close navigator"
+                  className="text-slate-400 hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -254,11 +253,11 @@ export function Navbar() {
                     key={item.id}
                     type="button"
                     onClick={() => jumpTo(item.id)}
-                    className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm text-zinc-200 transition-colors hover:bg-[#c8f560]/10 hover:text-[#c8f560]"
+                    className="flex items-center justify-between rounded-xl px-3.5 py-2 text-left text-sm text-slate-200 transition-colors hover:bg-sky-400/15 hover:text-sky-300"
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono text-[11px] text-zinc-500">
-                      0{idx + 1} · #{item.id}
+                    <span className="font-mono text-[11px] text-slate-400">
+                      {String(idx + 1).padStart(2, "0")} · #{item.id}
                     </span>
                   </button>
                 ))}

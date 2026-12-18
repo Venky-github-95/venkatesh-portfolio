@@ -26,29 +26,28 @@ const jetbrainsMono = localFont({
 const siteUrl = "https://venky-github-95.github.io/venkatesh-portfolio";
 
 export const viewport: Viewport = {
-  themeColor: "#0c0d10",
-  colorScheme: "dark",
+  themeColor: "#0a192f",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Venkatesh M — Full-Stack Web Developer | FinTech & Real-Time Systems",
+  title: "Venkatesh M — Full Stack Web Developer | FinTech & Real-Time Systems",
   description:
-    "Portfolio of Venkatesh M, Full-Stack Web Developer at Pixel Web Solutions (June 2025 – Nov 2026) specializing in FinTech & Cryptocurrency platforms (firefox.vip), real-time trading dashboards, MERN stack, and Laravel engineering.",
+    "Portfolio of Venkatesh M, Full Stack Web Developer with 1.5+ years of experience at Pixel Web Solutions building cryptocurrency trading platforms (firefox.vip), copy trading engines, real-time WebSockets, Telegram Mini Apps, and MERN/Laravel web applications.",
   keywords: [
     "Venkatesh M",
-    "Full-Stack Web Developer",
-    "firefox.vip",
+    "Full Stack Web Developer",
     "Pixel Web Solutions",
-    "FinTech Developer",
-    "Cryptocurrency Exchange",
+    "firefox.vip",
+    "Cryptocurrency Trading Platforms",
+    "Copy Trading Engine",
+    "WebSockets",
     "Next.js",
     "React.js",
     "Laravel",
-    "Node.js",
-    "WebSockets",
   ],
   authors: [{ name: "Venkatesh M", url: "https://github.com/Venky-github-95" }],
   creator: "Venkatesh M",
@@ -56,24 +55,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Venkatesh M — Full-Stack Web Developer",
+    title: "Venkatesh M — Full Stack Web Developer",
     description:
-      "FinTech & Cryptocurrency platform development (firefox.vip), real-time WebSocket dashboards, and full-stack MERN & Laravel web applications.",
+      "FinTech & Cryptocurrency engineering at Pixel Web Solutions (firefox.vip, Copy Trading, WebSockets, Telegram Mini Apps) plus independent MERN & PHP/MySQL builds.",
     siteName: "Venkatesh M Portfolio",
     images: [
       {
         url: `${siteUrl}/images/venky-profile.png`,
         width: 900,
         height: 900,
-        alt: "Venkatesh M — Full-Stack Web Developer",
+        alt: "Venkatesh M — Full Stack Web Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Venkatesh M — Full-Stack Web Developer",
+    title: "Venkatesh M — Full Stack Web Developer",
     description:
-      "Full-Stack Web Developer specializing in FinTech, Cryptocurrency exchanges (firefox.vip), and scalable web systems.",
+      "1.5+ years building FinTech & Cryptocurrency trading systems, real-time WebSocket architectures, and full-stack web apps.",
     images: [`${siteUrl}/images/venky-profile.png`],
   },
   robots: {
@@ -90,12 +89,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
+      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#0c0d10] text-[#f3efe6] antialiased">
+      <body className="min-h-screen bg-[#0a192f] text-slate-100 antialiased">
         <a
-          href="#home"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#c8f560] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0c0d10] focus:outline-none"
+          href="#hero"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-sky-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0a192f] focus:outline-none"
         >
           Skip to content
         </a>

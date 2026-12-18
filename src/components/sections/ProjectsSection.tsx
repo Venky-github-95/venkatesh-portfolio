@@ -2,10 +2,12 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, BookOpen, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, BookOpen, CheckCircle2, FolderGit2 } from "lucide-react";
 import {
-  FEATURED_PROJECTS,
-  type FeaturedProjectDetail,
+  DEVELOPER,
+  OTHER_PERSONAL_PROJECTS,
+  PERSONAL_PROJECTS,
+  type PersonalProject,
 } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectMockupRenderer } from "@/components/projects/ProjectMockupRenderer";
@@ -14,94 +16,91 @@ import { GitHubIcon } from "@/components/ui/TechLogos";
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] =
-    useState<FeaturedProjectDetail | null>(null);
+    useState<PersonalProject | null>(null);
 
   return (
     <section
       id="projects"
-      className="relative border-t border-white/[0.08] bg-[#0c0d10] py-24 sm:py-28"
+      className="relative border-t border-slate-200 bg-[#eef2f6] py-24 text-[#0a192f] sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="bg-light-grid pointer-events-none absolute inset-0 opacity-80" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="05"
-          eyebrow="Featured Projects"
-          title="Editorial Engineering"
-          accent="Case Studies"
-          description="Verified projects from GitHub presented in alternating editorial bands—covering the problem solved, my contributions, technical stack, and interactive concept previews."
+          index="06"
+          eyebrow="Category B · Personal / Independent Projects"
+          title="Independent Full-Stack"
+          accent="Engineering Builds"
+          description="Personal and academic projects developed independently—completely separate from my Pixel Web Solutions company work, spanning image processing, generative AI, cybersecurity, and healthcare."
+          tone="light"
         />
 
-        {/* Alternating Split-Screen Editorial Bands */}
-        <div className="mt-14 space-y-12">
-          {FEATURED_PROJECTS.map((project, idx) => {
+        {/* Alternating Light Editorial Bands */}
+        <div className="mt-12 space-y-10">
+          {PERSONAL_PROJECTS.map((project, idx) => {
             const reverse = idx % 2 === 1;
-            const allTech = [
-              ...project.frontendStack,
-              ...project.backendStack,
-              ...project.apisAndStorage,
-            ].slice(0, 6);
-
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 20 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5 }}
-                className="editorial-panel overflow-hidden rounded-2xl p-5 sm:p-8"
+                transition={{ duration: 0.45 }}
+                className="light-card overflow-hidden rounded-2xl p-6 sm:p-8"
               >
                 <div className="grid items-center gap-8 lg:grid-cols-12">
-                  {/* Editorial Copy Column */}
                   <div
                     className={`space-y-4 lg:col-span-6 ${
                       reverse ? "lg:order-2" : ""
                     }`}
                   >
-                    <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                      <span className="text-[#c8f560]">[{project.index}]</span>
-                      <span className="text-zinc-500">·</span>
-                      <span className="text-zinc-300">{project.category}</span>
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                      <span className="rounded bg-[#0a192f] px-2 py-0.5 font-semibold text-sky-300">
+                        {project.index}
+                      </span>
+                      <span className="text-slate-600">{project.role}</span>
                     </div>
 
-                    <h3 className="font-display text-2xl font-bold text-[#f3efe6] sm:text-3xl">
-                      {project.title}
+                    <h3 className="font-display text-2xl font-bold text-[#0a192f] sm:text-3xl">
+                      {project.name}
                     </h3>
 
-                    <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
-                      {project.overview}
+                    <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                      {project.purpose}
                     </p>
 
-                    <div className="rounded-xl border border-white/[0.07] bg-[#0c0d10] p-4 text-xs leading-relaxed text-zinc-300">
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700">
                       <p>
-                        <strong className="font-mono text-amber-300">
+                        <strong className="font-mono text-[#0a192f]">
                           Problem:{" "}
                         </strong>
                         {project.problem}
                       </p>
-                      <p className="mt-2">
-                        <strong className="font-mono text-[#c8f560]">
-                          Contribution:{" "}
+                      <p className="mt-1.5">
+                        <strong className="font-mono text-[#0369a1]">
+                          Solution:{" "}
                         </strong>
-                        {project.contributions[0]}
+                        {project.solution}
                       </p>
                     </div>
 
                     <ul className="space-y-1.5">
-                      {project.features.slice(0, 3).map((feat) => (
+                      {project.features.map((feat) => (
                         <li
                           key={feat}
-                          className="flex items-start gap-2 text-xs text-zinc-300"
+                          className="flex items-start gap-2 text-xs text-slate-700"
                         >
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#c8f560]" />
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0284c7]" />
                           <span>{feat}</span>
                         </li>
                       ))}
                     </ul>
 
                     <div className="flex flex-wrap gap-1.5 pt-1">
-                      {allTech.map((tech) => (
+                      {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded border border-white/10 bg-[#0c0d10] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                          className="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-[#0a192f]"
                         >
                           {tech}
                         </span>
@@ -112,34 +111,36 @@ export function ProjectsSection() {
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#c8f560] px-4 py-2.5 text-xs font-semibold text-[#0c0d10] transition-transform hover:-translate-y-0.5"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#0a192f] px-4 py-2.5 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#112240]"
                       >
-                        <BookOpen className="h-3.5 w-3.5" />
-                        <span>Read 7-Part Case Study</span>
+                        <BookOpen className="h-3.5 w-3.5 text-sky-300" />
+                        <span>Technical Breakdown</span>
                       </button>
 
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#0c0d10] px-4 py-2.5 font-mono text-xs text-zinc-200 transition-colors hover:border-[#c8f560]/60 hover:text-[#c8f560]"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-xs font-semibold text-[#0a192f] transition-colors hover:border-[#0284c7] hover:text-[#0284c7]"
                       >
                         <GitHubIcon className="h-3.5 w-3.5" />
-                        <span>GitHub</span>
+                        <span>GitHub Repo</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     </div>
                   </div>
 
-                  {/* Interactive Concept Preview Column */}
+                  {/* Dark Interactive Workspace Frame Inside Light Editorial Band */}
                   <div
                     className={`lg:col-span-6 ${
                       reverse ? "lg:order-1" : ""
                     }`}
                   >
-                    <div className="rounded-xl border border-white/[0.08] bg-[#0c0d10] p-3">
-                      <div className="mb-2.5 flex items-center justify-between px-1 font-mono text-[10px] text-zinc-500">
-                        <span>{project.conceptStatus}</span>
+                    <div className="rounded-2xl bg-[#0a192f] p-3 shadow-xl">
+                      <div className="mb-2 flex items-center justify-between px-1 font-mono text-[10px] text-slate-300">
+                        <span className="text-sky-300">
+                          Interactive Concept Preview
+                        </span>
                         <span>{project.repoName}</span>
                       </div>
                       <ProjectMockupRenderer projectId={project.id} />
@@ -149,6 +150,81 @@ export function ProjectsSection() {
               </motion.article>
             );
           })}
+        </div>
+
+        {/* Additional Personal Repositories Strip */}
+        <div className="mt-14">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-wider text-[#0369a1]">
+                More Personal Builds
+              </p>
+              <h3 className="mt-1 font-display text-2xl font-bold text-[#0a192f]">
+                Additional Independent Repositories
+              </h3>
+            </div>
+            <a
+              href={DEVELOPER.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 font-mono text-xs font-semibold text-[#0a192f] hover:border-[#0284c7] hover:text-[#0284c7]"
+            >
+              <GitHubIcon className="h-4 w-4" />
+              <span>All Repos on GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {OTHER_PERSONAL_PROJECTS.map((item) => (
+              <div
+                key={item.id}
+                className="light-card flex flex-col justify-between rounded-2xl p-5"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0a192f] text-sky-300">
+                      <FolderGit2 className="h-4 w-4" />
+                    </span>
+                    <span className="font-mono text-[10px] uppercase text-slate-500">
+                      {item.category}
+                    </span>
+                  </div>
+                  <h4 className="mt-4 font-display text-lg font-bold text-[#0a192f]">
+                    {item.name}
+                  </h4>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <div className="mt-4 border-t border-slate-200 pt-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-[10px] text-slate-700"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  {item.githubUrl && (
+                    <a
+                      href={item.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#0369a1] hover:underline"
+                    >
+                      <GitHubIcon className="h-3.5 w-3.5" />
+                      <span>View Source</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
