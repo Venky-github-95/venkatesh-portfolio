@@ -5,10 +5,13 @@ export type SkillCategory =
   | "Real-Time, Tools & AI";
 
 export interface SkillItem {
+  id: string;
   name: string;
   logoKey: string;
   category: SkillCategory;
   note: string;
+  connectsTo: string[];
+  usedIn: string[];
 }
 
 export interface ProfessionalContribution {
@@ -56,10 +59,13 @@ export interface OtherPersonalProject {
 export const DEVELOPER = {
   name: "Venkatesh M",
   initials: "VM",
-  role: "Full Stack Web Developer",
-  experienceYears: "1.5+ Years",
+  role: "Web Developer / Full-Stack Web Developer",
+  experienceYears: "~1.5 Years (1 Year 5 Months)",
   company: "Pixel Web Solutions",
+  joiningDate: "June 16, 2025",
+  lastWorkingDay: "November 30, 2026",
   employmentPeriod: "June 16, 2025 – November 30, 2026",
+  employmentStatus: "Previously Worked (No Longer Employed There)",
   location: "Madurai, Tamil Nadu, India",
   email: "venkateshmurugesan9503@gmail.com",
   phone: "+91 9360112564",
@@ -68,10 +74,10 @@ export const DEVELOPER = {
   resumePath: "/Venkatesh_M_Web_Developer_Resume.pdf",
   profileImage: "/images/venky-profile.png",
   professionalSummary:
-    "Web Developer with 1.5+ years of professional experience in developing and maintaining scalable web applications, real-time systems, and user-focused digital solutions. Experienced in delivering end-to-end development for complex FinTech and Cryptocurrency projects, collaborating with teams, and solving practical software challenges.",
+    "Web Developer with ~1.5 years of professional experience in developing and maintaining scalable web applications, real-time systems, and user-focused digital solutions. Previously worked at Pixel Web Solutions building FinTech and Cryptocurrency platforms alongside independent MERN and PHP/Laravel software projects.",
   aboutHighlights: [
     "Full-stack web development across Next.js, React.js, PHP/Laravel, Node.js, and Express.js.",
-    "Production FinTech & Cryptocurrency experience building trading platforms, copy trading engines, and WebSocket streams at Pixel Web Solutions.",
+    "Previous FinTech & Cryptocurrency engineering experience at Pixel Web Solutions (June 16, 2025 – November 30, 2026) working on trading platforms, copy trading engines, and WebSocket streams.",
     "Database consistency, atomic financial transactions in MySQL, and document/search modeling in MongoDB.",
     "AI-assisted engineering practices—recognized as Q4 2025 OKR Winner for building a team-wide Custom GPT and Technical Mentor at BUILD WITH AI 2025.",
   ],
@@ -79,27 +85,171 @@ export const DEVELOPER = {
 
 export const SKILLS: SkillItem[] = [
   // Frontend Engineering
-  { name: "Next.js", logoKey: "nextjs", category: "Frontend Engineering", note: "App Router, SSR & static builds" },
-  { name: "React.js", logoKey: "react", category: "Frontend Engineering", note: "Component systems & stateful UIs" },
-  { name: "JavaScript", logoKey: "javascript", category: "Frontend Engineering", note: "ES6+ async & browser engines" },
-  { name: "HTML", logoKey: "html5", category: "Frontend Engineering", note: "Semantic accessible markup" },
-  { name: "CSS", logoKey: "css3", category: "Frontend Engineering", note: "Responsive layouts & motion" },
-  { name: "Bootstrap", logoKey: "bootstrap", category: "Frontend Engineering", note: "Responsive component grids" },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    logoKey: "nextjs",
+    category: "Frontend Engineering",
+    note: "App Router, SSR & static builds",
+    connectsTo: ["react", "js", "rest", "ws"],
+    usedIn: ["FinTech Dashboards", "Portfolio Architecture"],
+  },
+  {
+    id: "react",
+    name: "React.js",
+    logoKey: "react",
+    category: "Frontend Engineering",
+    note: "Component systems & stateful UIs",
+    connectsTo: ["nextjs", "js", "rest", "ws", "express"],
+    usedIn: ["firefox.vip", "Penetration Testing Tools", "Telemedicine", "ChatBot"],
+  },
+  {
+    id: "js",
+    name: "JavaScript",
+    logoKey: "javascript",
+    category: "Frontend Engineering",
+    note: "ES6+ async & browser engines",
+    connectsTo: ["react", "nextjs", "nodejs", "ws", "rest"],
+    usedIn: ["Pixel Web Solutions", "Image Healer", "ChatBot", "Telemedicine"],
+  },
+  {
+    id: "html",
+    name: "HTML",
+    logoKey: "html5",
+    category: "Frontend Engineering",
+    note: "Semantic accessible markup",
+    connectsTo: ["css", "bootstrap", "js"],
+    usedIn: ["Image Healer", "Yoga Studio Web App"],
+  },
+  {
+    id: "css",
+    name: "CSS",
+    logoKey: "css3",
+    category: "Frontend Engineering",
+    note: "Responsive layouts & motion",
+    connectsTo: ["html", "bootstrap", "react"],
+    usedIn: ["Telegram Mini Apps", "Image Healer", "Telemedicine"],
+  },
+  {
+    id: "bootstrap",
+    name: "Bootstrap",
+    logoKey: "bootstrap",
+    category: "Frontend Engineering",
+    note: "Responsive component grids",
+    connectsTo: ["html", "css", "js"],
+    usedIn: ["Car SEO Website", "Astro Web Solution"],
+  },
   // Backend & Frameworks
-  { name: "PHP", logoKey: "php", category: "Backend & Frameworks", note: "Server-side web & FinTech logic" },
-  { name: "Laravel", logoKey: "laravel", category: "Backend & Frameworks", note: "APIs, queue workers & transactions" },
-  { name: "Node.js", logoKey: "nodejs", category: "Backend & Frameworks", note: "Event-driven server services" },
-  { name: "Express.js", logoKey: "express", category: "Backend & Frameworks", note: "REST routes & proxy middleware" },
-  { name: "Python", logoKey: "python", category: "Backend & Frameworks", note: "Automation & verification services" },
+  {
+    id: "php",
+    name: "PHP",
+    logoKey: "php",
+    category: "Backend & Frameworks",
+    note: "Server-side web & FinTech logic",
+    connectsTo: ["laravel", "mysql", "rest"],
+    usedIn: ["Pixel Web Solutions", "Image Healer", "Maxelerator Foundation"],
+  },
+  {
+    id: "laravel",
+    name: "Laravel",
+    logoKey: "laravel",
+    category: "Backend & Frameworks",
+    note: "APIs, queue workers & transactions",
+    connectsTo: ["php", "mysql", "rest", "ws"],
+    usedIn: ["firefox.vip", "Copy Trading Engine", "Atomic DB APIs"],
+  },
+  {
+    id: "nodejs",
+    name: "Node.js",
+    logoKey: "nodejs",
+    category: "Backend & Frameworks",
+    note: "Event-driven server services",
+    connectsTo: ["express", "rest", "mongodb", "js"],
+    usedIn: ["Penetration Testing Tools", "Telemedicine", "ChatBot", "Car SEO"],
+  },
+  {
+    id: "express",
+    name: "Express.js",
+    logoKey: "express",
+    category: "Backend & Frameworks",
+    note: "REST routes & proxy middleware",
+    connectsTo: ["nodejs", "rest", "mongodb", "react"],
+    usedIn: ["ChatBot Using React", "Penetration Testing Tools", "Telemedicine"],
+  },
+  {
+    id: "python",
+    name: "Python",
+    logoKey: "python",
+    category: "Backend & Frameworks",
+    note: "Automation & verification services",
+    connectsTo: ["rest", "mongodb"],
+    usedIn: ["Unified MFA System (GuardianX)"],
+  },
   // Databases & Data
-  { name: "MySQL", logoKey: "mysql", category: "Databases & Data", note: "Multi-DB & atomic transactions" },
-  { name: "MongoDB", logoKey: "mongodb", category: "Databases & Data", note: "NoSQL schemas & Atlas search" },
+  {
+    id: "mysql",
+    name: "MySQL",
+    logoKey: "mysql",
+    category: "Databases & Data",
+    note: "Multi-DB & atomic transactions",
+    connectsTo: ["laravel", "php"],
+    usedIn: ["Pixel Web Solutions", "Copy Trading Engine", "Image Healer"],
+  },
+  {
+    id: "mongodb",
+    name: "MongoDB",
+    logoKey: "mongodb",
+    category: "Databases & Data",
+    note: "NoSQL schemas & Atlas search",
+    connectsTo: ["nodejs", "express", "python"],
+    usedIn: ["Penetration Testing Tools", "Telemedicine", "Car SEO Website"],
+  },
   // Real-Time, Tools & AI
-  { name: "WebSockets", logoKey: "websockets", category: "Real-Time, Tools & AI", note: "Pub/Sub, heartbeats & live streams" },
-  { name: "REST APIs", logoKey: "rest", category: "Real-Time, Tools & AI", note: "Secure endpoint integration" },
-  { name: "Git", logoKey: "git", category: "Real-Time, Tools & AI", note: "GitHub & GitLab workflows" },
-  { name: "Linux", logoKey: "linux", category: "Real-Time, Tools & AI", note: "Server & CLI workflows" },
-  { name: "AI-Assisted Dev", logoKey: "ai", category: "Real-Time, Tools & AI", note: "Custom GPT & Claude workflows" },
+  {
+    id: "ws",
+    name: "WebSockets",
+    logoKey: "websockets",
+    category: "Real-Time, Tools & AI",
+    note: "Pub/Sub, heartbeats & live streams",
+    connectsTo: ["react", "nextjs", "laravel", "js"],
+    usedIn: ["firefox.vip", "Order Books", "Copy Trading Engine"],
+  },
+  {
+    id: "rest",
+    name: "REST APIs",
+    logoKey: "rest",
+    category: "Real-Time, Tools & AI",
+    note: "Secure endpoint integration",
+    connectsTo: ["react", "nextjs", "laravel", "express", "nodejs", "php"],
+    usedIn: ["Pixel Web Solutions", "Telemedicine", "ChatBot", "Pentest Tools"],
+  },
+  {
+    id: "git",
+    name: "Git",
+    logoKey: "git",
+    category: "Real-Time, Tools & AI",
+    note: "GitHub & GitLab workflows",
+    connectsTo: ["linux", "nextjs", "laravel"],
+    usedIn: ["GitHub", "GitLab", "Pixel Web Solutions"],
+  },
+  {
+    id: "linux",
+    name: "Linux",
+    logoKey: "linux",
+    category: "Real-Time, Tools & AI",
+    note: "Server & CLI workflows",
+    connectsTo: ["git", "laravel", "nodejs"],
+    usedIn: ["Backend Deployments", "Queue Workers"],
+  },
+  {
+    id: "ai",
+    name: "AI-Assisted Dev",
+    logoKey: "ai",
+    category: "Real-Time, Tools & AI",
+    note: "Custom GPT & Claude workflows",
+    connectsTo: ["js", "react", "laravel"],
+    usedIn: ["OKR Winner Q4 2025 Custom GPT", "BUILD WITH AI 2025"],
+  },
 ];
 
 export const PROFESSIONAL_CONTRIBUTIONS: ProfessionalContribution[] = [
@@ -107,7 +257,7 @@ export const PROFESSIONAL_CONTRIBUTIONS: ProfessionalContribution[] = [
     id: "trading-platforms",
     index: "01",
     name: "Trading Platforms & FinTech Development (firefox.vip)",
-    context: "Pixel Web Solutions · Cryptocurrency Exchange & Payment Gateway",
+    context: "Pixel Web Solutions (Previous) · Cryptocurrency Exchange & Payment Gateway",
     developed:
       "Responsive full-stack modules for cryptocurrency trading platforms including Spot and Futures workflows, live market charts, and order book views.",
     individualContribution:
@@ -126,7 +276,7 @@ export const PROFESSIONAL_CONTRIBUTIONS: ProfessionalContribution[] = [
     id: "copy-trading",
     index: "02",
     name: "Automated Copy Trading Engine",
-    context: "Pixel Web Solutions · Social & Automated Trading Systems",
+    context: "Pixel Web Solutions (Previous) · Social & Automated Trading Systems",
     developed:
       "An automated copy trading system enabling real-time trade replication between Lead Traders and Followers.",
     individualContribution:
@@ -145,7 +295,7 @@ export const PROFESSIONAL_CONTRIBUTIONS: ProfessionalContribution[] = [
     id: "websocket-arch",
     index: "03",
     name: "Real-Time WebSocket & Pub/Sub Architecture",
-    context: "Pixel Web Solutions · Low-Latency Market Data Synchronization",
+    context: "Pixel Web Solutions (Previous) · Low-Latency Market Data Synchronization",
     developed:
       "Live data streaming layer powering cryptocurrency ticker updates and order matching notifications.",
     individualContribution:
@@ -164,7 +314,7 @@ export const PROFESSIONAL_CONTRIBUTIONS: ProfessionalContribution[] = [
     id: "telegram-mini-apps",
     index: "04",
     name: "Telegram Mini Apps (TMA)",
-    context: "Pixel Web Solutions · Mobile-First Crypto Access Inside Telegram",
+    context: "Pixel Web Solutions (Previous) · Mobile-First Crypto Access Inside Telegram",
     developed:
       "Mobile-first web applications running natively inside Telegram for quick market tracking and account actions.",
     individualContribution:
@@ -183,7 +333,7 @@ export const PROFESSIONAL_CONTRIBUTIONS: ProfessionalContribution[] = [
     id: "backend-atomic",
     index: "05",
     name: "Backend APIs, Queue Workers & Atomic Transactions",
-    context: "Pixel Web Solutions · Financial Integrity & Multi-DB Infrastructure",
+    context: "Pixel Web Solutions (Previous) · Financial Integrity & Multi-DB Infrastructure",
     developed:
       "High-integrity server-side API layer, background queue processing, and multi-database transaction management.",
     individualContribution:
@@ -203,10 +353,10 @@ export const PROFESSIONAL_CONTRIBUTIONS: ProfessionalContribution[] = [
 export const FIREFOX_VIP_HIGHLIGHT = {
   title: "firefox.vip",
   subtitle: "Cryptocurrency Exchange & Unified Payment Gateway Ecosystem",
-  company: "Pixel Web Solutions",
+  company: "Pixel Web Solutions (Previous Employment)",
   referenceUrl: "https://firefox.vip",
   overview:
-    "Showcased FinTech & Cryptocurrency platform combining Personal and Business wallet accounts, spot market trading, LHU ecosystem utility integration, Telegram connectivity, and compliance-ready transaction flows.",
+    "FinTech & Cryptocurrency platform worked on during my tenure at Pixel Web Solutions—combining Personal and Business wallet accounts, spot market trading, LHU ecosystem utility integration, Telegram connectivity, and compliance-ready transaction flows.",
   modules: [
     "Unified Dashboard: Balances, Deposits, Withdrawals & Internal Transfers",
     "Personal & Business Accounts: Wallet transfers & Merchant Payment Gateways",
@@ -387,7 +537,7 @@ export const CERTIFICATIONS_AND_ACHIEVEMENTS = [
   {
     badge: "OKR Winner – Q4 2025",
     title: "Custom GPT for Engineering Standards & Security",
-    issuer: "Pixel Web Solutions",
+    issuer: "Pixel Web Solutions (Previous Employment)",
     detail:
       "Built a Custom GPT to enhance code quality, standards, reusability, and security across the development team.",
     kind: "Achievement" as const,

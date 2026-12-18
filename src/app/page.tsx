@@ -1,4 +1,5 @@
 import React from "react";
+import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { PageLoader } from "@/components/layout/PageLoader";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { Navbar } from "@/components/layout/Navbar";
@@ -17,11 +18,12 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export default function HomePage() {
   return (
     <>
+      <SmoothScrollProvider />
       <PageLoader />
       <CustomCursor />
       <Navbar />
 
-      <main className="relative overflow-hidden">
+      <main className="relative overflow-x-clip">
         <HeroSection />
         <AboutSection />
         <SkillsSection />

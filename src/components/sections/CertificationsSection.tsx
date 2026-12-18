@@ -10,15 +10,18 @@ export function CertificationsSection() {
   return (
     <section
       id="certifications"
-      className="relative border-t border-slate-700/40 bg-[#0c1829] py-24 sm:py-28"
+      className="relative border-t border-slate-300/60 bg-[#ebf0f5] py-24 text-[#101b2d] sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="bg-atelier-light-grid pointer-events-none absolute inset-0 opacity-80" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="08"
           eyebrow="Certifications & Achievements"
           title="Honors, Mentorship &"
           accent="Verified Credentials"
-          description="Recognitions from my resume including Q4 2025 OKR Winner, Technical Mentor at GDG Madurai BUILD WITH AI 2025, and Claude Academy & IIT certifications."
+          description="Recognitions including Q4 2025 OKR Winner, Technical Mentor at GDG Madurai BUILD WITH AI 2025, Claude Academy, and IIT Spoken Tutorial certifications."
+          tone="light"
         />
 
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -31,15 +34,15 @@ export function CertificationsSection() {
                 whileInView={{ y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.35, delay: idx * 0.04 }}
-                className="navy-card flex flex-col justify-between rounded-2xl p-6 transition-colors hover:border-sky-400/45"
+                className="atelier-light-panel flex flex-col justify-between rounded-2xl p-6 transition-transform hover:-translate-y-0.5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl ${
                         isAchievement
-                          ? "border-amber-400/40 bg-amber-400/15 text-amber-300"
-                          : "border-sky-400/35 bg-sky-400/15 text-sky-300"
+                          ? "bg-amber-100 text-amber-700"
+                          : "bg-teal-100 text-[#0d9488]"
                       }`}
                     >
                       {isAchievement ? (
@@ -50,26 +53,28 @@ export function CertificationsSection() {
                     </span>
 
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
+                      className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
                         isAchievement
-                          ? "border-amber-400/35 bg-amber-400/10 text-amber-200"
-                          : "border-teal-400/35 bg-teal-400/10 text-teal-200"
+                          ? "bg-amber-100 text-amber-800"
+                          : "bg-[#16253a] text-teal-300"
                       }`}
                     >
                       {item.badge}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-display text-lg font-bold leading-snug text-white">
+                  <h3 className="mt-4 font-display text-lg font-bold leading-snug text-[#101b2d]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                     {item.detail}
                   </p>
                 </div>
 
-                <div className="mt-4 border-t border-slate-600/35 pt-3">
-                  <p className="font-mono text-xs text-sky-300">{item.issuer}</p>
+                <div className="mt-4 border-t border-slate-200 pt-3">
+                  <p className="font-mono text-xs font-semibold text-[#0d9488]">
+                    {item.issuer}
+                  </p>
                 </div>
               </motion.div>
             );

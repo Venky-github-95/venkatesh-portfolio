@@ -79,9 +79,9 @@ export function Navbar() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50">
-        <div className="h-[2px] w-full bg-slate-900/40">
+        <div className="h-[2px] w-full bg-slate-900/30">
           <div
-            className="h-full bg-gradient-to-r from-sky-400 to-teal-300 transition-[width] duration-75"
+            className="h-full bg-gradient-to-r from-teal-400 to-sky-400 transition-[width] duration-75"
             style={{ width: `${Math.round(scrollRatio * 100)}%` }}
           />
         </div>
@@ -92,15 +92,15 @@ export function Navbar() {
             className={cn(
               "flex items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300",
               scrolled
-                ? "border border-slate-400/20 bg-[#0a192f]/90 backdrop-blur-xl shadow-2xl"
-                : "border border-slate-400/10 bg-[#0a192f]/65 backdrop-blur-md"
+                ? "border border-slate-400/25 bg-[#101b2d]/92 backdrop-blur-xl shadow-2xl"
+                : "border border-slate-400/15 bg-[#16253a]/75 backdrop-blur-md"
             )}
           >
             <a
               href="#hero"
-              className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/40 bg-[#112240] font-mono text-xs font-bold text-sky-300">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-400/45 bg-[#101b2d] font-mono text-xs font-bold text-teal-300">
                 VM
               </span>
               <span className="hidden sm:inline font-mono text-xs text-slate-300">
@@ -119,19 +119,19 @@ export function Navbar() {
                     className={cn(
                       "relative rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-colors",
                       active
-                        ? "text-[#0a192f] font-semibold"
-                        : "text-slate-300 hover:text-white"
+                        ? "text-[#101b2d] font-semibold"
+                        : "text-slate-200 hover:text-white"
                     )}
                   >
                     {active && (
                       <motion.span
-                        layoutId="navy-nav-pill"
+                        layoutId="atelier-nav-pill"
                         transition={{
                           type: "spring",
                           stiffness: 380,
                           damping: 32,
                         }}
-                        className="absolute inset-0 -z-10 rounded-lg bg-sky-400"
+                        className="absolute inset-0 -z-10 rounded-lg bg-teal-300"
                       />
                     )}
                     {item.label}
@@ -144,10 +144,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-500/30 bg-[#112240] px-2.5 py-1.5 font-mono text-[11px] text-slate-200 transition-colors hover:border-sky-400/60 hover:text-sky-300"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-500/35 bg-[#101b2d] px-2.5 py-1.5 font-mono text-[11px] text-slate-200 transition-colors hover:border-teal-300 hover:text-teal-300"
                 aria-label="Open section navigator"
               >
-                <Command className="h-3 w-3 text-sky-400" />
+                <Command className="h-3 w-3 text-teal-300" />
                 <span>Jump</span>
                 <kbd className="rounded bg-slate-800 px-1 text-[10px] text-slate-400">
                   Ctrl+K
@@ -161,7 +161,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-500/30 bg-[#112240] text-slate-100 xl:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-500/35 bg-[#101b2d] text-slate-100 xl:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" />
@@ -174,11 +174,11 @@ export function Navbar() {
           <AnimatePresence>
             {mobileOpen && (
               <motion.div
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
+                initial={{ y: -8 }}
+                animate={{ y: 0 }}
+                exit={{ y: -8 }}
                 transition={{ duration: 0.18 }}
-                className="navy-card mt-2 rounded-2xl p-3 xl:hidden"
+                className="atelier-dark-panel mt-2 rounded-2xl p-3 xl:hidden"
               >
                 <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3">
                   {NAV_ITEMS.map((item) => (
@@ -189,7 +189,7 @@ export function Navbar() {
                         className={cn(
                           "block rounded-lg px-3 py-2 font-mono text-xs transition-colors",
                           activeId === item.id
-                            ? "bg-sky-400 font-semibold text-[#0a192f]"
+                            ? "bg-teal-300 font-semibold text-[#101b2d]"
                             : "text-slate-200 hover:bg-slate-800/60"
                         )}
                       >
@@ -203,7 +203,7 @@ export function Navbar() {
                   <a
                     href="#contact"
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-lg bg-sky-400 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#0a192f]"
+                    className="rounded-lg bg-teal-300 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#101b2d]"
                   >
                     Contact
                   </a>
@@ -221,21 +221,21 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setPaletteOpen(false)}
-            className="fixed inset-0 z-[90] flex items-start justify-center bg-[#06101f]/80 px-4 pt-24 backdrop-blur-sm"
+            className="fixed inset-0 z-[90] flex items-start justify-center bg-[#0a1424]/80 px-4 pt-24 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
             aria-label="Quick section navigator"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: -10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: -10 }}
+              initial={{ scale: 0.96, y: -10 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.96, y: -10 }}
               onClick={(e) => e.stopPropagation()}
-              className="navy-card w-full max-w-md overflow-hidden rounded-2xl"
+              className="atelier-dark-panel w-full max-w-md overflow-hidden rounded-2xl"
             >
               <div className="flex items-center justify-between border-b border-slate-700/60 px-4 py-3">
                 <div className="flex items-center gap-2 font-mono text-xs text-slate-200">
-                  <Terminal className="h-3.5 w-3.5 text-sky-400" />
+                  <Terminal className="h-3.5 w-3.5 text-teal-300" />
                   <span>Section Navigator</span>
                 </div>
                 <button
@@ -253,7 +253,7 @@ export function Navbar() {
                     key={item.id}
                     type="button"
                     onClick={() => jumpTo(item.id)}
-                    className="flex items-center justify-between rounded-xl px-3.5 py-2 text-left text-sm text-slate-200 transition-colors hover:bg-sky-400/15 hover:text-sky-300"
+                    className="flex items-center justify-between rounded-xl px-3.5 py-2 text-left text-sm text-slate-200 transition-colors hover:bg-teal-400/15 hover:text-teal-300"
                   >
                     <span>{item.label}</span>
                     <span className="font-mono text-[11px] text-slate-400">

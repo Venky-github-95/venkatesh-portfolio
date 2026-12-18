@@ -53,13 +53,13 @@ export function ResumeButton({
         download="Venkatesh_M_Web_Developer_Resume.pdf"
         onClick={handleDownload}
         className={cn(
-          "group inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
+          "group inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300",
           variant === "primary" &&
-            "bg-sky-400 px-5 py-3.5 text-sm font-semibold text-[#0a192f] hover:-translate-y-0.5 hover:bg-sky-300",
+            "bg-teal-300 px-5 py-3.5 text-sm font-semibold text-[#101b2d] hover:-translate-y-0.5 hover:bg-teal-200",
           variant === "outline" &&
-            "border border-slate-500/40 bg-[#112240] px-5 py-3.5 text-sm text-white hover:border-sky-400 hover:text-sky-300",
+            "border border-slate-400/40 bg-[#101b2d] px-5 py-3.5 text-sm text-white hover:border-teal-300 hover:text-teal-300",
           variant === "compact" &&
-            "border border-slate-500/35 bg-[#112240] px-3 py-1.5 font-mono text-[11px] text-slate-100 hover:border-sky-400 hover:text-sky-300",
+            "border border-slate-500/40 bg-[#101b2d] px-3 py-1.5 font-mono text-[11px] text-slate-100 hover:border-teal-300 hover:text-teal-300",
           className
         )}
       >
@@ -81,7 +81,7 @@ export function ResumeButton({
       {status === "missing" && (
         <div
           role="status"
-          className="mt-2 flex max-w-xs items-start gap-2 rounded-lg border border-amber-400/40 bg-[#112240] px-3 py-2 text-xs text-amber-200 shadow-xl"
+          className="mt-2 flex max-w-xs items-start gap-2 rounded-lg border border-amber-400/40 bg-[#101b2d] px-3 py-2 text-xs text-amber-200 shadow-xl"
         >
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
           <span>Unable to reach Resume PDF right now.</span>

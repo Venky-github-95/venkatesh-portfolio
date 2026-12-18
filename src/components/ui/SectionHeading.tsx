@@ -23,40 +23,41 @@ export function SectionHeading({
   const isLight = tone === "light";
 
   return (
-    <motion.div
-      initial={{ y: 18 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="max-w-3xl"
-    >
+    <div className="max-w-3xl">
       <div className="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
         <span
           className={
             isLight
-              ? "rounded bg-[#0a192f] px-2 py-0.5 font-semibold text-sky-300"
-              : "rounded bg-sky-400/15 px-2 py-0.5 font-semibold text-sky-300"
+              ? "rounded bg-[#16253a] px-2.5 py-0.5 font-semibold text-teal-300"
+              : "rounded bg-teal-400/15 px-2.5 py-0.5 font-semibold text-teal-300"
           }
         >
           {index}
         </span>
-        <span className={isLight ? "text-slate-600" : "text-teal-300"}>
+        <span className={isLight ? "font-semibold text-slate-600" : "text-teal-200"}>
           {eyebrow}
         </span>
       </div>
 
-      <h2
-        className={`font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12] ${
-          isLight ? "text-[#0a192f]" : "text-white"
-        }`}
-      >
-        {title}{" "}
-        {accent && (
-          <span className={isLight ? "text-[#0369a1]" : "text-sky-400"}>
-            {accent}
-          </span>
-        )}
-      </h2>
+      {/* Overflow-masked transform reveal (opacity always 1) */}
+      <div className="overflow-hidden">
+        <motion.h2
+          initial={{ y: "28%" }}
+          whileInView={{ y: "0%" }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className={`font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.7rem] lg:leading-[1.12] ${
+            isLight ? "text-[#101b2d]" : "text-white"
+          }`}
+        >
+          {title}{" "}
+          {accent && (
+            <span className={isLight ? "text-[#0d9488]" : "text-teal-300"}>
+              {accent}
+            </span>
+          )}
+        </motion.h2>
+      </div>
 
       {description && (
         <p
@@ -67,6 +68,6 @@ export function SectionHeading({
           {description}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }

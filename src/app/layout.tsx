@@ -26,7 +26,7 @@ const jetbrainsMono = localFont({
 const siteUrl = "https://venky-github-95.github.io/venkatesh-portfolio";
 
 export const viewport: Viewport = {
-  themeColor: "#0a192f",
+  themeColor: "#16253a",
   colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Venkatesh M — Full Stack Web Developer | FinTech & Real-Time Systems",
   description:
-    "Portfolio of Venkatesh M, Full Stack Web Developer with 1.5+ years of experience at Pixel Web Solutions building cryptocurrency trading platforms (firefox.vip), copy trading engines, real-time WebSockets, Telegram Mini Apps, and MERN/Laravel web applications.",
+    "Portfolio of Venkatesh M, Full Stack Web Developer (~1.5 years experience, previously at Pixel Web Solutions: June 16, 2025 – November 30, 2026) specializing in cryptocurrency platforms (firefox.vip), copy trading engines, WebSockets, Telegram Mini Apps, and independent MERN/Laravel builds.",
   keywords: [
     "Venkatesh M",
     "Full Stack Web Developer",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: "Venkatesh M — Full Stack Web Developer",
     description:
-      "FinTech & Cryptocurrency engineering at Pixel Web Solutions (firefox.vip, Copy Trading, WebSockets, Telegram Mini Apps) plus independent MERN & PHP/MySQL builds.",
+      "Previous experience at Pixel Web Solutions (firefox.vip, Copy Trading, WebSockets, Telegram Mini Apps) and independent MERN & PHP/MySQL software products.",
     siteName: "Venkatesh M Portfolio",
     images: [
       {
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Venkatesh M — Full Stack Web Developer",
     description:
-      "1.5+ years building FinTech & Cryptocurrency trading systems, real-time WebSocket architectures, and full-stack web apps.",
+      "~1.5 years experience building FinTech & Cryptocurrency platforms, real-time WebSocket systems, and full-stack web apps.",
     images: [`${siteUrl}/images/venky-profile.png`],
   },
   robots: {
@@ -91,10 +91,10 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#0a192f] text-slate-100 antialiased">
+      <body className="min-h-screen bg-[#16253a] text-slate-50 antialiased">
         <a
           href="#hero"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-sky-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0a192f] focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-teal-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#101b2d] focus:outline-none"
         >
           Skip to content
         </a>
