@@ -92,7 +92,7 @@ export const SKILLS: SkillItem[] = [
     logoKey: "nextjs",
     category: "Frontend Engineering",
     note: "App Router, static export & modular UIs",
-    snippet: "export const metadata = { title: 'MeridianX Demo Desk' };",
+    snippet: "export const metadata = { title: 'Crypto Trading Platform' };",
     connectsTo: ["react", "js", "rest", "ws"],
     usedIn: ["FinTech Trading UI", "Portfolio Architecture"],
   },
@@ -370,10 +370,10 @@ export const PROFESSIONAL_CONTRIBUTIONS: ProfessionalContribution[] = [
 ];
 
 export const CRYPTO_DEMO_CONCEPT = {
-  brandName: "MeridianX",
-  tagline: "Cryptocurrency Exchange & Multi-Surface Trading Platform Concept",
+  brandName: "Crypto Trading Platform",
+  tagline: "Cryptocurrency Exchange & Multi-Surface Trading Concept",
   disclaimer:
-    "Original fictionalized demo platform representing verified cryptocurrency & FinTech development capabilities (Illustrative Demo Data only — no live exchange connection).",
+    "Illustrative demo showcase representing verified cryptocurrency trading interfaces across Desktop Web, Mobile Web, and Telegram Mini Apps (Demo data only — no live exchange connection).",
   pairs: [
     {
       symbol: "BTC / USDT",

@@ -13,8 +13,8 @@ const PRESET_OUTPUTS: Record<string, string[]> = {
     "Venkatesh M — Full-Stack Web Developer (~1.5 Years)",
     "Previously at Pixel Web Solutions (Jun 16, 2025 – Nov 30, 2026)",
   ],
-  meridianx: [
-    "Concept Showcase: MeridianX — Illustrative Crypto & Gateway Demo",
+  "crypto-platform": [
+    "Showcase: Crypto Trading Platform — Illustrative Demo Interface",
     "Covers Spot, Futures, P2P, Order Books & Portfolio Workflows (BTC/ETH/SOL)",
   ],
   "telegram-app": [
@@ -26,7 +26,7 @@ const PRESET_OUTPUTS: Record<string, string[]> = {
     "Backend  : PHP, Laravel, Node.js, Express.js, Python",
     "Data/RT  : MySQL (Atomic Tx), MongoDB, WebSockets, Pub/Sub, REST APIs",
   ],
-  help: ["Commands: whoami | meridianx | telegram-app | stack | clear"],
+  help: ["Commands: whoami | crypto-platform | telegram-app | stack | clear"],
 };
 
 export function InteractiveTerminal() {
@@ -48,7 +48,7 @@ export function InteractiveTerminal() {
     }
 
     const out = PRESET_OUTPUTS[cmd] ?? [
-      `Unknown command '${cmd}'. Try: whoami, meridianx, telegram-app, stack, clear`,
+      `Unknown command '${cmd}'. Try: whoami, crypto-platform, telegram-app, stack, clear`,
     ];
     setHistory((prev) => [...prev.slice(-2), { cmd, out }]);
     setInput("");
@@ -63,7 +63,7 @@ export function InteractiveTerminal() {
         </div>
 
         <div className="flex flex-wrap gap-1">
-          {(["whoami", "meridianx", "telegram-app", "stack"] as const).map(
+          {(["whoami", "crypto-platform", "telegram-app", "stack"] as const).map(
             (preset) => (
               <button
                 key={preset}
@@ -107,7 +107,7 @@ export function InteractiveTerminal() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Run: meridianx, telegram-app, stack..."
+            placeholder="Run: crypto-platform, telegram-app, stack..."
             aria-label="Interactive developer terminal command input"
             className="min-w-0 flex-1 bg-transparent text-[#f3f1ea] placeholder:text-[#66776f] focus:outline-none"
           />
