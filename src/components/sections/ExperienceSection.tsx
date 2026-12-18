@@ -2,110 +2,192 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Briefcase, Calendar, CheckCircle2, Sparkles } from "lucide-react";
-import { EXPERIENCE } from "@/data/portfolio";
+import {
+  Briefcase,
+  Calendar,
+  CheckCircle2,
+  Coins,
+  Layers,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  FIREFOX_VIP_HIGHLIGHT,
+  WORK_EXPERIENCE,
+} from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function ExperienceSection() {
+  const [primaryRole, ...earlierRoles] = WORK_EXPERIENCE;
+
   return (
-    <section id="experience" className="relative py-24 sm:py-28">
+    <section
+      id="experience"
+      className="relative border-t border-white/[0.06] py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Experience"
-          title="Professional Engineering at"
-          highlight="Pixel Web Solutions"
-          description="Hands-on experience building mission-critical FinTech applications, real-time crypto trading systems, and full-stack web products."
+          index="03"
+          eyebrow="Work Experience"
+          title="FinTech & Cryptocurrency"
+          highlight="Engineering Experience"
+          description="Professional software development building cryptocurrency exchange interfaces, automated trading workflows, real-time dashboards, and Telegram Mini Apps."
         />
 
-        <div className="relative mt-14 pl-6 sm:pl-10">
-          {/* Animated Vertical Timeline Line */}
-          <motion.div
-            initial={{ scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            style={{ originY: 0 }}
-            className="absolute bottom-0 left-2.5 top-2 w-px bg-gradient-to-b from-sky-400 via-violet-500 to-emerald-400/30 sm:left-4"
-          />
-
-          {EXPERIENCE.map((item) => (
-            <motion.article
-              key={item.company}
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.55 }}
-              className="relative"
-            >
-              {/* Timeline Node */}
-              <div className="absolute -left-[22px] top-6 flex h-5 w-5 items-center justify-center rounded-full border border-sky-400 bg-[#040711] shadow-[0_0_20px_rgba(56,189,248,0.6)] sm:-left-[32px]">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+        {/* Primary Role: Pixel Web Solutions */}
+        <motion.article
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45 }}
+          className="workspace-card mt-10 overflow-hidden rounded-2xl"
+        >
+          {/* Role Top Banner */}
+          <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] bg-white/[0.02] p-6 sm:p-8 lg:flex-row lg:items-center">
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 font-mono text-xs font-semibold text-cyan-300">
+                  <Briefcase className="h-3.5 w-3.5" />
+                  {primaryRole.company}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 font-mono text-xs text-emerald-300">
+                  <Calendar className="h-3.5 w-3.5" />
+                  {primaryRole.period}
+                </span>
               </div>
 
-              <div className="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10">
-                <div className="flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-6 lg:flex-row lg:items-center">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 font-mono text-xs font-medium text-sky-300">
-                        <Briefcase className="h-3.5 w-3.5" />
-                        {item.company}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-300">
-                        <Calendar className="h-3.5 w-3.5" />
-                        {item.duration}
-                      </span>
-                    </div>
+              <h3 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
+                {primaryRole.role}
+              </h3>
+              <p className="mt-1 font-mono text-xs uppercase tracking-wider text-indigo-300">
+                {primaryRole.domain}
+              </p>
+            </div>
 
-                    <h3 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
-                      {item.role}
-                    </h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-                      {item.summary}
+            <div className="max-w-md rounded-xl border border-white/[0.08] bg-[#06070b] p-4">
+              <p className="text-sm leading-relaxed text-slate-300">
+                {primaryRole.summary}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12">
+            {/* Responsibilities List */}
+            <div className="space-y-3 lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                Core Contributions &amp; Systems Built
+              </p>
+              <div className="space-y-2.5">
+                {primaryRole.contributions.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-[#06070b]/80 p-3.5"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                    <p className="text-sm leading-relaxed text-slate-300">
+                      {item}
                     </p>
                   </div>
+                ))}
+              </div>
 
-                  <div className="shrink-0 rounded-2xl border border-violet-500/25 bg-violet-500/10 px-4 py-3">
-                    <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-violet-300">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      Core Domain
-                    </p>
-                    <p className="mt-1 font-display text-sm font-semibold text-white">
-                      {item.domain}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                  {item.responsibilities.map((resp, idx) => (
-                    <motion.div
-                      key={resp}
-                      initial={{ opacity: 0, y: 12 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-40px" }}
-                      transition={{ duration: 0.35, delay: idx * 0.04 }}
-                      className="flex items-start gap-3 rounded-xl border border-slate-800/80 bg-slate-950/60 p-4 transition-colors hover:border-blue-500/35"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                      <p className="text-sm leading-snug text-slate-300">{resp}</p>
-                    </motion.div>
-                  ))}
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-6">
-                  <span className="mr-2 font-mono text-xs uppercase tracking-wider text-slate-500">
-                    Stack:
+              <div className="flex flex-wrap gap-1.5 pt-2">
+                {primaryRole.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                  >
+                    {tech}
                   </span>
-                  {item.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-lg border border-slate-700/70 bg-slate-900/70 px-3 py-1 font-mono text-xs text-slate-300"
-                    >
-                      {tech}
+                ))}
+              </div>
+            </div>
+
+            {/* Firefox.VIP / Firefox.vap Spotlight Card */}
+            <div className="lg:col-span-5">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-cyan-400/25 bg-gradient-to-b from-cyan-500/[0.07] to-[#06070b] p-5 sm:p-6">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-cyan-300">
+                      <Coins className="h-3.5 w-3.5" />
+                      Platform Spotlight
                     </span>
-                  ))}
+                    <span className="font-mono text-[11px] text-slate-400">
+                      {FIREFOX_VIP_HIGHLIGHT.aliasNote}
+                    </span>
+                  </div>
+
+                  <h4 className="mt-4 font-display text-2xl font-bold text-white">
+                    {FIREFOX_VIP_HIGHLIGHT.title}
+                  </h4>
+                  <p className="mt-1 font-mono text-xs text-cyan-300/90">
+                    {FIREFOX_VIP_HIGHLIGHT.subtitle}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                    {FIREFOX_VIP_HIGHLIGHT.description}
+                  </p>
+
+                  <div className="mt-5 space-y-2">
+                    {FIREFOX_VIP_HIGHLIGHT.capabilities.map((cap) => (
+                      <div
+                        key={cap}
+                        className="flex items-start gap-2.5 rounded-lg border border-white/[0.06] bg-[#06070b]/90 px-3 py-2.5 text-xs text-slate-200"
+                      >
+                        <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400" />
+                        <span>{cap}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 flex items-center gap-2 border-t border-white/[0.07] pt-4 font-mono text-[11px] text-slate-400">
+                  <Layers className="h-3.5 w-3.5 text-indigo-400" />
+                  <span>
+                    Crypto Exchange · Personal &amp; Business Accounts
+                  </span>
                 </div>
               </div>
-            </motion.article>
+            </div>
+          </div>
+        </motion.article>
+
+        {/* Earlier Internships Timeline Strip */}
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {earlierRoles.map((exp, idx) => (
+            <motion.div
+              key={`${exp.company}-${exp.period}`}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.35, delay: idx * 0.06 }}
+              className="workspace-card workspace-card-interactive flex flex-col justify-between rounded-2xl p-5"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold text-cyan-300">
+                    {exp.company}
+                  </span>
+                  <span className="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-400">
+                    {exp.period}
+                  </span>
+                </div>
+                <h4 className="mt-2 font-display text-base font-semibold text-white">
+                  {exp.role}
+                </h4>
+                <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                  {exp.summary}
+                </p>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-3">
+                {exp.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded border border-white/[0.08] bg-[#06070b] px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

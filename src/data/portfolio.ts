@@ -1,252 +1,129 @@
 export type SkillCategory =
-  | "Frontend"
-  | "Backend"
-  | "Database"
-  | "Tools & Technologies";
+  | "Frontend Engineering"
+  | "Backend & Frameworks"
+  | "Databases"
+  | "Protocols & Tooling";
 
 export interface SkillItem {
   name: string;
   logoKey: string;
   category: SkillCategory;
-  note: string;
-  accent: "blue" | "violet" | "emerald";
+  role: string;
 }
 
-export interface ProjectItem {
+export interface FeaturedProjectItem {
+  id: "image-healer" | "chatbot-ai" | "pentest-tools" | "telemedicine";
+  title: string;
+  repoName: string;
+  tagline: string;
+  category: string;
+  description: string;
+  problemSolved: string;
+  contribution: string;
+  features: string[];
+  technologies: string[];
+  githubUrl: string;
+  demoNote: string;
+}
+
+export interface OtherProjectItem {
   id: string;
   title: string;
-  subtitle: string;
+  category: string;
   description: string;
-  longDescription: string;
-  technologies: string[];
   highlights: string[];
-  categoryLabel: string;
+  technologies: string[];
   githubUrl?: string;
-  availabilityNote: string;
-  accent: "blue" | "violet" | "emerald" | "cyan";
 }
 
-export interface PhilosophyStep {
-  step: string;
-  title: string;
+export interface ExperienceItem {
+  company: string;
+  role: string;
+  period: string;
+  domain: string;
+  isPrimary?: boolean;
   summary: string;
-  details: string;
-  deliverable: string;
+  contributions: string[];
+  technologies: string[];
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  location: string;
+  period: string;
+  score: string;
+  note?: string;
 }
 
 export interface CertificationItem {
   title: string;
   issuer: string;
-  domain: string;
-  accent: "blue" | "violet" | "emerald";
+  year?: string;
+  category: "AI & Engineering" | "Core Technical" | "Internships & Workshops";
 }
 
 export const DEVELOPER = {
   name: "Venkatesh M",
   initials: "VM",
-  role: "Full Stack Web Developer",
-  experience: "1.5+ Years",
+  role: "Full-Stack Web Developer",
   company: "Pixel Web Solutions",
+  employmentPeriod: "June 16, 2025 – November 30, 2026",
   email: "venkateshmurugesan9503@gmail.com",
+  phone: "+91 9360112564",
   github: "https://github.com/Venky-github-95",
   linkedin: "https://www.linkedin.com/in/venkateshmdev/",
   resumePath: "/Venkatesh_M_Web_Developer_Resume.pdf",
-  profileImage: "/images/profile.jpeg",
-  heroHeading: "Building Digital Experiences That Make an Impact.",
-  heroDescription:
-    "Transforming ideas into scalable web applications with modern technologies, clean architecture, and exceptional user experiences.",
-  intro:
-    "I'm a Full Stack Web Developer passionate about building scalable, high-performance web applications. With professional experience in FinTech and Cryptocurrency platforms, I specialize in developing real-time trading interfaces, backend systems, REST APIs, and interactive user experiences.",
+  profileImage: "/images/venky-profile.png",
+  heroIntro:
+    "Full-Stack Web Developer experienced in FinTech and Cryptocurrency platforms, real-time trading dashboards, automated trading systems, REST APIs, and responsive full-stack web applications.",
+  aboutParagraphs: [
+    "I am a Full-Stack Web Developer with professional experience building production FinTech and Cryptocurrency platforms at Pixel Web Solutions alongside full-stack MERN and PHP/Laravel applications.",
+    "My work spans responsive frontend interfaces, backend API architecture, WebSocket-driven live market streams, automated trading dashboards, and Telegram Mini Apps—combining clean engineering with reliable real-time user experiences.",
+  ],
 };
 
-export const ABOUT_STATS = [
-  {
-    value: "1.5+",
-    label: "Years Experience",
-    sublabel: "Production engineering at Pixel Web Solutions",
-    accent: "blue" as const,
-  },
-  {
-    value: "Full Stack",
-    label: "Development",
-    sublabel: "React, Next.js, Laravel, Node.js & Databases",
-    accent: "violet" as const,
-  },
-  {
-    value: "Multiple",
-    label: "Real-World Projects",
-    sublabel: "FinTech trading, security MFA, utilities & mobile",
-    accent: "emerald" as const,
-  },
-];
-
 export const SKILLS: SkillItem[] = [
-  // Frontend
-  {
-    name: "HTML5",
-    logoKey: "html5",
-    category: "Frontend",
-    note: "Semantic & accessible markup",
-    accent: "blue",
-  },
-  {
-    name: "CSS3",
-    logoKey: "css3",
-    category: "Frontend",
-    note: "Modern layouts & micro-animations",
-    accent: "blue",
-  },
-  {
-    name: "JavaScript",
-    logoKey: "javascript",
-    category: "Frontend",
-    note: "ES6+ async & real-time state",
-    accent: "blue",
-  },
-  {
-    name: "React.js",
-    logoKey: "react",
-    category: "Frontend",
-    note: "Component architecture & hooks",
-    accent: "blue",
-  },
-  {
-    name: "Next.js",
-    logoKey: "nextjs",
-    category: "Frontend",
-    note: "App Router, SSR & static export",
-    accent: "violet",
-  },
-  {
-    name: "Bootstrap",
-    logoKey: "bootstrap",
-    category: "Frontend",
-    note: "Rapid responsive grid UIs",
-    accent: "violet",
-  },
-  {
-    name: "Tailwind CSS",
-    logoKey: "tailwindcss",
-    category: "Frontend",
-    note: "Design systems & utility styling",
-    accent: "blue",
-  },
-  // Backend
-  {
-    name: "PHP",
-    logoKey: "php",
-    category: "Backend",
-    note: "Server-side web engineering",
-    accent: "violet",
-  },
-  {
-    name: "Laravel",
-    logoKey: "laravel",
-    category: "Backend",
-    note: "MVC APIs, auth & FinTech backends",
-    accent: "violet",
-  },
-  {
-    name: "Node.js",
-    logoKey: "nodejs",
-    category: "Backend",
-    note: "Event-driven API & socket services",
-    accent: "emerald",
-  },
-  {
-    name: "Express.js",
-    logoKey: "express",
-    category: "Backend",
-    note: "REST middleware & routing",
-    accent: "emerald",
-  },
-  {
-    name: "Python",
-    logoKey: "python",
-    category: "Backend",
-    note: "Biometric & backend automation",
-    accent: "blue",
-  },
-  // Database
-  {
-    name: "MongoDB",
-    logoKey: "mongodb",
-    category: "Database",
-    note: "NoSQL schemas & aggregation",
-    accent: "emerald",
-  },
-  {
-    name: "MySQL",
-    logoKey: "mysql",
-    category: "Database",
-    note: "Relational modeling & transactions",
-    accent: "blue",
-  },
-  // Tools & Technologies
-  {
-    name: "Git",
-    logoKey: "git",
-    category: "Tools & Technologies",
-    note: "Branching & release workflows",
-    accent: "violet",
-  },
-  {
-    name: "GitHub",
-    logoKey: "github",
-    category: "Tools & Technologies",
-    note: "Code review & CI/CD Actions",
-    accent: "blue",
-  },
-  {
-    name: "REST APIs",
-    logoKey: "rest",
-    category: "Tools & Technologies",
-    note: "Contract design & validation",
-    accent: "blue",
-  },
-  {
-    name: "WebSockets",
-    logoKey: "websockets",
-    category: "Tools & Technologies",
-    note: "Low-latency market & order streams",
-    accent: "emerald",
-  },
-  {
-    name: "API Integration",
-    logoKey: "api",
-    category: "Tools & Technologies",
-    note: "Third-party & exchange feeds",
-    accent: "violet",
-  },
-  {
-    name: "MongoDB Compass",
-    logoKey: "compass",
-    category: "Tools & Technologies",
-    note: "Query profiling & schema inspection",
-    accent: "emerald",
-  },
+  // Frontend Engineering
+  { name: "JavaScript", logoKey: "javascript", category: "Frontend Engineering", role: "Async logic & ES6+ state" },
+  { name: "React.js", logoKey: "react", category: "Frontend Engineering", role: "Modular UI & hooks" },
+  { name: "Next.js", logoKey: "nextjs", category: "Frontend Engineering", role: "App Router & static export" },
+  { name: "HTML", logoKey: "html5", category: "Frontend Engineering", role: "Semantic web structure" },
+  { name: "CSS", logoKey: "css3", category: "Frontend Engineering", role: "Responsive grid & motion" },
+  { name: "Bootstrap", logoKey: "bootstrap", category: "Frontend Engineering", role: "Component grid layouts" },
+  // Backend & Frameworks
+  { name: "Node.js", logoKey: "nodejs", category: "Backend & Frameworks", role: "Event-driven runtime" },
+  { name: "Express.js", logoKey: "express", category: "Backend & Frameworks", role: "REST services & middleware" },
+  { name: "PHP", logoKey: "php", category: "Backend & Frameworks", role: "Server-side web logic" },
+  { name: "Laravel", logoKey: "laravel", category: "Backend & Frameworks", role: "FinTech APIs & MVC backends" },
+  { name: "Python", logoKey: "python", category: "Backend & Frameworks", role: "Backend scripting & vision" },
+  // Databases
+  { name: "MongoDB", logoKey: "mongodb", category: "Databases", role: "Document schemas & search" },
+  { name: "MySQL", logoKey: "mysql", category: "Databases", role: "Relational transactions" },
+  // Protocols & Tooling
+  { name: "REST APIs", logoKey: "rest", category: "Protocols & Tooling", role: "Structured endpoints & auth" },
+  { name: "WebSockets", logoKey: "websockets", category: "Protocols & Tooling", role: "Live order books & tickers" },
+  { name: "Git", logoKey: "git", category: "Protocols & Tooling", role: "Version control & branching" },
 ];
 
-export const EXPERIENCE = [
+export const WORK_EXPERIENCE: ExperienceItem[] = [
   {
     company: "Pixel Web Solutions",
-    role: "Web Developer / Full Stack Web Developer",
-    duration: "1.5+ Years",
-    domain: "FinTech & Cryptocurrency Platforms",
+    role: "Web Developer / Full-Stack Web Developer",
+    period: "June 16, 2025 – November 30, 2026",
+    domain: "FinTech & Cryptocurrency Software Development",
+    isPrimary: true,
     summary:
-      "Engineering high-frequency, real-time web applications across frontend trading terminals, backend service layers, and operational dashboards.",
-    responsibilities: [
-      "Developed and maintained modern web applications.",
-      "Worked on FinTech and Cryptocurrency platforms.",
-      "Developed Spot and Futures trading interfaces.",
-      "Built real-time trading dashboards and order book interfaces.",
-      "Integrated REST APIs and WebSocket-based live updates.",
-      "Worked on automated trading systems and Telegram Mini Apps.",
-      "Developed admin dashboards and portfolio management interfaces.",
-      "Implemented responsive and pixel-perfect UI designs.",
-      "Collaborated on frontend and backend development.",
+      "Built and maintained FinTech and cryptocurrency exchange applications, contributing across real-time trading interfaces, Firefox.VIP platform modules, automated trading systems, admin dashboards, and Telegram Mini Apps.",
+    contributions: [
+      "Contributed to Firefox.VIP (referenced as Firefox.vap), a full-featured cryptocurrency exchange platform supporting personal and business accounts.",
+      "Developed Spot and Futures trading interfaces with live cryptocurrency price updates and real-time order books.",
+      "Built unified dashboard workflows covering balances, deposits, withdrawals, internal transfers, and transaction history.",
+      "Worked on automated trading systems, Copy Trading workflows, and portfolio management interfaces.",
+      "Integrated WebSocket streams for low-latency market feeds alongside REST API integrations and exchange backend endpoints.",
+      "Developed Telegram Mini Apps and operational admin dashboards for monitoring users, trades, and KYC/AML/KYT workflows.",
     ],
-    stack: [
+    technologies: [
       "React.js",
       "Next.js",
       "JavaScript",
@@ -257,141 +134,247 @@ export const EXPERIENCE = [
       "MySQL",
     ],
   },
+  {
+    company: "Greenwill Techs",
+    role: "Web Development Intern",
+    period: "2025",
+    domain: "SEO Automation & API Integration",
+    summary:
+      "Assisted with technical SEO automation workflows, third-party API integration, and Facebook lead management pipelines.",
+    contributions: [
+      "Built automated lead-capture integrations and backend API connectors.",
+      "Supported SEO optimization workflows and structured web reporting.",
+    ],
+    technologies: ["JavaScript", "REST APIs", "PHP", "MySQL"],
+  },
+  {
+    company: "Maxelerator Foundation",
+    role: "Backend Development Intern",
+    period: "2023",
+    domain: "PHP & CodeIgniter Backend",
+    summary:
+      "Gained hands-on backend engineering experience building server-rendered modules and database integrations with CodeIgniter.",
+    contributions: [
+      "Implemented MVC controllers, form validation, and MySQL queries in CodeIgniter (PHP).",
+    ],
+    technologies: ["PHP", "CodeIgniter", "MySQL", "HTML", "CSS"],
+  },
+  {
+    company: "Astro Web Solution",
+    role: "Frontend Web Development Intern",
+    period: "2021",
+    domain: "Frontend Web Technologies",
+    summary:
+      "Completed foundational web development training focused on responsive layouts and interactive frontend components.",
+    contributions: [
+      "Built responsive multi-device web pages using semantic HTML, CSS, and JavaScript.",
+    ],
+    technologies: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+  },
 ];
 
-export const FEATURED_PROJECTS: ProjectItem[] = [
+export const FIREFOX_VIP_HIGHLIGHT = {
+  title: "Firefox.VIP",
+  aliasNote: "Referenced as Firefox.vap",
+  subtitle: "Full-Featured Cryptocurrency Exchange Platform — Pixel Web Solutions",
+  description:
+    "Worked across multiple core modules of the Firefox.VIP cryptocurrency exchange platform—delivering unified account dashboards, real-time trading views, asset transfer flows, and administrative controls for personal and business users.",
+  capabilities: [
+    "Unified balance overview, deposits, withdrawals & internal transfers",
+    "Spot trading workflows for personal & business exchange accounts",
+    "KYC, AML & KYT onboarding and compliance verification flows",
+    "Dedicated trade wallets, API key access & referral program modules",
+  ],
+};
+
+export const FINTECH_SPECIALIZATIONS = [
   {
-    id: "crypto-trading-platform",
-    title: "Cryptocurrency Trading Platform",
-    subtitle: "Real-Time Spot & Futures Exchange Interface",
-    categoryLabel: "FinTech & Trading",
-    description:
-      "A cryptocurrency trading ecosystem with real-time market data, Spot and Futures trading interfaces, order books, trading dashboards, and portfolio management.",
-    longDescription:
-      "Engineered a multi-module cryptocurrency exchange ecosystem supporting live order-book depth updates, Spot and Futures order execution panels, candlestick market visualization, trading pair switching, and portfolio balance analytics backed by Laravel APIs and WebSocket streams.",
-    technologies: [
-      "Next.js",
-      "React.js",
-      "JavaScript",
-      "PHP",
-      "Laravel",
-      "WebSockets",
-    ],
-    highlights: [
-      "Live WebSocket market ticker, bid/ask order book depth, and recent trade feeds",
-      "Dual Spot & Futures trading modes with limit/market order execution UI",
-      "Portfolio holdings overview, PnL tracking, and responsive layout across viewports",
-      "REST & WebSocket integration with Laravel backend services",
-    ],
-    availabilityNote: "Production / Client Architecture Showcase",
-    accent: "blue",
+    key: "exchange",
+    label: "Cryptocurrency Exchange Platforms",
+    detail: "End-to-end exchange account panels, wallet balances, deposit/withdrawal & internal transfer flows.",
   },
   {
-    id: "guardianx-mfa",
-    title: "GuardianX – Unified MFA System",
-    subtitle: "Multi-Modal Authentication & Biometric Security",
-    categoryLabel: "Security & Identity",
-    description:
-      "A unified multi-factor authentication system supporting different authentication methods.",
-    longDescription:
-      "Designed a unified zero-trust authentication platform combining QR code challenge verification, time-based OTP workflows, and Python-assisted facial recognition verification inside a centralized security posture dashboard.",
-    technologies: ["React.js", "Node.js", "MongoDB", "Python"],
-    highlights: [
-      "Multi-factor verification flow: QR challenge, TOTP code entry, and Face Auth",
-      "Node.js API orchestration paired with Python facial verification service",
-      "MongoDB security audit trail and per-method risk status monitoring",
-      "Interactive MFA verification state machine with session telemetry",
-    ],
-    availabilityNote: "Interactive Security Architecture Preview",
-    accent: "violet",
+    key: "spot-futures",
+    label: "Spot & Futures Trading Interfaces",
+    detail: "Order entry tickets, market/limit execution UIs, pair switchers, and trading pair telemetry.",
   },
+  {
+    key: "orderbook",
+    label: "Real-Time Order Books & Live Prices",
+    detail: "WebSocket-driven bid/ask depth ladders and live cryptocurrency ticker synchronization.",
+  },
+  {
+    key: "automation",
+    label: "Automated Trading & Copy Trading",
+    detail: "Interfaces for strategy automation, copy-trading allocation, and execution monitoring.",
+  },
+  {
+    key: "portfolio",
+    label: "Portfolio Management & Transaction History",
+    detail: "Real-time asset breakdowns, ledger filtering, and detailed transaction audit trails.",
+  },
+  {
+    key: "admin-tma",
+    label: "Admin Dashboards & Telegram Mini Apps",
+    detail: "Operational control dashboards alongside lightweight Telegram Mini App trading experiences.",
+  },
+];
+
+export const FEATURED_PROJECTS: FeaturedProjectItem[] = [
   {
     id: "image-healer",
     title: "Image Healer",
-    subtitle: "Browser-Based Image Processing & PDF Utility Suite",
-    categoryLabel: "Web Utility Tool",
-    description: "A web-based image utility application.",
-    longDescription:
-      "Built a full-featured web image utility suite enabling users to upload, crop, resize with custom dimensions, compress for web optimization, apply real-time visual filters, and bundle images into downloadable PDF documents with PHP & MySQL user persistence.",
-    technologies: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
-    highlights: [
-      "Interactive image cropper and aspect-ratio dimension resizer",
-      "Configurable lossy/lossless image compression workflow",
-      "Real-time visual filter controls (brightness, contrast, saturation, blur)",
-      "Single and multi-image to PDF conversion pipeline with MySQL auth",
+    repoName: "Image-Healer-Img-Editing-Tools-",
+    tagline: "Multi-Module Web Image Processing & PDF Utility Suite",
+    category: "Full-Stack Utility · PHP & MySQL",
+    description:
+      "A web-based image processing software suite combining five core editing and conversion utilities—cropping, resizing, compression, visual filtering, and image-to-PDF conversion—inside an authenticated browser workflow.",
+    problemSolved:
+      "Eliminates switching between fragmented desktop apps or multiple single-purpose websites for everyday image resizing, compression, filters, and PDF bundling.",
+    contribution:
+      "Designed and implemented the five modular processing tools (Img_cropper, HW_changer, Img_editor, Img_to_pdf) alongside PHP/MySQL authentication (`login_form` & `img_healer_db.sql`).",
+    features: [
+      "Image Cropper (`Img_cropper`) with aspect-ratio framing and subject focus",
+      "Height/Width Changer & Compressor (`HW_changer`) supporting lossy/lossless optimization",
+      "Image Filters (`Img_editor`) for brightness, contrast, saturation, blur & sharpening",
+      "Image-to-PDF Converter (`Img_to_pdf`) merging single or multiple images into PDFs",
     ],
+    technologies: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
     githubUrl: "https://github.com/Venky-github-95/Image-Healer-Img-Editing-Tools-",
-    availabilityNote: "Open Source on GitHub",
-    accent: "emerald",
+    demoNote: "Local PHP / XAMPP Server App",
   },
   {
-    id: "fitness-hive",
-    title: "Fitness Hive",
-    subtitle: "Cross-Platform Mobile Workout & Activity Companion",
-    categoryLabel: "Mobile Application",
-    description: "A fitness-focused mobile application.",
-    longDescription:
-      "Created a mobile-first fitness tracking experience with Redux-managed workout routines, daily calorie and step goal rings, activity logs, and personalized user profile tracking synced with a Node.js and MongoDB backend.",
-    technologies: ["React Native", "Redux", "Node.js", "MongoDB"],
-    highlights: [
-      "Daily activity dashboard with step count, calorie burn, and heart-rate zones",
-      "Structured workout split tracker with set/rep completion states",
-      "Centralized Redux state management synced to Node.js & MongoDB REST endpoints",
-      "Personal profile metrics, streak tracking, and weekly progress summaries",
+    id: "chatbot-ai",
+    title: "ChatBot Using React",
+    repoName: "ChatBot-Using-React",
+    tagline: "AI Conversational Assistant with React & Express Gemini Proxy",
+    category: "Full-Stack AI · React & Express",
+    description:
+      "An interactive AI chatbot application pairing a React conversational UI with an Express.js backend service powered by Google's Generative AI SDK (`gemini-1.5-flash`).",
+    problemSolved:
+      "Provides a clean browser chat experience while keeping third-party AI API keys isolated on a dedicated Node/Express server instead of exposing credentials on the client.",
+    contribution:
+      "Built the React `Chatbot` chat interface with loading states and history tracking, and engineered the Express `POST /chat` endpoint integrating `@google/generative-ai`.",
+    features: [
+      "Real-time message thread with user/bot role formatting and typing indicator",
+      "Express.js `/chat` REST endpoint using `@google/generative-ai` (`gemini-1.5-flash`)",
+      "Secure environment-variable configuration (`GOOGLE_API_KEY`) via `dotenv` & CORS",
+      "Axios client-server request handling with resilient error fallback messages",
     ],
-    availabilityNote: "Mobile UI & Architecture Showcase",
-    accent: "cyan",
+    technologies: ["React.js", "Express.js", "Node.js", "JavaScript", "REST APIs"],
+    githubUrl: "https://github.com/Venky-github-95/ChatBot-Using-React",
+    demoNote: "Requires Gemini API Key",
+  },
+  {
+    id: "pentest-tools",
+    title: "Penetration Testing Tools Comparison",
+    repoName: "Penetration-Testing-Tools-Using-MERN-STACK",
+    tagline: "Security Scanner Evaluation & Vulnerability Dashboard",
+    category: "Cybersecurity · TypeScript & MERN",
+    description:
+      "A full-stack MERN + TypeScript web application built to execute, evaluate, and compare leading vulnerability scanners—OWASP ZAP, VirusTotal, and URLScan.io—from one unified dashboard.",
+    problemSolved:
+      "Helps developers and security testers compare accuracy, scan speed, and severity detection across multiple security engines without manually inspecting separate scanner consoles.",
+    contribution:
+      "Architected the TypeScript/React/Vite frontend (`Owasp.tsx`, `Virustotal.tsx`, `Urlscan.tsx`, `ToolComparison.tsx`, `SecurityReports.tsx`) and Express/MongoDB backend with JWT auth.",
+    features: [
+      "Dedicated scanner integrations for OWASP ZAP, VirusTotal, and URLScan.io APIs",
+      "Interactive `ToolComparison` dashboard with severity breakdowns (Low/Medium/High)",
+      "JWT + bcrypt authenticated scan history stored in MongoDB",
+      "Exportable vulnerability scan reports in PDF and CSV formats",
+    ],
+    technologies: ["TypeScript", "React.js", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+    githubUrl: "https://github.com/Venky-github-95/Penetration-Testing-Tools-Using-MERN-STACK",
+    demoNote: "Requires Scanner API Keys",
+  },
+  {
+    id: "telemedicine",
+    title: "Telemedicine Platform",
+    repoName: "TeleMedicine-Using-MERN",
+    tagline: "Digital Healthcare Portal for Patients, Doctors & Admins",
+    category: "Healthcare · MERN Stack",
+    description:
+      "A full-stack digital healthcare platform connecting patients, doctors, and administrators with appointment scheduling, digital prescriptions, medical records, and integrated doctor–patient messaging.",
+    problemSolved:
+      "Centralizes remote consultations, medical record tracking, and prescription delivery into role-specific dashboards for clinics and patients.",
+    contribution:
+      "Built multi-role React dashboards (`AdminDashboard`, `UserDashboard`, `DoctorPrescriptionForm`, `MedicalRecordsPage`, `DoctorMessagePage`) backed by Express/MongoDB REST routes.",
+    features: [
+      "Role-based flows for Patients, Doctors, and Admins across 7 Express API route modules",
+      "Appointment booking and management (`appointments.js`, `ViewAppointment.js`)",
+      "Digital medical records & doctor prescription creation (`medicalRecords.js`, `prescriptions.js`)",
+      "Built-in patient–doctor messaging module (`message.js`, `Messaging.js`)",
+    ],
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+    githubUrl: "https://github.com/Venky-github-95/TeleMedicine-Using-MERN",
+    demoNote: "Full-Stack MERN Portal",
   },
 ];
 
-export const PHILOSOPHY_STEPS: PhilosophyStep[] = [
+export const OTHER_PROJECTS: OtherProjectItem[] = [
   {
-    step: "01",
-    title: "Understand the Problem",
-    summary: "Clarify business constraints, user workflows, and edge cases before writing code.",
-    details:
-      "Every product begins with dissecting user pain points, regulatory or FinTech precision requirements, and latency expectations so engineering decisions serve real outcomes.",
-    deliverable: "Scope & Technical Requirements",
+    id: "guardianx-mfa",
+    title: "Unified MFA System (GuardianX)",
+    category: "Security & Authentication",
+    description:
+      "Multi-factor authentication web system designed for high-security applications and sensitive financial workflows, combining React, Node.js, MongoDB, and Python verification modules.",
+    highlights: [
+      "Multi-step authentication workflows for sensitive transaction platforms",
+      "Full-stack React & Node.js orchestration with Python verification support",
+    ],
+    technologies: ["React.js", "Node.js", "MongoDB", "Python"],
   },
   {
-    step: "02",
-    title: "Plan the Architecture",
-    summary: "Design clean data models, API contracts, and modular component boundaries.",
-    details:
-      "Define REST/WebSocket schemas, relational or NoSQL entities, state management patterns, and reusable UI primitives to keep the codebase maintainable as features grow.",
-    deliverable: "System & Schema Blueprint",
+    id: "car-seo-website",
+    title: "Car SEO Website",
+    category: "Search & Full-Stack MERN",
+    description:
+      "Search-optimized automotive listing platform implementing MongoDB Atlas `$search` aggregation, `compromise` NLP query processing, attribute filters, and Multer image uploads.",
+    highlights: [
+      "Text-indexed & Atlas `$search` filtering across brand, fuel type, seats, and price",
+      "Express + Mongoose backend paired with NLP query parsing (`compromise`)",
+    ],
+    technologies: ["React.js", "Express.js", "MongoDB", "Bootstrap"],
+    githubUrl: "https://github.com/Venky-github-95/Car-SEO-Website",
   },
   {
-    step: "03",
-    title: "Build the Experience",
-    summary: "Craft responsive, accessible, pixel-accurate interfaces with purposeful motion.",
-    details:
-      "Translate designs into modular React/Next.js components with responsive breakpoints, keyboard accessibility, and crisp micro-interactions that clarify state changes.",
-    deliverable: "Responsive Frontend System",
+    id: "yoga-website",
+    title: "Yoga Studio Web App",
+    category: "Frontend Architecture",
+    description:
+      "Responsive React studio showcase featuring class difficulty filters, instructor profiles, testimonials, and interactive schedule layouts.",
+    highlights: [
+      "Modular React page architecture (`Layout`, `Navigation`, filterable class grid)",
+      "Interactive class booking flow and schedule views",
+    ],
+    technologies: ["React.js", "JavaScript", "CSS", "HTML"],
+    githubUrl: "https://github.com/Venky-github-95/Yoga-Website-Using-Template",
+  },
+];
+
+export const EDUCATION: EducationItem[] = [
+  {
+    degree: "M.Sc Computer Science",
+    institution: "Thiagarajar College",
+    location: "Madurai",
+    period: "2023 – 2025",
+    score: "83% Aggregate",
+    note: "Executive Committee Member – PG Computer Science (2023–2024)",
   },
   {
-    step: "04",
-    title: "Integrate the Backend",
-    summary: "Connect secure APIs, real-time sockets, authentication, and database persistence.",
-    details:
-      "Wire Laravel, Node.js, or Python endpoints, handle loading/error states gracefully, validate payloads on both sides, and stream live updates cleanly via WebSockets.",
-    deliverable: "End-to-End Full Stack Flow",
+    degree: "B.Sc Information Technology",
+    institution: "The Madura College",
+    location: "Madurai",
+    period: "2020 – 2023",
+    score: "85.3% Aggregate",
+    note: "Recognized as Rank Holder in Undergraduate Studies",
   },
   {
-    step: "05",
-    title: "Test and Optimize",
-    summary: "Audit bundle performance, layout responsiveness, and edge-case reliability.",
-    details:
-      "Verify cross-device rendering (desktop, tablet, mobile), eliminate unnecessary re-renders in high-frequency views, validate inputs, and run clean production builds.",
-    deliverable: "Verified Production Build",
-  },
-  {
-    step: "06",
-    title: "Deliver and Improve",
-    summary: "Ship cleanly, monitor real usage, and iterate based on feedback.",
-    details:
-      "Automate deployments via GitHub Actions, document setup clearly, and continuously refine usability, speed, and maintainability after launch.",
-    deliverable: "Deployed & Iterated Product",
+    degree: "Higher Secondary School",
+    institution: "VHN Higher Secondary School",
+    location: "Madurai",
+    period: "2018 – 2019",
+    score: "70.3% Aggregate",
   },
 ];
 
@@ -399,58 +382,57 @@ export const CERTIFICATIONS: CertificationItem[] = [
   {
     title: "Claude Academy: AI Fluency – Framework and Foundations",
     issuer: "Claude Academy (Anthropic)",
-    domain: "AI Engineering & Foundations",
-    accent: "violet",
+    category: "AI & Engineering",
   },
   {
     title: "Claude Academy: Introduction to Claude Cowork",
     issuer: "Claude Academy (Anthropic)",
-    domain: "AI-Assisted Workflows",
-    accent: "blue",
+    category: "AI & Engineering",
   },
   {
     title: "Claude Academy: Claude 101",
     issuer: "Claude Academy (Anthropic)",
-    domain: "Applied AI Productivity",
-    accent: "cyan" as "blue",
+    category: "AI & Engineering",
   },
   {
     title: "CSS – IIT Spoken Tutorial",
     issuer: "IIT Bombay Spoken Tutorial",
-    domain: "Frontend Styling & Layout",
-    accent: "blue",
+    category: "Core Technical",
   },
   {
     title: "Git – IIT Spoken Tutorial",
     issuer: "IIT Bombay Spoken Tutorial",
-    domain: "Version Control Systems",
-    accent: "emerald",
+    category: "Core Technical",
+  },
+  {
+    title: "MongoDB Certification",
+    issuer: "Thiagarajar College, Madurai",
+    year: "2024",
+    category: "Core Technical",
+  },
+  {
+    title: "Web Development Internship — Greenwill Techs",
+    issuer: "Greenwill Techs, Madurai",
+    year: "2025",
+    category: "Internships & Workshops",
+  },
+  {
+    title: "Web Development Internship — Maxelerator Foundation",
+    issuer: "Maxelerator Foundation, Madurai",
+    year: "2023",
+    category: "Internships & Workshops",
+  },
+  {
+    title: "Metaverse Workshop Training",
+    issuer: "Thiagarajar College, Madurai",
+    year: "2024",
+    category: "Internships & Workshops",
   },
 ];
 
-export const PUBLIC_GITHUB_REPOS = [
-  {
-    name: "Image-Healer-Img-Editing-Tools-",
-    label: "Image Healer Utility",
-    stack: "JavaScript / PHP / MySQL",
-    url: "https://github.com/Venky-github-95/Image-Healer-Img-Editing-Tools-",
-  },
-  {
-    name: "Penetration-Testing-Tools-Using-MERN-STACK",
-    label: "Security Scanner Comparison",
-    stack: "TypeScript / MERN / WebSockets",
-    url: "https://github.com/Venky-github-95/Penetration-Testing-Tools-Using-MERN-STACK",
-  },
-  {
-    name: "TeleMedicine-Using-MERN",
-    label: "TeleMedicine Platform",
-    stack: "JavaScript / MERN Stack",
-    url: "https://github.com/Venky-github-95/TeleMedicine-Using-MERN",
-  },
-  {
-    name: "ChatBot-Using-React",
-    label: "Interactive React ChatBot",
-    stack: "React.js / JavaScript",
-    url: "https://github.com/Venky-github-95/ChatBot-Using-React",
-  },
+export const ACHIEVEMENTS = [
+  "Rank Holder in Undergraduate Studies (B.Sc IT, 2020–2023)",
+  "2nd Place — C Debugging Competition at The American College, Madurai (2024)",
+  "YUKTHI Innovation Challenge Participant — Thiagarajar College, Madurai (2024)",
+  "Executive Committee Member — Department of PG Computer Science (2023–2024)",
 ];

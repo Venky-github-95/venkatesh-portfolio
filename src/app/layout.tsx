@@ -26,7 +26,7 @@ const jetbrainsMono = localFont({
 const siteUrl = "https://venky-github-95.github.io/venkatesh-portfolio";
 
 export const viewport: Viewport = {
-  themeColor: "#040711",
+  themeColor: "#06070b",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -34,20 +34,21 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Venkatesh M | Full Stack Web Developer — FinTech & Real-Time Systems",
+  title: "Venkatesh M | Full-Stack Web Developer — FinTech & Real-Time Systems",
   description:
-    "Portfolio of Venkatesh M, Full Stack Web Developer with 1.5+ years of professional experience at Pixel Web Solutions building FinTech platforms, cryptocurrency trading interfaces, real-time dashboards, and scalable web applications.",
+    "Portfolio of Venkatesh M, Full-Stack Web Developer experienced in FinTech and Cryptocurrency exchange platforms (Firefox.VIP), automated trading systems, real-time WebSocket dashboards, React, Next.js, Laravel, Node.js, and MERN applications.",
   keywords: [
     "Venkatesh M",
-    "Full Stack Web Developer",
-    "Next.js Developer",
-    "React Developer",
+    "Full-Stack Web Developer",
     "FinTech Developer",
-    "Cryptocurrency Trading Platform",
-    "WebSockets",
+    "Cryptocurrency Exchange",
+    "Firefox.VIP",
+    "Pixel Web Solutions",
+    "Next.js",
+    "React.js",
     "Laravel",
     "Node.js",
-    "Pixel Web Solutions",
+    "WebSockets",
   ],
   authors: [{ name: "Venkatesh M", url: "https://github.com/Venky-github-95" }],
   creator: "Venkatesh M",
@@ -55,25 +56,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Venkatesh M | Full Stack Web Developer",
+    title: "Venkatesh M | Full-Stack Web Developer",
     description:
-      "Building scalable, high-performance FinTech & Cryptocurrency web applications, real-time trading interfaces, and interactive user experiences.",
-    siteName: "Venkatesh M Portfolio",
+      "Full-Stack Web Developer specializing in FinTech & Cryptocurrency platforms, real-time trading dashboards, REST APIs, and scalable web applications.",
+    siteName: "Venkatesh M — Developer Portfolio",
     images: [
       {
-        url: `${siteUrl}/images/profile.jpeg`,
-        width: 800,
-        height: 800,
-        alt: "Venkatesh M — Full Stack Web Developer",
+        url: `${siteUrl}/images/venky-profile.png`,
+        width: 900,
+        height: 900,
+        alt: "Venkatesh M — Full-Stack Web Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Venkatesh M | Full Stack Web Developer",
+    title: "Venkatesh M | Full-Stack Web Developer",
     description:
-      "Full Stack Web Developer specializing in FinTech, Cryptocurrency platforms, real-time WebSocket systems, and modern UI engineering.",
-    images: [`${siteUrl}/images/profile.jpeg`],
+      "FinTech & Cryptocurrency platforms, automated trading dashboards, real-time WebSocket UIs, and full-stack web applications.",
+    images: [`${siteUrl}/images/venky-profile.png`],
   },
   robots: {
     index: true,
@@ -91,12 +92,12 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#040711] text-slate-100 antialiased">
+      <body className="min-h-screen bg-[#06070b] text-slate-100 antialiased">
         <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none"
+          href="#home"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950 focus:outline-none"
         >
-          Skip to main content
+          Skip to content
         </a>
         {children}
       </body>

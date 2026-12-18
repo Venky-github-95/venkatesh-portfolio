@@ -1,21 +1,26 @@
 "use client";
 
 import React from "react";
-import { CryptoTradingMockup } from "@/components/projects/CryptoTradingMockup";
-import { GuardianXMockup } from "@/components/projects/GuardianXMockup";
+import type { FeaturedProjectItem } from "@/data/portfolio";
 import { ImageHealerMockup } from "@/components/projects/ImageHealerMockup";
-import { FitnessHiveMockup } from "@/components/projects/FitnessHiveMockup";
+import { ChatBotMockup } from "@/components/projects/ChatBotMockup";
+import { PenTestMockup } from "@/components/projects/PenTestMockup";
+import { TeleMedicineMockup } from "@/components/projects/TeleMedicineMockup";
 
-export function ProjectMockupRenderer({ projectId }: { projectId: string }) {
+export function ProjectMockupRenderer({
+  projectId,
+}: {
+  projectId: FeaturedProjectItem["id"];
+}) {
   switch (projectId) {
-    case "crypto-trading-platform":
-      return <CryptoTradingMockup />;
-    case "guardianx-mfa":
-      return <GuardianXMockup />;
     case "image-healer":
       return <ImageHealerMockup />;
-    case "fitness-hive":
-      return <FitnessHiveMockup />;
+    case "chatbot-ai":
+      return <ChatBotMockup />;
+    case "pentest-tools":
+      return <PenTestMockup />;
+    case "telemedicine":
+      return <TeleMedicineMockup />;
     default:
       return null;
   }

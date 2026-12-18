@@ -53,13 +53,13 @@ export function ResumeButton({
         download="Venkatesh_M_Web_Developer_Resume.pdf"
         onClick={handleDownload}
         className={cn(
-          "group inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+          "group inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
           variant === "primary" &&
-            "bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3.5 text-sm text-white shadow-lg shadow-blue-600/25 hover:shadow-blue-500/40 hover:-translate-y-0.5",
+            "bg-gradient-to-r from-cyan-400 to-indigo-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/15 hover:-translate-y-0.5",
           variant === "outline" &&
-            "border border-slate-700/80 bg-slate-900/70 px-6 py-3.5 text-sm text-slate-100 backdrop-blur-md hover:border-blue-500/60 hover:bg-slate-800/80 hover:-translate-y-0.5",
+            "border border-white/12 bg-white/[0.03] px-6 py-3.5 text-sm text-slate-100 backdrop-blur-md hover:border-cyan-400/50 hover:bg-white/[0.06] hover:-translate-y-0.5",
           variant === "compact" &&
-            "border border-slate-700/70 bg-slate-900/80 px-3.5 py-2 text-xs text-slate-200 hover:border-blue-400/60 hover:text-white",
+            "border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-slate-200 hover:border-cyan-400/50 hover:text-white",
           className
         )}
       >
