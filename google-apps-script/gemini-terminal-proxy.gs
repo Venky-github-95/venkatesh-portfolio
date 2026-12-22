@@ -75,7 +75,12 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: "GEMINI_API_KEY is not configured in Script Properties." });
     }
 
-    var models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash"];
+    var models = [
+      "gemini-2.5-flash-lite",
+      "gemma-3-27b-it",
+      "gemini-2.5-flash",
+      "gemini-2.5-pro"
+    ];
     var discovered = false;
     var lastError = "Gemini request failed.";
 
@@ -133,10 +138,10 @@ function doPost(e) {
         break;
       }
 
-      // Lazily discover active Gemini flash models if hardcoded models fail
+      // Lazily discover active Gemma/Gemini text models if hardcoded models fail
       if (i === models.length - 1 && !discovered) {
         discovered = true;
-        var extraModels = discoverFlashModels(apiKey);
+        var extraModels = discoverBackupModels(apiKey);
         for (var j = 0; j < extraModels.length; j++) {
           if (models.indexOf(extraModels[j]) === -1) {
             models.push(extraModels[j]);
@@ -154,7 +159,7 @@ function doPost(e) {
   }
 }
 
-function discoverFlashModels(apiKey) {
+function discoverBackupModels(apiKey) {
   try {
     var listUrl =
       "https://generativelanguage.googleapis.com/v1beta/models?key=" +
@@ -168,17 +173,19 @@ function discoverFlashModels(apiKey) {
       var m = items[i];
       var methods = m.supportedGenerationMethods || [];
       var lower = (m.name || "").toLowerCase();
+      var isTextGeminiOrGemma =
+        lower.indexOf("gemma-3-") !== -1 || lower.indexOf("gemini") !== -1;
       if (
-        lower.indexOf("gemini") !== -1 &&
-        lower.indexOf("flash") !== -1 &&
+        isTextGeminiOrGemma &&
         lower.indexOf("tts") === -1 &&
         lower.indexOf("image") === -1 &&
         lower.indexOf("audio") === -1 &&
         lower.indexOf("robotics") === -1 &&
+        lower.indexOf("embedding") === -1 &&
         methods.indexOf("generateContent") !== -1
       ) {
         found.push(m.name.replace(/^models\//, ""));
-        if (found.length >= 1) break;
+        if (found.length >= 2) break;
       }
     }
     return found;

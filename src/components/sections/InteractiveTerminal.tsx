@@ -158,7 +158,7 @@ export function InteractiveTerminal() {
 
     setIsAskingAi(true);
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 18000);
 
     try {
       // Use text/plain to avoid Google Apps Script CORS OPTIONS preflight failures
