@@ -76,13 +76,14 @@ function doPost(e) {
     }
 
     var models = [
-      "gemini-2.5-flash-lite",
-      "gemma-3-27b-it",
+      "gemini-3.8-flash",
       "gemini-2.5-flash",
-      "gemini-2.5-pro"
+      "gemini-2.5-flash-lite",
+      "gemma-3-27b-it"
     ];
     var discovered = false;
     var lastError = "Gemini request failed.";
+    var tried = [];
 
     for (var i = 0; i < models.length; i++) {
       var model = models[i];
@@ -133,6 +134,7 @@ function doPost(e) {
 
       lastError =
         (data.error && data.error.message) ? data.error.message : "HTTP " + code;
+      tried.push({ model: model, code: code, msg: lastError.slice(0, 120) });
 
       if (code === 401 || code === 403) {
         break;
@@ -150,7 +152,7 @@ function doPost(e) {
       }
     }
 
-    return jsonResponse({ ok: false, error: lastError });
+    return jsonResponse({ ok: false, error: lastError, tried: tried });
   } catch (err) {
     return jsonResponse({
       ok: false,
@@ -177,6 +179,8 @@ function discoverBackupModels(apiKey) {
         lower.indexOf("gemma-3-") !== -1 || lower.indexOf("gemini") !== -1;
       if (
         isTextGeminiOrGemma &&
+        lower.indexOf("computer") === -1 &&
+        lower.indexOf("research") === -1 &&
         lower.indexOf("tts") === -1 &&
         lower.indexOf("image") === -1 &&
         lower.indexOf("audio") === -1 &&
