@@ -54,10 +54,17 @@ var SYSTEM_CONTEXT = [
   "- If asked about something unrelated to Venkatesh M's engineering background, politely steer back to his portfolio, skills, experience, or projects."
 ].join("\n");
 
-function doGet() {
-  return ContentService.createTextOutput(
-    JSON.stringify({ ok: true, service: "Venkatesh M Portfolio Gemini Proxy" })
-  ).setMimeType(ContentService.MimeType.JSON);
+function doGet(e) {
+  try {
+    if (e && e.parameter && e.parameter.probe === "1") {
+      var apiKey = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY");
+      if (!apiKey) return jsonResponse({ ok: false, error: "GEMINI_API_KEY missing" });
+      return jsonResponse({ ok: true, models: discoverBackupModels(apiKey) });
+    }
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err && err.message ? err.message : "Probe error" });
+  }
+  return jsonResponse({ ok: true, service: "Venkatesh M Portfolio Gemini Proxy" });
 }
 
 function doPost(e) {
@@ -76,12 +83,10 @@ function doPost(e) {
     }
 
     var models = [
-      "gemini-3.8-flash",
-      "gemini-2.5-flash",
+      "gemma-3-27b-it",
       "gemini-2.5-flash-lite",
-      "gemma-3-27b-it"
+      "gemini-3.8-flash"
     ];
-    var discovered = false;
     var lastError = "Gemini request failed.";
     var tried = [];
 
@@ -139,17 +144,6 @@ function doPost(e) {
       if (code === 401 || code === 403) {
         break;
       }
-
-      // Lazily discover active Gemma/Gemini text models if hardcoded models fail
-      if (i === models.length - 1 && !discovered) {
-        discovered = true;
-        var extraModels = discoverBackupModels(apiKey);
-        for (var j = 0; j < extraModels.length; j++) {
-          if (models.indexOf(extraModels[j]) === -1) {
-            models.push(extraModels[j]);
-          }
-        }
-      }
     }
 
     return jsonResponse({ ok: false, error: lastError, tried: tried });
@@ -189,7 +183,7 @@ function discoverBackupModels(apiKey) {
         methods.indexOf("generateContent") !== -1
       ) {
         found.push(m.name.replace(/^models\//, ""));
-        if (found.length >= 2) break;
+        if (found.length >= 8) break;
       }
     }
     return found;
