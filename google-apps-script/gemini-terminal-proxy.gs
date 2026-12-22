@@ -82,12 +82,7 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: "GEMINI_API_KEY is not configured in Script Properties." });
     }
 
-    var models = [
-      "gemini-3.8-flash",
-      "gemini-4-neon",
-      "gemini-4-helium",
-      "gemini-4-argon"
-    ];
+    var models = ["gemini-3.8-flash"];
     var lastError = "Gemini request failed.";
     var tried = [];
 
