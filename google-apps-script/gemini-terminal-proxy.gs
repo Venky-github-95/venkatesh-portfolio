@@ -83,9 +83,10 @@ function doPost(e) {
     }
 
     var models = [
-      "gemma-3-27b-it",
-      "gemini-2.5-flash-lite",
-      "gemini-3.8-flash"
+      "gemini-3.8-flash",
+      "gemini-4-neon",
+      "gemini-4-helium",
+      "gemini-4-argon"
     ];
     var lastError = "Gemini request failed.";
     var tried = [];
