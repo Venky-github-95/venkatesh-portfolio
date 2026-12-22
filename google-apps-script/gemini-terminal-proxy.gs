@@ -75,7 +75,8 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: "GEMINI_API_KEY is not configured in Script Properties." });
     }
 
-    var models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+    var models = ["gemini-3.8-flash", "gemini-2.5-flash"];
+    var discovered = "";
     var lastError = "Gemini request failed.";
 
     for (var i = 0; i < models.length; i++) {
@@ -123,8 +124,13 @@ function doPost(e) {
       lastError =
         (data.error && data.error.message) ? data.error.message : "HTTP " + code;
 
-      // Fallback cleanly to next model if rate-limited or unavailable
-      if (code !== 404 && code !== 429 && code !== 503) {
+      // Lazily discover active flash model if hardcoded models fail
+      if (i === models.length - 1 && !discovered && (code === 400 || code === 404)) {
+        discovered = discoverFlashModel(apiKey);
+        if (discovered && models.indexOf(discovered) === -1) {
+          models.push(discovered);
+        }
+      } else if (code !== 400 && code !== 404 && code !== 429 && code !== 503) {
         break;
       }
     }
@@ -135,6 +141,32 @@ function doPost(e) {
       ok: false,
       error: err && err.message ? err.message : "Unexpected proxy error."
     });
+  }
+}
+
+function discoverFlashModel(apiKey) {
+  try {
+    var listUrl =
+      "https://generativelanguage.googleapis.com/v1beta/models?key=" +
+      encodeURIComponent(apiKey);
+    var res = UrlFetchApp.fetch(listUrl, { method: "get", muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) return "";
+    var data = JSON.parse(res.getContentText() || "{}");
+    var items = data.models || [];
+    for (var i = items.length - 1; i >= 0; i--) {
+      var m = items[i];
+      var methods = m.supportedGenerationMethods || [];
+      if (
+        m.name &&
+        m.name.indexOf("flash") !== -1 &&
+        methods.indexOf("generateContent") !== -1
+      ) {
+        return m.name.replace(/^models\//, "");
+      }
+    }
+    return "";
+  } catch (e) {
+    return "";
   }
 }
 

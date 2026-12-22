@@ -18,8 +18,9 @@ interface TerminalLine {
   mode?: "cli" | "ai";
 }
 
-// Paste your deployed Google Apps Script Web App URL here once ready:
-const GEMINI_PROXY_URL = process.env.NEXT_PUBLIC_GEMINI_PROXY_URL ?? "";
+const GEMINI_PROXY_URL =
+  process.env.NEXT_PUBLIC_GEMINI_PROXY_URL ??
+  "https://script.google.com/macros/s/AKfycbw-5zgZLHOX-qQtwkPuZOHO99VxEWlQhgjn9YzoE8bygDrF5VTpYnbWJ_Z92qX0OHYQ/exec";
 
 const PRESET_OUTPUTS: Record<string, string[]> = {
   whoami: [
