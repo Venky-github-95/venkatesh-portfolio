@@ -1,17 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
-import { Terminal } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Loader2, Sparkles, Terminal } from "lucide-react";
+import {
+  CERTIFICATIONS_AND_ACHIEVEMENTS,
+  DEVELOPER,
+  EDUCATION,
+  OTHER_PERSONAL_PROJECTS,
+  PERSONAL_PROJECTS,
+  PROFESSIONAL_CONTRIBUTIONS,
+  SKILLS,
+} from "@/data/portfolio";
 
 interface TerminalLine {
   cmd: string;
   out: string[];
+  mode?: "cli" | "ai";
 }
+
+// Paste your deployed Google Apps Script Web App URL here once ready:
+const GEMINI_PROXY_URL = process.env.NEXT_PUBLIC_GEMINI_PROXY_URL ?? "";
 
 const PRESET_OUTPUTS: Record<string, string[]> = {
   whoami: [
-    "Venkatesh M — Full-Stack Web Developer (~1.5 Years)",
-    "Previously at Pixel Web Solutions (Jun 16, 2025 – Nov 30, 2026)",
+    `${DEVELOPER.name} — ${DEVELOPER.role} (${DEVELOPER.experienceYears})`,
+    `Previously at ${DEVELOPER.company} (${DEVELOPER.employmentPeriod})`,
   ],
   "crypto-platform": [
     "Showcase: Crypto Trading Platform — Illustrative Demo Interface",
@@ -26,32 +39,159 @@ const PRESET_OUTPUTS: Record<string, string[]> = {
     "Backend  : PHP, Laravel, Node.js, Express.js, Python",
     "Data/RT  : MySQL (Atomic Tx), MongoDB, WebSockets, Pub/Sub, REST APIs",
   ],
-  help: ["Commands: whoami | crypto-platform | telegram-app | stack | clear"],
+  help: [
+    "Commands: whoami | crypto-platform | telegram-app | stack | clear",
+    "Or ask any question (e.g. 'Tell me about his Laravel work' or 'Which degree did he complete?')",
+  ],
 };
+
+function answerLocallyFromPortfolio(question: string): string[] {
+  const q = question.toLowerCase();
+
+  if (q.includes("experience") || q.includes("pixel") || q.includes("work") || q.includes("company") || q.includes("job")) {
+    return [
+      `Previously worked at ${DEVELOPER.company} (${DEVELOPER.employmentPeriod} · ~1 Year 5 Months) as a ${DEVELOPER.role}.`,
+      `Built ${PROFESSIONAL_CONTRIBUTIONS.map((c) => c.name).slice(0, 3).join(", ")}, Telegram Mini Apps, and Laravel Atomic APIs.`,
+    ];
+  }
+  if (q.includes("telegram") || q.includes("tma") || q.includes("mini app")) {
+    return [
+      "Adapted desktop & mobile cryptocurrency trading UIs into Telegram Mini Apps for Telegram WebView constraints.",
+      "Implemented responsive touch bottom drawers, Telegram initData session auth, and synchronized REST updates.",
+    ];
+  }
+  if (q.includes("crypto") || q.includes("trading") || q.includes("copy") || q.includes("websocket")) {
+    return [
+      "Engineered responsive Spot, Futures, and P2P trading UIs, live bid/ask order books, WebSocket/PubSub streams with reconnects, and Automated Copy Trading replication.",
+      "See the 'Crypto Trading Platform' showcase (#crypto-tma) for the illustrative Desktop Web, Mobile Web & Telegram Mini App previews.",
+    ];
+  }
+  if (q.includes("skill") || q.includes("tech") || q.includes("stack") || q.includes("laravel") || q.includes("react") || q.includes("next")) {
+    const names = SKILLS.map((s) => s.name).join(", ");
+    return [`Verified stack: ${names}.`];
+  }
+  if (q.includes("project") || q.includes("healer") || q.includes("pentest") || q.includes("telemed") || q.includes("chatbot") || q.includes("guardian")) {
+    const main = PERSONAL_PROJECTS.map((p) => p.name).join(" · ");
+    const other = OTHER_PERSONAL_PROJECTS.map((o) => o.name).join(" · ");
+    return [
+      `Personal projects: ${main}.`,
+      `Additional builds: ${other}. Scroll to #projects to interact with each domain preview.`,
+    ];
+  }
+  if (q.includes("education") || q.includes("college") || q.includes("degree") || q.includes("msc") || q.includes("bsc")) {
+    return EDUCATION.map((e) => `${e.degree} — ${e.institution} (${e.period}, ${e.score})`);
+  }
+  if (q.includes("award") || q.includes("okr") || q.includes("cert") || q.includes("claude") || q.includes("mentor")) {
+    return CERTIFICATIONS_AND_ACHIEVEMENTS.slice(0, 3).map(
+      (c) => `${c.badge}: ${c.title} (${c.issuer})`
+    );
+  }
+  if (q.includes("contact") || q.includes("email") || q.includes("hire") || q.includes("phone") || q.includes("linkedin") || q.includes("github")) {
+    return [
+      `Email: ${DEVELOPER.email} | Phone: ${DEVELOPER.phone}`,
+      `LinkedIn: ${DEVELOPER.linkedin} | GitHub: ${DEVELOPER.github}`,
+    ];
+  }
+  if (q.includes("resume") || q.includes("cv")) {
+    return [
+      "Click 'Download Resume' in Hero or Navigation to save Venkatesh_M_Web_Developer_Resume.pdf.",
+    ];
+  }
+
+  return [
+    `${DEVELOPER.name} is a ${DEVELOPER.role} (${DEVELOPER.experienceYears}, previously at ${DEVELOPER.company}).`,
+    "Ask about his Pixel Web Solutions work, Crypto/Telegram Mini App modules, MERN/Laravel projects, education, or type 'help'.",
+  ];
+}
 
 export function InteractiveTerminal() {
   const [history, setHistory] = useState<TerminalLine[]>([
     {
       cmd: "whoami",
       out: PRESET_OUTPUTS.whoami,
+      mode: "cli",
     },
   ]);
   const [input, setInput] = useState("");
+  const [isAskingAi, setIsAskingAi] = useState(false);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
 
-  const runCommand = (raw: string) => {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    if (cmd === "clear") {
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [history, isAskingAi]);
+
+  const appendEntry = (entry: TerminalLine) => {
+    setHistory((prev) => [...prev.slice(-3), entry]);
+  };
+
+  const runCommand = async (raw: string) => {
+    const trimmed = raw.trim();
+    if (!trimmed || isAskingAi) return;
+    const lower = trimmed.toLowerCase();
+
+    if (lower === "clear") {
       setHistory([]);
       setInput("");
       return;
     }
 
-    const out = PRESET_OUTPUTS[cmd] ?? [
-      `Unknown command '${cmd}'. Try: whoami, crypto-platform, telegram-app, stack, clear`,
-    ];
-    setHistory((prev) => [...prev.slice(-2), { cmd, out }]);
+    if (PRESET_OUTPUTS[lower]) {
+      appendEntry({ cmd: lower, out: PRESET_OUTPUTS[lower], mode: "cli" });
+      setInput("");
+      return;
+    }
+
+    const question = lower.startsWith("ask ") ? trimmed.slice(4).trim() : trimmed;
     setInput("");
+
+    if (!GEMINI_PROXY_URL) {
+      appendEntry({
+        cmd: trimmed,
+        out: answerLocallyFromPortfolio(question),
+        mode: "ai",
+      });
+      return;
+    }
+
+    setIsAskingAi(true);
+    try {
+      // Use text/plain to avoid Google Apps Script CORS OPTIONS preflight failures
+      const response = await fetch(GEMINI_PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ question }),
+      });
+
+      const data = (await response.json()) as {
+        ok?: boolean;
+        answer?: string;
+        error?: string;
+      };
+
+      if (response.ok && data.ok && data.answer) {
+        const lines = data.answer
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+        appendEntry({ cmd: trimmed, out: lines, mode: "ai" });
+      } else {
+        appendEntry({
+          cmd: trimmed,
+          out: answerLocallyFromPortfolio(question),
+          mode: "ai",
+        });
+      }
+    } catch {
+      appendEntry({
+        cmd: trimmed,
+        out: answerLocallyFromPortfolio(question),
+        mode: "ai",
+      });
+    } finally {
+      setIsAskingAi(false);
+    }
   };
 
   return (
@@ -60,6 +200,10 @@ export function InteractiveTerminal() {
         <div className="flex items-center gap-2 font-mono text-[11px] text-[#f3f1ea]">
           <Terminal className="h-3.5 w-3.5 text-[#3ee07f]" />
           <span>venkatesh@workspace:~</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#3ee07f]/15 px-2 py-0.5 text-[9px] text-[#3ee07f]">
+            <Sparkles className="h-2.5 w-2.5" />
+            {GEMINI_PROXY_URL ? "Gemini AI" : "AI Q&A"}
+          </span>
         </div>
 
         <div className="flex flex-wrap gap-1">
@@ -68,8 +212,9 @@ export function InteractiveTerminal() {
               <button
                 key={preset}
                 type="button"
+                disabled={isAskingAi}
                 onClick={() => runCommand(preset)}
-                className="rounded-full border border-[#a3b0a8]/20 bg-[#131c18] px-2.5 py-0.5 font-mono text-[10px] text-[#d4ddd8] transition-colors hover:border-[#3ee07f] hover:text-[#3ee07f]"
+                className="rounded-full border border-[#a3b0a8]/20 bg-[#131c18] px-2.5 py-0.5 font-mono text-[10px] text-[#d4ddd8] transition-colors hover:border-[#3ee07f] hover:text-[#3ee07f] disabled:opacity-50"
               >
                 {preset}
               </button>
@@ -78,27 +223,44 @@ export function InteractiveTerminal() {
         </div>
       </div>
 
-      <div className="space-y-2 p-3.5 font-mono text-[11px] leading-relaxed">
-        {history.map((entry, idx) => (
-          <div key={`${entry.cmd}-${idx}`} className="space-y-1">
-            <div className="flex items-center gap-2 text-[#3ee07f]">
-              <span>$</span>
-              <span className="text-[#f3f1ea]">{entry.cmd}</span>
+      <div className="p-3.5 font-mono text-[11px] leading-relaxed">
+        <div
+          ref={scrollRef}
+          className="max-h-44 space-y-2 overflow-y-auto pr-1"
+        >
+          {history.map((entry, idx) => (
+            <div key={`${entry.cmd}-${idx}`} className="space-y-1">
+              <div className="flex items-center gap-2 text-[#3ee07f]">
+                <span>$</span>
+                <span className="text-[#f3f1ea]">{entry.cmd}</span>
+                {entry.mode === "ai" && (
+                  <span className="rounded bg-[#e89b3c]/15 px-1.5 py-0.5 text-[9px] text-[#e89b3c]">
+                    AI
+                  </span>
+                )}
+              </div>
+              {entry.out.map((line, lIdx) => (
+                <p key={`${idx}-${lIdx}`} className="break-words pl-4 text-[#a3b0a8]">
+                  {line}
+                </p>
+              ))}
             </div>
-            {entry.out.map((line) => (
-              <p key={line} className="break-words pl-4 text-[#a3b0a8]">
-                {line}
-              </p>
-            ))}
-          </div>
-        ))}
+          ))}
+
+          {isAskingAi && (
+            <div className="flex items-center gap-2 pl-4 text-[#e89b3c]">
+              <Loader2 className="h-3 w-3 animate-spin" />
+              <span>Querying Gemini portfolio context...</span>
+            </div>
+          )}
+        </div>
 
         <form
           onSubmit={(e) => {
             e.preventDefault();
             runCommand(input);
           }}
-          className="flex items-center gap-2 border-t border-[#a3b0a8]/15 pt-2"
+          className="mt-2 flex items-center gap-2 border-t border-[#a3b0a8]/15 pt-2"
         >
           <span className="text-[#e89b3c]">$</span>
           <input
@@ -107,15 +269,16 @@ export function InteractiveTerminal() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Run: crypto-platform, telegram-app, stack..."
-            aria-label="Interactive developer terminal command input"
+            placeholder="Ask anything about Venkatesh or run a command..."
+            aria-label="Interactive developer terminal and AI Q&A input"
             className="min-w-0 flex-1 bg-transparent text-[#f3f1ea] placeholder:text-[#66776f] focus:outline-none"
           />
           <button
             type="submit"
-            className="shrink-0 rounded-full border border-[#3ee07f]/40 bg-[#3ee07f]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#3ee07f] hover:bg-[#3ee07f]/25"
+            disabled={isAskingAi}
+            className="shrink-0 rounded-full border border-[#3ee07f]/40 bg-[#3ee07f]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#3ee07f] hover:bg-[#3ee07f]/25 disabled:opacity-50"
           >
-            Run
+            {isAskingAi ? "..." : "Ask / Run"}
           </button>
         </form>
       </div>
