@@ -99,7 +99,7 @@ function doPost(e) {
         ],
         generationConfig: {
           temperature: 0.35,
-          maxOutputTokens: 260
+          maxOutputTokens: 1200
         }
       };
 
