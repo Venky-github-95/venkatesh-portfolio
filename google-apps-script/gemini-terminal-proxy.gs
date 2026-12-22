@@ -76,7 +76,7 @@ function doPost(e) {
     }
 
     var models = ["gemini-3.8-flash", "gemini-2.5-flash"];
-    var discovered = "";
+    var discovered = false;
     var lastError = "Gemini request failed.";
 
     for (var i = 0; i < models.length; i++) {
@@ -88,13 +88,18 @@ function doPost(e) {
         encodeURIComponent(apiKey);
 
       var payload = {
-        systemInstruction: {
-          parts: [{ text: SYSTEM_CONTEXT }]
-        },
         contents: [
           {
             role: "user",
-            parts: [{ text: question }]
+            parts: [
+              {
+                text:
+                  SYSTEM_CONTEXT +
+                  "\n\n---\nVISITOR QUESTION:\n" +
+                  question +
+                  "\n\nRESPONSE (plain concise text, 2-4 sentences or short bullets):"
+              }
+            ]
           }
         ],
         generationConfig: {
@@ -124,14 +129,19 @@ function doPost(e) {
       lastError =
         (data.error && data.error.message) ? data.error.message : "HTTP " + code;
 
-      // Lazily discover active flash model if hardcoded models fail
-      if (i === models.length - 1 && !discovered && (code === 400 || code === 404)) {
-        discovered = discoverFlashModel(apiKey);
-        if (discovered && models.indexOf(discovered) === -1) {
-          models.push(discovered);
-        }
-      } else if (code !== 400 && code !== 404 && code !== 429 && code !== 503) {
+      if (code === 401 || code === 403) {
         break;
+      }
+
+      // Lazily discover active Gemini flash models if hardcoded models fail
+      if (i === models.length - 1 && !discovered) {
+        discovered = true;
+        var extraModels = discoverFlashModels(apiKey);
+        for (var j = 0; j < extraModels.length; j++) {
+          if (models.indexOf(extraModels[j]) === -1) {
+            models.push(extraModels[j]);
+          }
+        }
       }
     }
 
@@ -144,29 +154,36 @@ function doPost(e) {
   }
 }
 
-function discoverFlashModel(apiKey) {
+function discoverFlashModels(apiKey) {
   try {
     var listUrl =
       "https://generativelanguage.googleapis.com/v1beta/models?key=" +
       encodeURIComponent(apiKey);
     var res = UrlFetchApp.fetch(listUrl, { method: "get", muteHttpExceptions: true });
-    if (res.getResponseCode() !== 200) return "";
+    if (res.getResponseCode() !== 200) return [];
     var data = JSON.parse(res.getContentText() || "{}");
     var items = data.models || [];
+    var found = [];
     for (var i = items.length - 1; i >= 0; i--) {
       var m = items[i];
       var methods = m.supportedGenerationMethods || [];
+      var lower = (m.name || "").toLowerCase();
       if (
-        m.name &&
-        m.name.indexOf("flash") !== -1 &&
+        lower.indexOf("gemini") !== -1 &&
+        lower.indexOf("flash") !== -1 &&
+        lower.indexOf("tts") === -1 &&
+        lower.indexOf("image") === -1 &&
+        lower.indexOf("audio") === -1 &&
+        lower.indexOf("robotics") === -1 &&
         methods.indexOf("generateContent") !== -1
       ) {
-        return m.name.replace(/^models\//, "");
+        found.push(m.name.replace(/^models\//, ""));
+        if (found.length >= 3) break;
       }
     }
-    return "";
+    return found;
   } catch (e) {
-    return "";
+    return [];
   }
 }
 
