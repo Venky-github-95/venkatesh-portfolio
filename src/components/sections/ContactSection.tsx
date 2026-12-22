@@ -2,10 +2,13 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Copy, Mail, Phone, Send } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, Copy, Loader2, Mail, Phone, Send } from "lucide-react";
 import { DEVELOPER } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/TechLogos";
+
+const WEB3FORMS_ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "2d8f2ae1-b1e7-430a-b5a7-48425db53974";
 
 interface FormState {
   name: string;
@@ -21,6 +24,8 @@ interface FormErrors {
   message?: string;
 }
 
+type SubmitState = "idle" | "sending" | "sent" | "error";
+
 export function ContactSection() {
   const [form, setForm] = useState<FormState>({
     name: "",
@@ -28,8 +33,10 @@ export function ContactSection() {
     subject: "",
     message: "",
   });
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [validatedReady, setValidatedReady] = useState(false);
+  const [submitState, setSubmitState] = useState<SubmitState>("idle");
+  const [statusMessage, setStatusMessage] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedDraft, setCopiedDraft] = useState(false);
 
@@ -50,15 +57,64 @@ export function ContactSection() {
     return next;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitState === "sending" || botcheck) return;
+
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
-      setValidatedReady(false);
+      setSubmitState("idle");
+      setStatusMessage("");
       return;
     }
-    setValidatedReady(true);
+
+    setSubmitState("sending");
+    setStatusMessage("");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          replyto: form.email.trim(),
+          subject: `[Portfolio] ${form.subject.trim()}`,
+          message: form.message.trim(),
+          from_name: "Venkatesh M Portfolio",
+          botcheck: false,
+        }),
+      });
+
+      const data = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+
+      if (response.ok && data.success) {
+        setSubmitState("sent");
+        setStatusMessage(
+          "Message delivered straight to Venkatesh M's inbox. Thank you for reaching out!"
+        );
+        setForm({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setSubmitState("error");
+        setStatusMessage(
+          data.message ||
+            "Could not deliver via Web3Forms right now. You can send using your email client or copy your message below."
+        );
+      }
+    } catch {
+      setSubmitState("error");
+      setStatusMessage(
+        "Network error while sending. You can send directly using your email client or copy your message below."
+      );
+    }
   };
 
   const mailtoHref = `mailto:${DEVELOPER.email}?subject=${encodeURIComponent(
@@ -209,6 +265,16 @@ export function ContactSection() {
             className="obsidian-card min-w-0 rounded-3xl p-6 sm:p-7 lg:col-span-7"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -224,7 +290,7 @@ export function ContactSection() {
                     value={form.name}
                     onChange={(e) => {
                       setForm({ ...form, name: e.target.value });
-                      setValidatedReady(false);
+                      if (submitState !== "idle") setSubmitState("idle");
                     }}
                     placeholder="Recruiter / Hiring Manager"
                     className="mt-1.5 w-full rounded-xl border border-[#a3b0a8]/25 bg-[#0c1210] px-4 py-2.5 text-sm text-[#f3f1ea] placeholder:text-[#66776f] focus:border-[#3ee07f] focus:outline-none"
@@ -248,7 +314,7 @@ export function ContactSection() {
                     value={form.email}
                     onChange={(e) => {
                       setForm({ ...form, email: e.target.value });
-                      setValidatedReady(false);
+                      if (submitState !== "idle") setSubmitState("idle");
                     }}
                     placeholder="name@company.com"
                     className="mt-1.5 w-full rounded-xl border border-[#a3b0a8]/25 bg-[#0c1210] px-4 py-2.5 text-sm text-[#f3f1ea] placeholder:text-[#66776f] focus:border-[#3ee07f] focus:outline-none"
@@ -273,7 +339,7 @@ export function ContactSection() {
                   value={form.subject}
                   onChange={(e) => {
                     setForm({ ...form, subject: e.target.value });
-                    setValidatedReady(false);
+                    if (submitState !== "idle") setSubmitState("idle");
                   }}
                   placeholder="Full-Stack Opportunity / Project Collaboration"
                   className="mt-1.5 w-full rounded-xl border border-[#a3b0a8]/25 bg-[#0c1210] px-4 py-2.5 text-sm text-[#f3f1ea] placeholder:text-[#66776f] focus:border-[#3ee07f] focus:outline-none"
@@ -297,7 +363,7 @@ export function ContactSection() {
                   value={form.message}
                   onChange={(e) => {
                     setForm({ ...form, message: e.target.value });
-                    setValidatedReady(false);
+                    if (submitState !== "idle") setSubmitState("idle");
                   }}
                   placeholder="Share role details or project scope..."
                   className="mt-1.5 w-full resize-none rounded-xl border border-[#a3b0a8]/25 bg-[#0c1210] px-4 py-2.5 text-sm text-[#f3f1ea] placeholder:text-[#66776f] focus:border-[#3ee07f] focus:outline-none"
@@ -309,21 +375,42 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3ee07f] px-6 py-3 text-sm font-semibold text-[#0c1210] transition-colors hover:bg-[#5ce895]"
+                disabled={submitState === "sending"}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3ee07f] px-6 py-3 text-sm font-semibold text-[#0c1210] transition-colors hover:bg-[#5ce895] disabled:cursor-not-allowed disabled:opacity-70"
               >
-                <Send className="h-4 w-4" />
-                <span>Compose Email Draft</span>
+                {submitState === "sending" ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Sending Message...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" />
+                    <span>Send Message</span>
+                  </>
+                )}
               </button>
 
-              {validatedReady && (
+              {submitState === "sent" && (
                 <div
                   role="status"
-                  className="rounded-2xl border border-[#3ee07f]/40 bg-[#3ee07f]/10 p-4 text-xs text-[#f3f1ea]"
+                  className="flex items-start gap-2.5 rounded-2xl border border-[#3ee07f]/45 bg-[#3ee07f]/15 p-4 text-xs text-[#f3f1ea]"
                 >
-                  <p className="leading-relaxed">
-                    Ready to send via your default email client or clipboard:
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3ee07f]" />
+                  <p className="leading-relaxed">{statusMessage}</p>
+                </div>
+              )}
+
+              {submitState === "error" && (
+                <div
+                  role="status"
+                  className="rounded-2xl border border-[#e89b3c]/45 bg-[#e89b3c]/10 p-4 text-xs text-[#f3f1ea]"
+                >
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#e89b3c]" />
+                    <p className="leading-relaxed">{statusMessage}</p>
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
                     <a
                       href={mailtoHref}
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#3ee07f] px-4 py-2 font-semibold text-[#0c1210]"
