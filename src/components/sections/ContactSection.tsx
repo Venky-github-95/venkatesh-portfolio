@@ -232,7 +232,7 @@ export function ContactSection() {
                   LinkedIn
                 </p>
                 <p className="truncate font-display text-sm font-semibold text-[#f3f1ea]">
-                  linkedin.com/in/venkatesh-m-vk090503
+                  linkedin.com/in/venkateshmdev
                 </p>
               </div>
             </a>

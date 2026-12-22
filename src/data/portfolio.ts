@@ -71,7 +71,7 @@ export const DEVELOPER = {
   email: "venkateshmurugesan9503@gmail.com",
   phone: "+91 9360112564",
   github: "https://github.com/Venky-github-95",
-  linkedin: "https://linkedin.com/in/venkatesh-m-vk090503",
+  linkedin: "https://www.linkedin.com/in/venkateshmdev/",
   resumePath: "/Venkatesh_M_Web_Developer_Resume.pdf",
   profileImage: "/images/venky-profile.png",
   professionalSummary:
