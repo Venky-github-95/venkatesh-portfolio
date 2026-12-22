@@ -75,7 +75,7 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: "GEMINI_API_KEY is not configured in Script Properties." });
     }
 
-    var models = ["gemini-3.8-flash", "gemini-2.5-flash"];
+    var models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash"];
     var discovered = false;
     var lastError = "Gemini request failed.";
 
@@ -178,7 +178,7 @@ function discoverFlashModels(apiKey) {
         methods.indexOf("generateContent") !== -1
       ) {
         found.push(m.name.replace(/^models\//, ""));
-        if (found.length >= 3) break;
+        if (found.length >= 1) break;
       }
     }
     return found;

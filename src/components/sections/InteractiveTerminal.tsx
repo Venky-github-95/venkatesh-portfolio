@@ -157,12 +157,16 @@ export function InteractiveTerminal() {
     }
 
     setIsAskingAi(true);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+
     try {
       // Use text/plain to avoid Google Apps Script CORS OPTIONS preflight failures
       const response = await fetch(GEMINI_PROXY_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ question }),
+        signal: controller.signal,
       });
 
       const data = (await response.json()) as {
@@ -191,6 +195,7 @@ export function InteractiveTerminal() {
         mode: "ai",
       });
     } finally {
+      window.clearTimeout(timeoutId);
       setIsAskingAi(false);
     }
   };
